@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; img-src data:">
+<meta name="referrer" content="no-referrer">
+<title>拾光 L12 · 首板验收</title>
+<style>
+:root{--paper:#f4f3ed;--ink:#163d35;--muted:#506962;--line:#d8e2d9;--mint:#d9f2e7;--main:#0b6955;--warn:#96371d;--rose:#ffe2d5;--blue:#204b7e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.63 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;line-height:1.5;color:inherit;max-width:100%;border-radius:9px;border:1px solid #b9cbc1;background:white;padding:9px 13px}
+button,select{cursor:pointer}button:hover{background:#f0f9f4;border-color:var(--main)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #daa945;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+button.strong{background:var(--main);color:white;border-color:var(--main);font-weight:700}button.strong:hover{background:#094d41}
+a{color:#076b59;text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:.02em}h2{font-size:25px}h3{font-size:19px;margin-bottom:5px}h4{margin:12px 0 4px}
+header{color:white;background:#103e35}header>div,main,footer{max-width:1350px;margin:auto;padding:24px clamp(14px,3vw,42px)}header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header p{color:#c1e5d8;font-size:14px}.logo{border:1px solid #779c8c;border-radius:12px;padding:5px 12px;font-size:14px;letter-spacing:.04em}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:12px;display:grid;gap:10px}.box,section{background:white;border:1px solid var(--line);border-radius:15px;padding:21px}.box{padding:15px}.steps{display:grid;gap:6px}
+.steps button{display:flex;justify-content:space-between;gap:6px;background:transparent;text-align:left;border:1px solid transparent;font-weight:600}
+.steps button.on{background:var(--mint);border-color:#badbcd}.steps small{font-weight:400;font-size:13px;color:var(--muted);align-self:center}
+.counter{font-weight:bold;font-size:26px}.minor{font-size:14px;color:var(--muted)}.warntext{color:var(--warn)}.fine{font-size:13px}
+aside .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}aside .tools button{font-size:14px;padding:8px 2px}.tools .strong{grid-column:1/-1}
+nav,.stage{display:grid;gap:15px}.stage[hidden],[hidden]{display:none!important}
+.notice{background:var(--rose);color:#752e1c;border-left:4px solid #b54826;padding:12px 16px;border-radius:8px;font-size:15px}
+.good{background:#eaf6f0;color:#1c5445;border-color:#388267}
+.eyebrow{color:var(--main);font-size:14px;font-weight:700;letter-spacing:.06em}.flow{display:grid;gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pair label{display:grid;gap:5px}
+.status{font-weight:600;min-width:104px;font-size:15px}.ok{background:#daf2e5!important;color:#155944!important;border-color:#78b79f!important}.fail{background:var(--rose)!important;color:var(--warn)!important;border-color:#cf997e!important}.skip{background:#f1f1ed!important;color:#5d635b!important}.auto{background:#dcecff!important;color:var(--blue)!important;border-color:#8dacd2!important}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:10px 20px;border-top:1px solid var(--line);padding:15px 0}.item:first-child{border:0}.item:last-child{padding-bottom:0}.item p{font-size:14px;color:var(--muted)}.item input{padding:6px 10px;width:100%;font-size:14px}.item .tag{margin-right:9px}
+.tag{font-weight:600;font-size:12px;background:#eaf0ea;border-radius:6px;padding:3px 7px;color:var(--main)}
+.gridtable{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);white-space:normal}th{color:var(--main);background:#f4f8f4}td:nth-child(1){font-weight:bold}td input{max-width:106px;padding:6px 4px}
+textarea{width:100%;resize:vertical;min-height:90px}.compact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.compact label{display:flex;align-items:center;gap:6px}.compact>*{font-size:15px}
+#pad{padding:14px 17px;border:2px dashed #aebeb0;border-radius:12px;background:#f2f6ef;outline:none}
+#pad.live:focus{background:#123d35;border:3px solid #c6a051;color:white}#pad.live:focus .minor{color:#d0f3e8}#ask{font-size:21px;font-weight:bold}
+#keys{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px}.switches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.knobs{display:grid;gap:5px}.knob{display:grid;grid-template-columns:28px 1fr 1fr 1fr;gap:5px;align-items:center}
+.slot{position:relative;background:#f9f9f4;border:1px solid #cdd9ce;border-radius:10px;font-weight:700;font-size:16px;display:grid;align-content:center;justify-items:center;padding:5px 3px;min-width:0;min-height:54px}.slot small{font-size:12px;font-weight:400}.slot.now{outline:3px solid #b87c16;outline-offset:0}.knob .slot{font-size:14px}.lights{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.lights label{border-radius:9px;text-align:center;display:grid;gap:4px;border:1px solid var(--line);padding:7px 3px;background:#f6f9f5;font-size:14px}.lights .status{font-size:13px;padding:5px 0;width:100%;min-width:0}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.counts div{background:#eff5ef;border-radius:8px;padding:8px;text-align:center}.counts b{display:block;font-size:24px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 "Microsoft YaHei",sans-serif}footer{font-size:13px;color:var(--muted);padding-top:0}.print{display:none}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:12px}aside{position:static;grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,1fr)}.steps button{flex-direction:column;align-items:center;font-size:14px;padding:6px}.steps small{font-size:12px}.box{padding:10px}.counter{font-size:20px}aside .tools{display:flex;align-items:center;flex-wrap:wrap}aside .tools button{padding:7px 12px}}
+@media(max-width:660px){body{font-size:15px}h1{font-size:24px}h2{font-size:21px}header>div,main{padding:14px}.steps{grid-template-columns:repeat(2,1fr);gap:2px}.steps button{flex-direction:row}section{padding:14px}.pair,#keys{grid-template-columns:1fr}.lights{grid-template-columns:repeat(4,1fr)}.item{grid-template-columns:minmax(0,1fr) 88px;gap:9px}.status{min-width:0;font-size:14px;padding:8px 2px}.counts{grid-template-columns:1fr 1fr}td input{max-width:82px}.item input{grid-column:1/-1}.logo{display:none}}
+@media print{body{background:white;color:black}main,header,footer{display:none}.print{display:block}pre{font-size:11pt}}
+</style>
+</head>
+<body>
+<header><div><div><h1>拾光 L12 · 首板验收</h1><p>逐项检查　/　用本机记录　/　按需导出</p></div><span class="logo">SG12L　12 键 + 4 旋钮</span></div></header>
+<main>
+<aside>
+<div class="box"><div class="minor">整机检查 · 通过项</div><div class="counter" id="progress"></div><div class="minor" id="countInfo"></div><div class="minor" id="measurementCount"></div></div>
+<nav class="steps" id="steps" aria-label="验收阶段"></nav>
+<div class="tools"><button id="download" class="strong">导出本地记录</button><button id="load">继续记录</button><button id="print">打印全部</button><button id="reset" class="warntext">清空本页</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+<p class="minor" id="store" role="status">关闭或刷新前请导出。没有自动存档。</p>
+</aside>
+<div class="flow">
+<div class="notice" id="safety">J1 是唯一电源入口。断电固定探头，通电禁用电阻和通断档。入口电流用预接的串联 USB 表或电流探头，禁止把电流表并接电源。短路、反接、异味、冒烟、异常发热或供电反复跌落时立即断电，先排查。</div>
+<div id="voltageAlert" role="alert" class="notice" hidden></div>
+<div id="migration" role="status" class="notice" hidden></div>
+<div id="panels"></div>
+<div class="flex"><button id="prev">← 上一步</button><button id="next" class="strong">下一步 →</button></div>
+</div></main>
+<footer>本页无外部脚本，不联网、不访问 USB 设备或蓝牙接口。浏览器校验只在主动启用且测试框聚焦时处理指定的物理按键码。表单与备注仅在内存中，只有点导出或打印才会离开页面。</footer>
+<div class="print"><pre id="paper"></pre></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), all=(sel,scope=document)=>Array.from(scope.querySelectorAll(sel));
+const phases=[
+["准备","核对板型与装配顺序","在没有供电的状态开始。先装细脚器件，给后续焊接和测量留下空间。",[
+["A1","核对版本和方向","C 整板与 S 备用板的宽度、左列和引线方案不同。R5 是双层 PCB，G4 是四层 PCB，都有 L0–L3 四层键位。核对实物板号、BOM、顶底面与安装孔。"],
+["A2","先看双面回流次序","U6 在顶面。检查底部 13 脚已焊地、两侧无桥连或浮高。背面 U3 模组宜只经历一次回流，底部膏量要能让两侧焊脚贴合。"],
+["A3","核对方向和料号","按 1 脚丝印和器件图确认 U1、U2、U3、U4…U9、Q1/Q2 和 TVS。U4/U5 需低有效使能的 CH217A。确认 R29/R30 各 22 Ω，U3 的天线端悬空。"],
+["A4","检查二极管和灯珠","D1…D16 的 1 脚阴极标记朝 ROW 行。WS2812B-2020-V6 的 1/2/3/4 是 DO、GND、DI、V5。灯的旋转角度不同，逐个按焊盘核对。"],
+["A5","后装机械件前检查","放大检查细脚焊桥、冷焊、漏件、锡珠和插座定位。先留出 TP1、TP2、TP4 及电源测点，不装壳。复查热插拔座方向，按轴时从背面托住。"],
+["A6","仅 S 版核对左列","C 版可记跳过。S 的 J5 按 1…4 为 SW1、SW5、SW9、COL0。J6 为 GND、V5、DI9、DI13。外接 L9→L5→L1 后返回 DI13。按 A6 裁 22 段，按 A3 断电核对接点。"]
+]],
+["断电检查","检查短路和端口极性","拔下全部 USB、探头电源和外设，确认电容已放电。先短接表笔记下引线电阻，电阻档和通断档只能在断电时使用。",[
+["B1","核对地和 5 V","TP1.5、TP4.1、下列测点电容的 2 脚应接地。C16.1 是 J1 的 VBUS，C12.1 是 U4 后的 V5，C19.1 为 PORT5，C22.1 为 TYPE5。不同电源域不能仅凭蜂鸣判断应当相连。"],
+["B2","分别查每路电源对地","量 C16、C12、C13、C10、C19、C22 两端。电容充电可能先响后停。若读数一直接近表笔短接值，或出现无法解释的低阻，先找焊桥，禁止直接上电。"],
+["B3","接插件和 D+/D−","使用已知针序的无源转接板，断电确认 J3 第 1…4 脚为 PORT5、D−、D+、GND。J1、J2 每座 A6/B6 同网，A7/B7 同网，正负不能短接。CC1、CC2 分开，J1 各有 5.1 kΩ 下拉。焊完 E1、E2 后检查接地耳是否碰到 R9.1、R10.1。重新量两个 CC 对地电阻，排除锡桥。"],
+["B4","启动和救援点","正常启动时 TP2 不短接，TP4 的 IO9 和 EN 不接地。TP4.6 仅测 V33，TP1.1 仅作 V33 参考。USB 转串口请只接 3.3 V 逻辑 TX、RX、GND。"],
+["B5","机壳和轴座","确认金属螺钉、定位柱、焊脚与线束未顶住焊盘。空载首次上电前 J2/J3/J4 均留空，S 版接妥左列载架与壳内线束，核对 J5、J6。"]
+]],
+["上电","空载测量与停机条件","先用有保护的 5 V 电源经 J1 供电，先不接电脑。断电时固定绝缘探头。出现持续限流、供电下陷或异常热源立即断电。",[
+["C1","空载上电和浪涌","记录入口电流、端口状态和探头带宽。若供电一直顶到限流，不要直接加大限流。U4 名义 500 mA，U5 名义 241 mA 由 J2 和 J3 共用。"],
+["C2","先核对 V5、V33、H33","稳定工作时在 C11.1 核 V5 为 4.50–5.25 V，在 C10.1 核 H33 为 3.15–3.50 V。C25.1 测灯电平转换附近的 V5。U3 近端 V33 应为 3.0–3.6 V。两路 3.3 V 独立，任何一路异常都先断电。"],
+["C3","观察 USB 主机配置前后","空载测完断电，换有保护的电脑数据口。记录枚举前和配置后输入电流。主机配置前 J1 整机按 100 mA 规划，J2、J3、J4 留空。配置后整机最高 500 mA 需要主机许可。让主机延后配置，观察 U1 和 U3 的内部 USB 端口有无提前连接，端口逻辑掉电后是否复位。描述符读数不代表实际电流。"],
+["C4","下游上电和保护","Hub 允许供电后，分别测 C19.1 和靠近 U6 的 C21.1。U6 工作时输入至少 4.5 V。J2 无设备时 TYPE5 应关闭。TYPE5 接入后的测量留到两端刷好且配置成功的 D4。TP5 接 U4 开漏故障输出，C5 未接上拉。悬空电平不能判正常，禁止短接试保护。"]
+]],
+["USB 与烧录","分别烧写双端，再核对三只接口","按固件手册依次写 U1 与 U3，不得同时进下载模式。主机配置成功、允许供电且空载稳定后再接外设。首轮 J2 和 J3 合计最多试到 100 mA，低于此值也须监看供电。",[
+["D1","U1 · STM32F072","仅 TP2 的 BOOT 与本板 V33 相连后经 J1 上电，用 USB DFU 写入 U1 裸镜像至 0x08000000 并校验。断电拆掉 TP2。升级前备份 VIA，勿全擦。"],
+["D2","U3 · ESP32-C3","断开 J1 并拆掉 TP2 跳线。先断电接好 TP4 的开关，都松开后再从 J1 接电脑。先接 1 与 5 并保持，再接 1 与 4 约 0.2 秒。先放开 1 与 4，至少等 0.5 秒再松开 1 与 5。首次 full 写 0x0，校验通过后断电拆线。6 脚只测量，绝不能参与短接。"],
+["D3","恢复正常启动","确认所有短接已拆，分别核对 Hub、键盘、共享 HID 与 VIA。C3 的编程串口在启动时可能短暂出现，应用运行后应消失。测量有线模式冷启动约 1.7 秒的灯光等待。"],
+["D4","J1 朝向甲 · J2 朝向甲","给两根插头各贴一个朝向标记。用已验证的数据线和已知电流的低功耗外设。检查 TYPE5 接入后供电、识别、输入及拔出后释放电压。"],
+["D5","J1 甲 · J2 乙","只翻转 J2 插头，重复连接、使用、拔出。"],
+["D6","J1 乙 · J2 甲","拔下 USB，翻转 J1 插头。确认键盘先正常启动，再接 J2。"],
+["D7","J1 乙 · J2 乙","只翻转 J2 插头，重复检查。不要拿两个供电主机相连。"],
+["D8","J1 甲 · J3 USB-A","低功耗鼠标或键盘单独接入，复查拔插和键盘自身输入。"],
+["D9","J1 乙 · J3 USB-A","翻转上行 J1，复查同设备与同线缆。"],
+["D10","高速与组合负载","低功耗试验通过后再测两口。首轮两口合计最多试到 100 mA。在限额内用高速设备分别核对实际 480 Mb/s 协商和数据校验。仅低速鼠标通过不能判高速通过，未验证请留空。"]
+]],
+["键与旋钮","L0–L3 四层键位逐项核对","先在电脑用 VIA 备份当前布局，再加载随附 Bench.layout.json。测试映射仅发单键，不运行快捷键。未换布局前请勿按 E4 或试功能键。",[
+["E1","个人配置已备份","把 VIA 的 Save + Load 导出文件放到本地，另记灯色、旋向、连接方式和上电层。首次空板也可使用随附 Factory 恢复。"],
+["E2","临时布局已装入","用 Design 加载 V3 定义，在 Configure → Save + Load 载入 VIA/Bench.layout.json。它会覆盖全部四层和旋转映射并清空宏。先核对 K1 在四层分别为 1、2、3、4。"],
+["E3","物理切层和记忆","在 150 ms 内按稳 E2、E3，保持约 1.1 秒后全部松开。循环 L0→L1→L2→L3→L0，核对 K1 识层和重新上电后的层。早松不应发出单按。"],
+["E4","机械旋向与定位","选 L0 逐只慢转一圈，EC11E15244G1 每向应为 30 格。根据实际层和旋向检查重计、漏计、回弹及快速旋转。必要时在 VIA 反转对应编码器。"]
+]],
+["灯光","手动核对 24 颗灯","VIA 开启灯光后从低亮度开始。先检查统一红、绿、蓝，再逐颗选色确认位号与位置。只按亲眼观察的结果标记。",[
+["F1","红、绿、蓝和熄灭","依次选择纯红、绿、蓝及关闭。检查错色、常亮和不亮。若从某颗起整段熄灭，先断电查上一颗 DO、本颗 DI 与方向。"],
+["F2","层和模式提示","灯光开启且亮度非零时观察切层提示。E1+E4 切换时绿为 USB、蓝为 BLE。BLE 等待就绪时 L21 闪蓝。"],
+["F3","动态灯效和持久化","试常亮、呼吸、单键响应，逐灯设色后等待保存，再断电重启。自定义颜色不包含在普通 VIA 键位备份里。"],
+["F4","可选 J4 扩展","没接灯带可以跳过。先测功耗余量，断电核对 1=V5、2=数据输出、3=GND。默认 0 颗，最多 8 颗，同协议灯从 L13 开始镜像。不要从 J4 反向供电。"]
+]],
+["蓝牙与负载","蓝牙和供电边界","使用受保护的移动电源或 USB 数据口，均从 J1 供电。移动电源应支持低电流保持。蓝牙传本机输入，不能转发 Hub 外设。",[
+["G1","切换与配对","先触 E1，150 ms 内按稳 E4，保持约 1.1 秒。两键同时松开，不应带出单按。无绑定时进入 BLE 约 120 秒内配对 Shiguang L12。检测页可另选 BLE 记录。"],
+["G2","移动电源冷启动","断电换移动电源，约 1.7 秒无 USB 主机时尝试 BLE。核对连接、层记忆、冷启动后第一笔输入及等待灯。"],
+["G3","断开和恢复","在临时布局下按住一个键使主机断开蓝牙，先松键，再重连，观察无卡键或积压重放。手机熄屏和移出范围后也各做一次。"],
+["G4","切回 USB 和加配主机","J1 已连主机且配置成功时切回有线。需要新绑定时，在可信环境中同时按稳四旋钮再上电，保持至少 6 秒后松开并配对。旧主机先断开，不需要加配可只复查有线。"],
+["G5","挂起和恢复","J2、J3、J4 留空。分别测纯有线、已配置且 BLE 已连、主机未配置。以所有端口总线空闲为起点，核对 10 ms 内是否进入挂起电流状态。记录前 10 ms 至后续数秒的 J1 波形、稳态及挂起期间最不利连续 1 s 平均值。U3 深睡需满足末条指令后至少 1.2 s、U3 启动后至少 2.7 s 等条件，纯有线时可能早已睡眠。重复恢复 20 次，检查无虚假旋转。"],
+["G6","峰值和同时带载","主机已配置且空载正常后，先单口再双口逐级加载。首轮 J2 和 J3 合计最多试到 100 mA，不能保证供电。记录两口合计电流、J1 电流及配对、发射、白灯和拔插时 V5、PORT5、V33 的最低值。正常工作时任一电压越界、持续限流、U7 异常发热或反复枚举时立即断电。不要只看 V33。"]
+]],
+["恢复与交付","恢复个人布局并复测","检测布局会在断电后保留。务必恢复个人备份或出厂文件，再检查实际功能。",[
+["H1","恢复键位与宏","用 VIA 的 Load Saved Layout 载入自己的备份。没有个人配置时可载入随附 Factory.layout.json。检查 L0 的宏与 TO(0)，还原灯光、旋向和层偏好。"],
+["H2","复核实际快捷键","用无敏感内容的编辑器副本。出厂模式下 M2 应打开查找，M3/M10 用于下一个和上一个匹配项。L1 的 F 键、L2 数字和 L3 快捷键由应用决定。请避开浏览器刷新与关闭快捷键。"],
+["H3","媒体、滚轮及双模复测","使用系统音量、播放器和可滚动页面检查媒体及滚轮，出厂 L0、L1 单按 E4 会发 Delete，L2 是 Enter，L3 是 Ctrl+T。BLE 与 USB 都要复核，不让检测布局留在交付设备上。"],
+["H4","装壳复查","断电装定位板和外壳，确认编码器不擦壳、键帽能回弹、接插件完全插入。重新测 USB、蓝牙距离与供电，核实天线净空，拆除所有测试跳线。"]
+]]];
+const readings=[
+["vbus","C16.1 顶","VBUS","V","J1 标称 5 V，U4 开通后空载稳态先查 4.50–5.25 V"],
+["v5","C12.1 背","V5","V","U4 后，交叉核对 4.50–5.25 V"],
+["hub","C11.1 背","V5 · Hub","V","靠近 U2，4.50–5.25 V"],
+["logic","C25.1 背","V5 · 灯","V","靠近 U8，工作时 4.5–5.5 V"],
+["v33","C13.1 背","V33","V","U3 近端 3.0…3.6 V"],
+["h33","C10.1 背","H33","V","Hub 内部 LDO，3.15–3.50 V"],
+["port","C19.1 顶","PORT5","V","主机允许下游供电且稳定后查 4.5–5.5 V"],
+["in6","C21.1 顶","PORT5 · U6","V","靠近 U6，工作时 4.5–5.5 V"],
+["off","C22.1 顶","TYPE5 空载","V","U6 已供电，J2 未接设备且放电完成后查 ≤0.8 V"],
+["on","C22.1 顶","TYPE5 已接","V","到 D4 接入低功耗受电端，稳定后先查 4.50–5.25 V"],
+["pre","J1 整机","配置前","mA","配置前活动期间按 100 mA 规划，浪涌及挂起另记"],
+["idle","J1 整机","有线空载","mA","已配置、总线活动、无外设，U3 深睡后按获准电流核查"],
+["peak","J1 整机","实测峰值","mA","注明状态、持续时间与带宽，超过 500 mA 提醒复核"],
+["ports","J2 和 J3","首轮合计","mA","配置后第一轮上限 100 mA，未接留空"],
+["low5","C11.1 背","V5 最低","V","稳定工作后的负载变化，不含开机爬升"],
+["low6","C21.1 顶","PORT5 最低","V","U6 运行时，不含未开通或主动断电"],
+["low","C13.1 背","V33 最低","V","正常运行中蓝牙、灯光、负载切换时，不含启停"],
+["sleep","J1 整机","挂起稳态","mA","空载稳定后记录并注明主机状态，另算下方 1 s 平均值"],
+["time","J1 整机","进入挂起","ms","从所有端口总线空闲到进入挂起电流状态，核查 ≤10 ms"],
+["configured","J1 整机","已配置挂起","mA","两下行空载，最不利连续 1 s 平均值按 7.5 mA 复核"],
+["unconfigured","J1 整机","未配置挂起","mA","主机未配置，最不利连续 1 s 平均值按 2.5 mA 复核"]];
+const lightOrder=[4,3,2,6,7,8,12,11,10,9,5,1,13,14,15,16,17,18,19,20,21,22,23,24];
+const order=[0,1,2,3,4,5,6,7,8,9,10,11,16,12,17,18,13,19,20,14,21,22,15,23];
+const tag=['','ok','fail','skip'], text=['未测','通过','异常','跳过'];
+const nameOf=i=>i<12?'K'+(i+1):i<16?'E'+(i-11)+' 按压':'E'+(1+Math.floor((i-16)/2))+(i%2?' 顺时针':' 逆时针');
+const codeOf=(l,i)=>i===0?'Digit'+(l+1):'Key'+String.fromCharCode(65+((i-1+5*l)%23));
+const rows=phases.flatMap(p=>p[3]);
+const revised=['A6','B3','C2','C3','C4','G5','G6'];
+const added=['hub','logic','in6','ports','low5','low6','configured','unconfigured'];
+function blank(){
+ const result={format:'SG12L-bench-2',legacy:null,board:'',stack:'',date:'',unit:'',host:'',notes:'',tasks:{},measurements:{},lights:{},actions:{}};
+ for(const [id] of rows)result.tasks[id]={state:'',note:''};
+ for(const [id] of readings)result.measurements[id]=null;
+ for(const n of lightOrder)result.lights['L'+n]='';
+ for(const x of ['USB','BLE'])result.actions[x]=Array.from({length:4},()=>Array.from({length:24},()=>({state:'',count:null,method:''})));
+ return result;
+}
+let data=blank(),stage=0,route="USB",l=0,index=0,active=false,pressed=-1,sync=false,partial=0,timer=0,amount=1;
+const activeBank=()=>data.actions[route][l];
+function checkSelect(id,caption){
+ return '<select class="status" aria-label="'+caption+'" id="'+id+'">'+tag.map((s,i)=>'<option value="'+s+'">'+text[i]+'</option>').join('')+'</select>';
+}
+function fields(){
+ return '<section class="flow"><div class="pair"><label>板型<select id="board"><option value="">待确认</option><option>C 整板</option><option>S 备用</option></select></label><label>PCB 层数<select id="stack"><option value="">待确认</option><option>2 层</option><option>4 层</option></select></label><label>实测日期<input type="date" id="date"></label><label>样板编号<input maxlength="60" id="unit" placeholder="选填"></label></div><label>主机、版本与仪表<input style="width:100%" id="host" maxlength="160" placeholder="选填，勿写密码、序列号或个人信息"></label><p class="minor">检查项默认未测。通过、异常和跳过都须由操作者确认。切换板型不会清空数据，换另一块板前请导出并清空。</p></section>';
+}
+function measurementUI(){
+ return '<section class="flow"><h3>实测值</h3><details><summary>查看正面和背面的实物测点图</summary><img alt="J1 朝上，背面已左右翻转。黄为测量端，浅绿为地，珊瑚色为启动或信号。" style="width:100%;height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDgwIiBoZWlnaHQ9IjE1MTAiIHZpZXdCb3g9IjAgMCAxNDgwIDE1MTAiPg0KPHN0eWxlPnRleHR7Zm9udC1mYW1pbHk6Ik1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZn08L3N0eWxlPg0KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE0ODAiIGhlaWdodD0iMTUxMCIgZmlsbD0iI2Y0ZjNlZCIgcng9IjAiLz4NCjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNDgwIiBoZWlnaHQ9IjEyNiIgZmlsbD0iIzEzM2UzNiIgcng9IjAiLz4NCjx0ZXh0IHg9IjQ4IiB5PSI1NiIgZm9udC1zaXplPSIzNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSJ3aGl0ZSI+5ou+5YWJIEwxMiAgLyAg6aaW5p2/5rWL54K5PC90ZXh0Pg0KPHRleHQgeD0iNDgiIHk9Ijk4IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNkMGVhZGQiPkMgLyBTIOS4pOeJiOOAgVI1IC8gRzQg5YWx55So44CCSjEg5pyd5LiK77yM5rK/56uW6L205bem5Y+z57+75p2/55yL6IOM6Z2i44CC5Y+q5qCH5rWL54K577yM5oyJ5a6e54mp5Lid5Y2w5YaN5qyh56Gu6K6k44CCPC90ZXh0Pg0KPHJlY3QgeD0iOTAxIiB5PSI0NCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZjYzc3IiByeD0iNCIvPg0KPHRleHQgeD0iOTMxIiB5PSI2MiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSJ3aGl0ZSI+5rWL6YeP56uvPC90ZXh0Pg0KPHJlY3QgeD0iMTA2OCIgeT0iNDQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2QxZWVlNCIgcng9IjQiLz4NCjx0ZXh0IHg9IjEwOTgiIHk9IjYyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5HTkQ8L3RleHQ+DQo8cmVjdCB4PSIxMjM1IiB5PSI0NCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmY5YzhjIiByeD0iNCIvPg0KPHRleHQgeD0iMTI2NSIgeT0iNjIiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0id2hpdGUiPuWQr+WKqCAvIOS/oeWPtzwvdGV4dD4NCjxyZWN0IHg9IjQwIiB5PSIxNTEiIHdpZHRoPSI2OTAiIGhlaWdodD0iNzk4IiBmaWxsPSJ3aGl0ZSIgcng9IjE4Ii8+DQo8dGV4dCB4PSI2NSIgeT0iMTk5IiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzNlMzYiPumhtumdoiDCtyDpnaLlkJHmjInplK48L3RleHQ+DQo8cmVjdCB4PSI4MyIgeT0iMjQxIiB3aWR0aD0iNjA0IiBoZWlnaHQ9IjY2OCIgZmlsbD0iIzBlNjY1NiIgcng9IjEyIi8+DQo8cmVjdCB4PSIzNzEuODkiIHk9IjIzMiIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjMyIiBmaWxsPSIjZTRlOGUzIiByeD0iNCIvPg0KPHRleHQgeD0iNDEzLjg5IiB5PSIyNTUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPkoxIOKGkTwvdGV4dD4NCjxyZWN0IHg9IjM2NC4zMDE5OTk5OTk5OTk5NiIgeT0iMzE4LjkyNCIgd2lkdGg9IjEwLjkyOTYiIGhlaWdodD0iMTMuNTYwOCIgZmlsbD0iI2ZmY2M3NyIgcng9IjIiLz4NCjxyZWN0IHg9IjM4My43MzI0IiB5PSIzMTguOTI0IiB3aWR0aD0iMTAuOTI5NiIgaGVpZ2h0PSIxMy41NjA4IiBmaWxsPSIjZDFlZWU0IiByeD0iMiIvPg0KPHJlY3QgeD0iNTY2LjA5NDgiIHk9IjYxNi4xNDg0IiB3aWR0aD0iMjcuNTI2NCIgaGVpZ2h0PSIxMi43NTExOTk5OTk5OTk5OTkiIGZpbGw9IiNmZmNjNzciIHJ4PSIyIi8+DQo8cmVjdCB4PSI1NjYuMDk0OCIgeT0iNjQ2LjUwODQiIHdpZHRoPSIyNy41MjY0IiBoZWlnaHQ9IjEyLjc1MTE5OTk5OTk5OTk5OSIgZmlsbD0iI2QxZWVlNCIgcng9IjIiLz4NCjxyZWN0IHg9IjU3OC45NDcyIiB5PSI1NTQuNjE4OCIgd2lkdGg9IjEwLjkyOTYiIGhlaWdodD0iMTMuNTYwOCIgZmlsbD0iI2ZmY2M3NyIgcng9IjIiLz4NCjxyZWN0IHg9IjU1OS41MTY4MDAwMDAwMDAxIiB5PSI1NTQuNjE4OCIgd2lkdGg9IjEwLjkyOTYiIGhlaWdodD0iMTMuNTYwOCIgZmlsbD0iI2QxZWVlNCIgcng9IjIiLz4NCjxyZWN0IHg9IjU5My45NzUzOTk5OTk5OTk5IiB5PSI1MzEuNzk4MiIgd2lkdGg9IjkuNjEzOTk5OTk5OTk5OTk5IiBoZWlnaHQ9IjkuMDA2OCIgZmlsbD0iI2ZmY2M3NyIgcng9IjIiLz4NCjxyZWN0IHg9IjU5My45NzUzOTk5OTk5OTk5IiB5PSI1NDguNTk3Mzk5OTk5OTk5OSIgd2lkdGg9IjkuNjEzOTk5OTk5OTk5OTk5IiBoZWlnaHQ9IjkuMDA2OCIgZmlsbD0iI2QxZWVlNCIgcng9IjIiLz4NCjx0ZXh0IHg9IjM3OS40ODE5OTk5OTk5OTk5IiB5PSIzNjkuNzA0Mzk5OTk5OTk5OTYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIj5DMTYuMSAgVkJVUzwvdGV4dD4NCjx0ZXh0IHg9IjM3OS40ODE5OTk5OTk5OTk5IiB5PSIzOTYuNzA0Mzk5OTk5OTk5OTYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNkMWVlZTQiPuW3pua1i+WPs+WcsDwvdGV4dD4NCjx0ZXh0IHg9IjU2My43ODIzOTk5OTk5OTk5IiB5PSI1MjUuMzcyMDAwMDAwMDAwMSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9ImVuZCIgZmlsbD0id2hpdGUiPkMyMS4xICBVNiDovpPlhaUgICAg5LiK5rWL5LiL5ZywPC90ZXh0Pg0KPHRleHQgeD0iNTM3LjY5Njc5OTk5OTk5OTkiIHk9IjU2OC4zOTkyIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSJ3aGl0ZSI+QzIyLjEgIFRZUEU1ICAgIOWPs+a1i+W3puWcsDwvdGV4dD4NCjx0ZXh0IHg9IjU0NC44NTgiIHk9IjY0My43MDQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJlbmQiIGZpbGw9IndoaXRlIj5DMTkuMSAgUE9SVDUgICAg5LiK5rWL5LiL5ZywPC90ZXh0Pg0KPHRleHQgeD0iMTEyIiB5PSI3NDcuMCIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSJ3aGl0ZSI+55S15a6557yW5Y+35LulIFBDQiDkvY3lj7fkuLrlh4bjgII8L3RleHQ+DQo8dGV4dCB4PSIxMTIiIHk9Ijc4Ny40Nzk5OTk5OTk5OTk5IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNkMWVlZTQiPkMxNuOAgUMxOeOAgUMyMeOAgUMyMiDnmoTnrKwgMiDohJrlnYfkuLrlnLDjgII8L3RleHQ+DQo8dGV4dCB4PSIxMTIiIHk9IjgyNy45NTk5OTk5OTk5OTk5IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNkMWVlZTQiPlU044CBVTUg5ZCO55qE55S15Y6L6aG75YiG5Yir5rWL6YeP44CCPC90ZXh0Pg0KPHJlY3QgeD0iNzQ5IiB5PSIxNTEiIHdpZHRoPSI2OTAiIGhlaWdodD0iNzk4IiBmaWxsPSJ3aGl0ZSIgcng9IjE4Ii8+DQo8dGV4dCB4PSI3NzQiIHk9IjE5OSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMzZTM2Ij7og4zpnaIgwrcg6Z2i5ZCR5Zmo5Lu277yM5bem5Y+z5bey57+76L2sPC90ZXh0Pg0KPHJlY3QgeD0iNzkyIiB5PSIyNDEiIHdpZHRoPSI2MDQiIGhlaWdodD0iNjY4IiBmaWxsPSIjMGU2NjU2IiByeD0iMTIiLz4NCjxyZWN0IHg9IjEwMTUuMTA5OTk5OTk5OTk5OSIgeT0iMjMyIiB3aWR0aD0iODQiIGhlaWdodD0iMzIiIGZpbGw9IiNlNGU4ZTMiIHJ4PSI0Ii8+DQo8dGV4dCB4PSIxMDU3LjExIiB5PSIyNTUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPkoxIOKGkTwvdGV4dD4NCjxyZWN0IHg9IjEwMzguNDM4NiIgeT0iMzkyLjM0NDU5OTk5OTk5OTk2IiB3aWR0aD0iOS4wMDY4IiBoZWlnaHQ9IjkuNjEzOTk5OTk5OTk5OTk5IiBmaWxsPSIjZmZjYzc3IiByeD0iMiIvPg0KPHJlY3QgeD0iMTA1NS4yMzc3OTk5OTk5OTk5IiB5PSIzOTIuMzQ0NTk5OTk5OTk5OTYiIHdpZHRoPSI5LjAwNjgiIGhlaWdodD0iOS42MTM5OTk5OTk5OTk5OTkiIGZpbGw9IiNkMWVlZTQiIHJ4PSIyIi8+DQo8cmVjdCB4PSIxMjY4LjM2NDk5OTk5OTk5OTgiIHk9IjQyNy42NjM0IiB3aWR0aD0iOS4wMDY4IiBoZWlnaHQ9IjkuNjEzOTk5OTk5OTk5OTk5IiBmaWxsPSIjZmZjYzc3IiByeD0iMiIvPg0KPHJlY3QgeD0iMTI4NS4xNjQyIiB5PSI0MjcuNjYzNCIgd2lkdGg9IjkuMDA2OCIgaGVpZ2h0PSI5LjYxMzk5OTk5OTk5OTk5OSIgZmlsbD0iI2QxZWVlNCIgcng9IjIiLz4NCjxyZWN0IHg9IjEwMjQuMDE3NiIgeT0iMzk5Ljc4MjgiIHdpZHRoPSIxMC45Mjk2IiBoZWlnaHQ9IjEzLjU2MDgiIGZpbGw9IiNmZmNjNzciIHJ4PSIyIi8+DQo8cmVjdCB4PSIxMDA0LjU4NzE5OTk5OTk5OTkiIHk9IjM5OS43ODI4IiB3aWR0aD0iMTAuOTI5NiIgaGVpZ2h0PSIxMy41NjA4IiBmaWxsPSIjZDFlZWU0IiByeD0iMiIvPg0KPHJlY3QgeD0iMTA1MC43ODQ5OTk5OTk5OTk5IiB5PSI0MDguNDM1Mzk5OTk5OTk5OTYiIHdpZHRoPSI5LjAwNjgiIGhlaWdodD0iOS42MTM5OTk5OTk5OTk5OTkiIGZpbGw9IiNmZmNjNzciIHJ4PSIyIi8+DQo8cmVjdCB4PSIxMDY3LjU4NDIiIHk9IjQwOC40MzUzOTk5OTk5OTk5NiIgd2lkdGg9IjkuMDA2OCIgaGVpZ2h0PSI5LjYxMzk5OTk5OTk5OTk5OSIgZmlsbD0iI2QxZWVlNCIgcng9IjIiLz4NCjxyZWN0IHg9IjExNDYuODc0NCIgeT0iNzI2Ljk2MjQiIHdpZHRoPSIxMC45Mjk2IiBoZWlnaHQ9IjEzLjU2MDgiIGZpbGw9IiNmZmNjNzciIHJ4PSIyIi8+DQo8cmVjdCB4PSIxMTI3LjQ0NCIgeT0iNzI2Ljk2MjQiIHdpZHRoPSIxMC45Mjk2IiBoZWlnaHQ9IjEzLjU2MDgiIGZpbGw9IiNkMWVlZTQiIHJ4PSIyIi8+DQo8cmVjdCB4PSIxMjE1LjU4OTIiIHk9IjYzOS4xMjA3OTk5OTk5OTk5IiB3aWR0aD0iMTEuOTQxNiIgaGVpZ2h0PSIxNS4zODIzOTk5OTk5OTk5OTkiIGZpbGw9IiNmZmNjNzciIHJ4PSIyIi8+DQo8dGV4dCB4PSIxMjIxLjU2IiB5PSI2NTAuODExOTk5OTk5OTk5OSIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MTwvdGV4dD4NCjxyZWN0IHg9IjEyMzAuNzY5MiIgeT0iNjM5LjEyMDc5OTk5OTk5OTkiIHdpZHRoPSIxMS45NDE2IiBoZWlnaHQ9IjE1LjM4MjM5OTk5OTk5OTk5OSIgZmlsbD0iI2ZmOWM4YyIgcng9IjIiLz4NCjx0ZXh0IHg9IjEyMzYuNzQiIHk9IjY1MC44MTE5OTk5OTk5OTk5IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMzZTM2Ij4yPC90ZXh0Pg0KPHJlY3QgeD0iMTI0NS45NDkyIiB5PSI2MzkuMTIwNzk5OTk5OTk5OSIgd2lkdGg9IjExLjk0MTYiIGhlaWdodD0iMTUuMzgyMzk5OTk5OTk5OTk5IiBmaWxsPSIjZmY5YzhjIiByeD0iMiIvPg0KPHRleHQgeD0iMTI1MS45MiIgeT0iNjUwLjgxMTk5OTk5OTk5OTkiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjM8L3RleHQ+DQo8cmVjdCB4PSIxMjYxLjEyOTE5OTk5OTk5OTkiIHk9IjYzOS4xMjA3OTk5OTk5OTk5IiB3aWR0aD0iMTEuOTQxNiIgaGVpZ2h0PSIxNS4zODIzOTk5OTk5OTk5OTkiIGZpbGw9IiNmZjljOGMiIHJ4PSIyIi8+DQo8dGV4dCB4PSIxMjY3LjEiIHk9IjY1MC44MTE5OTk5OTk5OTk5IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMzZTM2Ij40PC90ZXh0Pg0KPHJlY3QgeD0iMTI3Ni4zMDkyIiB5PSI2MzkuMTIwNzk5OTk5OTk5OSIgd2lkdGg9IjExLjk0MTYiIGhlaWdodD0iMTUuMzgyMzk5OTk5OTk5OTk5IiBmaWxsPSIjZDFlZWU0IiByeD0iMiIvPg0KPHRleHQgeD0iMTI4Mi4yOCIgeT0iNjUwLjgxMTk5OTk5OTk5OTkiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjU8L3RleHQ+DQo8cmVjdCB4PSIxMjYyLjY0NzE5OTk5OTk5OTkiIHk9IjY2NC45MjY4IiB3aWR0aD0iMTEuOTQxNiIgaGVpZ2h0PSIxNS4zODIzOTk5OTk5OTk5OTkiIGZpbGw9IiNmZmNjNzciIHJ4PSIyIi8+DQo8dGV4dCB4PSIxMjY4LjYxOCIgeT0iNjc2LjYxNzk5OTk5OTk5OTkiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjE8L3RleHQ+DQo8cmVjdCB4PSIxMjc3LjgyNzIiIHk9IjY2NC45MjY4IiB3aWR0aD0iMTEuOTQxNiIgaGVpZ2h0PSIxNS4zODIzOTk5OTk5OTk5OTkiIGZpbGw9IiNmZjljOGMiIHJ4PSIyIi8+DQo8dGV4dCB4PSIxMjgzLjc5OCIgeT0iNjc2LjYxNzk5OTk5OTk5OTkiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjI8L3RleHQ+DQo8cmVjdCB4PSI5MjMuNjI3MiIgeT0iODY3LjgzMjgiIHdpZHRoPSIxMS45NDE2IiBoZWlnaHQ9IjE1LjM4MjM5OTk5OTk5OTk5OSIgZmlsbD0iI2QxZWVlNCIgcng9IjIiLz4NCjx0ZXh0IHg9IjkyOS41OTgwMDAwMDAwMDAxIiB5PSI4NzkuNTI0IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMzZTM2Ij4xPC90ZXh0Pg0KPHJlY3QgeD0iOTM4LjgwNzIiIHk9Ijg2Ny44MzI4IiB3aWR0aD0iMTEuOTQxNiIgaGVpZ2h0PSIxNS4zODIzOTk5OTk5OTk5OTkiIGZpbGw9IiNmZjljOGMiIHJ4PSIyIi8+DQo8dGV4dCB4PSI5NDQuNzc4IiB5PSI4NzkuNTI0IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMzZTM2Ij4yPC90ZXh0Pg0KPHJlY3QgeD0iOTUzLjk4NzIiIHk9Ijg2Ny44MzI4IiB3aWR0aD0iMTEuOTQxNiIgaGVpZ2h0PSIxNS4zODIzOTk5OTk5OTk5OTkiIGZpbGw9IiNmZjljOGMiIHJ4PSIyIi8+DQo8dGV4dCB4PSI5NTkuOTU4MDAwMDAwMDAwMSIgeT0iODc5LjUyNCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MzwvdGV4dD4NCjxyZWN0IHg9Ijk2OS4xNjcyIiB5PSI4NjcuODMyOCIgd2lkdGg9IjExLjk0MTYiIGhlaWdodD0iMTUuMzgyMzk5OTk5OTk5OTk5IiBmaWxsPSIjZmY5YzhjIiByeD0iMiIvPg0KPHRleHQgeD0iOTc1LjEzOCIgeT0iODc5LjUyNCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+NDwvdGV4dD4NCjxyZWN0IHg9Ijk4NC4zNDcxOTk5OTk5OTk5IiB5PSI4NjcuODMyOCIgd2lkdGg9IjExLjk0MTYiIGhlaWdodD0iMTUuMzgyMzk5OTk5OTk5OTk5IiBmaWxsPSIjZmY5YzhjIiByeD0iMiIvPg0KPHRleHQgeD0iOTkwLjMxOCIgeT0iODc5LjUyNCIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+NTwvdGV4dD4NCjxyZWN0IHg9Ijk5OS41MjcyIiB5PSI4NjcuODMyOCIgd2lkdGg9IjExLjk0MTYiIGhlaWdodD0iMTUuMzgyMzk5OTk5OTk5OTk5IiBmaWxsPSIjZmZjYzc3IiByeD0iMiIvPg0KPHRleHQgeD0iMTAwNS40OTgiIHk9Ijg3OS41MjQiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjY8L3RleHQ+DQo8cmVjdCB4PSIxMDkxLjgyMTYwMDAwMDAwMDIiIHk9IjMzOS45NzM2IiB3aWR0aD0iMTAuMTIiIGhlaWdodD0iMTAuMTIiIGZpbGw9IiNmZjljOGMiIHJ4PSIyIi8+DQo8dGV4dCB4PSIxMTE4Ljg4MTYwMDAwMDAwMDIiIHk9IjM1MS4wMzM2IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5UUDUuMSAg5pWF6Zqc6L6T5Ye6PC90ZXh0Pg0KPGxpbmUgeDE9IjEwNDIuOTQyIiB5MT0iMzkwLjE1MTYiIHgyPSIxMDQyLjk0MiIgeTI9IjM3MC41MzYiIHN0cm9rZT0iI2ZmY2M3NyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4NCjx0ZXh0IHg9IjEwMzYuOTQyIiB5PSIzNjYuNDg4IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSJ3aGl0ZSI+QzExLjE8L3RleHQ+DQo8dGV4dCB4PSIxMjc3Ljg2ODM5OTk5OTk5OTgiIHk9IjQxMi4wMjc5OTk5OTk5OTk5NiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPkMyNS4xPC90ZXh0Pg0KPHRleHQgeD0iOTg5Ljc2NzIiIHk9IjQxMi41NjMyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBmaWxsPSJ3aGl0ZSI+QzEyLjEgIFY1PC90ZXh0Pg0KPHRleHQgeD0iMTA4OS42ODgiIHk9IjQxOS4yNDI0IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5DMTAuMSAgSDMzPC90ZXh0Pg0KPHRleHQgeD0iODMwIiB5PSI0NzkuODMyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNkMWVlZTQiPkMxMuOAgUMxMyDlj7PmtYvlt6blnLDvvIxDMTDjgIFDMTHjgIFDMjUg5bem5rWL5Y+z5ZywPC90ZXh0Pg0KPHRleHQgeD0iODMwIiB5PSI1NDYuNjI0IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5UUDEgICAxIOeUteWOi+WPguiAgyAgwrcgIDIg5pWw5o2uICDCtyAgMyDml7bpkp8gIMK3ICA0IOWkjeS9jSAgwrcgIDUg5ZywPC90ZXh0Pg0KPHRleHQgeD0iODMwIiB5PSI1ODYuMDkyIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5UUDIgICAxIOacrOadvyBWMzMgIMK3ICAyIEJPT1Q8L3RleHQ+DQo8dGV4dCB4PSIxMTk5LjkyIiB5PSI2NTIuODExOTk5OTk5OTk5OSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9ImVuZCIgZmlsbD0id2hpdGUiPlRQMSAgIFNXRDwvdGV4dD4NCjx0ZXh0IHg9IjEyNDkuMjA4IiB5PSI2NzkuNjE3OTk5OTk5OTk5OSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9ImVuZCIgZmlsbD0id2hpdGUiPlRQMiAgIERGVTwvdGV4dD4NCjx0ZXh0IHg9IjExNzEuNjI0IiB5PSI3NDAuNzQyOCIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSJ3aGl0ZSI+QzEzLjEgICBWMzM8L3RleHQ+DQo8dGV4dCB4PSI4MzAiIHk9Ijc5Ny41OTk5OTk5OTk5OTk5IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5UUDQgICAxIOWcsCAgwrcgIDIgUlgwICDCtyAgMyBUWDAgIMK3ICA0IEVOICDCtyAgNSBJTzkgIMK3ICA2IFYzMzwvdGV4dD4NCjx0ZXh0IHg9IjgzMCIgeT0iODM2LjA1NTk5OTk5OTk5OTkiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iI2QxZWVlNCI+5LiL6L295pe25Y+q5pON5L2cIDHjgIE044CBNSDohJrvvIzkuKXnpoHot6jmjqUgNSDlkowgNuOAgjwvdGV4dD4NCjx0ZXh0IHg9IjEwMzEuNTQ4IiB5PSI4ODEuNTI0IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5UUDQgICBDMzwvdGV4dD4NCjxyZWN0IHg9IjQwIiB5PSI5NjYiIHdpZHRoPSI2OTAiIGhlaWdodD0iMzcyIiBmaWxsPSJ3aGl0ZSIgcng9IjE4Ii8+DQo8dGV4dCB4PSI2NiIgeT0iMTAwMyIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSIjMTMzZTM2Ij7lsYDpg6ggQSAgLyAg6aG26Z2iIMK3IOS4i+ihjCBVU0ItQzwvdGV4dD4NCjx0ZXh0IHg9IjY2IiB5PSIxMDM0IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM1MzZjNjUiPkMyMSDpnaDov5EgVTYg6L6T5YWl44CC5YWI5YWz5py65Zu65a6a5o6i5aS077yM5Yu/5ZyoIFU2IOeahOe7huiEmuS5i+mXtOa7keWKqOOAgjwvdGV4dD4NCjxyZWN0IHg9IjYzIiB5PSIxMDUxIiB3aWR0aD0iNjQ0IiBoZWlnaHQ9IjI2NiIgZmlsbD0iIzBlNjY1NiIgcng9IjEwIi8+DQo8cmVjdCB4PSI0NTYuNzc0OTk5OTk5OTk5NyIgeT0iMTEzMi40NzUiIHdpZHRoPSI0Mi43NSIgaGVpZ2h0PSI0MC4wNSIgZmlsbD0iI2ZmY2M3NyIgcng9IjQiLz4NCjx0ZXh0IHg9IjQ3OC4xIiB5PSIxMTU4LjUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjE8L3RleHQ+DQo8cmVjdCB4PSI0NTYuNzc0OTk5OTk5OTk5NyIgeT0iMTIwNy4xNzUiIHdpZHRoPSI0Mi43NSIgaGVpZ2h0PSI0MC4wNSIgZmlsbD0iI2QxZWVlNCIgcng9IjQiLz4NCjx0ZXh0IHg9IjQ3OC4xIiB5PSIxMjMzLjIiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjI8L3RleHQ+DQo8cmVjdCB4PSIzODkuOTQ5OTk5OTk5OTk5NiIgeT0iMTIzMy45NSIgd2lkdGg9IjQ4LjYiIGhlaWdodD0iNjAuMzAwMDAwMDAwMDAwMDA0IiBmaWxsPSIjZmZjYzc3IiByeD0iNCIvPg0KPHRleHQgeD0iNDE0LjIiIHk9IjEyNzAuMSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MTwvdGV4dD4NCjxyZWN0IHg9IjMwMy41NTAwMDAwMDAwMDAyIiB5PSIxMjMzLjk1IiB3aWR0aD0iNDguNiIgaGVpZ2h0PSI2MC4zMDAwMDAwMDAwMDAwMDQiIGZpbGw9IiNkMWVlZTQiIHJ4PSI0Ii8+DQo8dGV4dCB4PSIzMjcuOSIgeT0iMTI3MC4xIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMzZTM2Ij4yPC90ZXh0Pg0KPHJlY3QgeD0iNDE2LjUwMDAwMDAwMDAwMDEiIHk9IjExOTguNjI1IiB3aWR0aD0iMjIuNSIgaGVpZ2h0PSIxMS4yNSIgZmlsbD0iIzUxOGU4MiIgcng9IjEiLz4NCjxyZWN0IHg9IjQxNi41MDAwMDAwMDAwMDAxIiB5PSIxMTc2LjEyNSIgd2lkdGg9IjIyLjUiIGhlaWdodD0iMTEuMjUiIGZpbGw9IiM1MThlODIiIHJ4PSIxIi8+DQo8cmVjdCB4PSI0MTYuNTAwMDAwMDAwMDAwMSIgeT0iMTE1My42MjUiIHdpZHRoPSIyMi41IiBoZWlnaHQ9IjExLjI1IiBmaWxsPSIjNTE4ZTgyIiByeD0iMSIvPg0KPHJlY3QgeD0iNDE2LjUwMDAwMDAwMDAwMDEiIHk9IjExMzEuMTI1IiB3aWR0aD0iMjIuNSIgaGVpZ2h0PSIxMS4yNSIgZmlsbD0iIzUxOGU4MiIgcng9IjEiLz4NCjxyZWN0IHg9IjQxNi41MDAwMDAwMDAwMDAxIiB5PSIxMTA4LjYyNSIgd2lkdGg9IjIyLjUiIGhlaWdodD0iMTEuMjUiIGZpbGw9IiM1MThlODIiIHJ4PSIxIi8+DQo8cmVjdCB4PSI0MTYuNTAwMDAwMDAwMDAwMSIgeT0iMTA4Ni4xMjUiIHdpZHRoPSIyMi41IiBoZWlnaHQ9IjExLjI1IiBmaWxsPSIjNTE4ZTgyIiByeD0iMSIvPg0KPHJlY3QgeD0iMzMwLjk5OTk5OTk5OTk5OTkiIHk9IjEwODYuMTI1IiB3aWR0aD0iMjIuNSIgaGVpZ2h0PSIxMS4yNSIgZmlsbD0iIzUxOGU4MiIgcng9IjEiLz4NCjxyZWN0IHg9IjMzMC45OTk5OTk5OTk5OTk5IiB5PSIxMTA4LjYyNSIgd2lkdGg9IjIyLjUiIGhlaWdodD0iMTEuMjUiIGZpbGw9IiM1MThlODIiIHJ4PSIxIi8+DQo8cmVjdCB4PSIzMzAuOTk5OTk5OTk5OTk5OSIgeT0iMTEzMS4xMjUiIHdpZHRoPSIyMi41IiBoZWlnaHQ9IjExLjI1IiBmaWxsPSIjNTE4ZTgyIiByeD0iMSIvPg0KPHJlY3QgeD0iMzMwLjk5OTk5OTk5OTk5OTkiIHk9IjExNTMuNjI1IiB3aWR0aD0iMjIuNSIgaGVpZ2h0PSIxMS4yNSIgZmlsbD0iIzUxOGU4MiIgcng9IjEiLz4NCjxyZWN0IHg9IjMzMC45OTk5OTk5OTk5OTk5IiB5PSIxMTc2LjEyNSIgd2lkdGg9IjIyLjUiIGhlaWdodD0iMTEuMjUiIGZpbGw9IiM1MThlODIiIHJ4PSIxIi8+DQo8cmVjdCB4PSIzMzAuOTk5OTk5OTk5OTk5OSIgeT0iMTE5OC42MjUiIHdpZHRoPSIyMi41IiBoZWlnaHQ9IjExLjI1IiBmaWxsPSIjNTE4ZTgyIiByeD0iMSIvPg0KPHJlY3QgeD0iMzYyLjUiIHk9IjEwODguMzc1IiB3aWR0aD0iNDUiIGhlaWdodD0iMTE5LjI1IiBmaWxsPSIjNTE4ZTgyIiByeD0iMSIvPg0KPHRleHQgeD0iMzg1LjAiIHk9IjExNTQuMCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPlU2PC90ZXh0Pg0KPGxpbmUgeDE9IjUwMy41MjQ5OTk5OTk5OTk3IiB5MT0iMTE1Mi41IiB4Mj0iNTM4LjE0OTk5OTk5OTk5OTYiIHkyPSIxMTUyLjUiIHN0cm9rZT0iI2ZmY2M3NyIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8dGV4dCB4PSI1NDUuMTQ5OTk5OTk5OTk5NiIgeT0iMTE1OC41IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5DMjEuMSAgUE9SVDU8L3RleHQ+DQo8bGluZSB4MT0iNDQyLjU0OTk5OTk5OTk5OTYiIHkxPSIxMjY0LjEwMDAwMDAwMDAwMDEiIHgyPSI0ODYuMjQ5OTk5OTk5OTk5NiIgeTI9IjEyNjQuMTAwMDAwMDAwMDAwMSIgc3Ryb2tlPSIjZmZjYzc3IiBzdHJva2Utd2lkdGg9IjIiLz4NCjx0ZXh0IHg9IjQ5My4yNDk5OTk5OTk5OTk2IiB5PSIxMjcwLjEwMDAwMDAwMDAwMDEiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0id2hpdGUiPkMyMi4xICBUWVBFNTwvdGV4dD4NCjx0ZXh0IHg9Ijg2IiB5PSIxMDkwIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNkMWVlZTQiPkoxIOacneS4iiDihpE8L3RleHQ+DQo8dGV4dCB4PSI4NiIgeT0iMTE0NyIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmaWxsPSJ3aGl0ZSI+QzIxIOmHj+S4iuerrzwvdGV4dD4NCjx0ZXh0IHg9Ijg2IiB5PSIxMTg2IiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IndoaXRlIj5DMjIg6YeP5Y+z56uvPC90ZXh0Pg0KPHJlY3QgeD0iNzQ5IiB5PSI5NjYiIHdpZHRoPSI2OTAiIGhlaWdodD0iMzcyIiBmaWxsPSJ3aGl0ZSIgcng9IjE4Ii8+DQo8dGV4dCB4PSI3NzUiIHk9IjEwMDMiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzM2UzNiI+5bGA6YOoIEIgIC8gIOiDjOmdoiDCtyBIdWIg5L6b55S1PC90ZXh0Pg0KPHRleHQgeD0iNzc1IiB5PSIxMDM0IiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiM1MzZjNjUiPkMxMeOAgUMxMiDlnKjlkIzkuIDnlLXmupDnvZHkuIrvvIxDMTAg5piv54us56uL55qEIEgzM+OAguiDjOmdouWbvuW3suW3puWPs+e/u+i9rOOAgjwvdGV4dD4NCjxyZWN0IHg9Ijc3MiIgeT0iMTA1MSIgd2lkdGg9IjY0NCIgaGVpZ2h0PSIyNjYiIGZpbGw9IiMwZTY2NTYiIHJ4PSIxMCIvPg0KPHJlY3QgeD0iMTA4MS41MDQ5OTk5OTk5OTk0IiB5PSIxMDk0LjI0NTAwMDAwMDAwMDEiIHdpZHRoPSI0NS4zOSIgaGVpZ2h0PSI0OC40NDk5OTk5OTk5OTk5OTYiIGZpbGw9IiNmZmNjNzciIHJ4PSI0Ii8+DQo8dGV4dCB4PSIxMTA0LjIiIHk9IjExMjQuNSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MTwvdGV4dD4NCjxyZWN0IHg9IjExNjYuMTY1IiB5PSIxMDk0LjI0NTAwMDAwMDAwMDEiIHdpZHRoPSI0NS4zOSIgaGVpZ2h0PSI0OC40NDk5OTk5OTk5OTk5OTYiIGZpbGw9IiNkMWVlZTQiIHJ4PSI0Ii8+DQo8dGV4dCB4PSIxMTg4LjkiIHk9IjExMjQuNSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MjwvdGV4dD4NCjxyZWN0IHg9IjEwMDguODI5OTk5OTk5OTk5NSIgeT0iMTEzMS43Mjk5OTk5OTk5OTk4IiB3aWR0aD0iNTUuMDgwMDAwMDAwMDAwMDA1IiBoZWlnaHQ9IjY4LjM0IiBmaWxsPSIjZmZjYzc3IiByeD0iNCIvPg0KPHRleHQgeD0iMTAzNi40IiB5PSIxMTcxLjkiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxMzNlMzYiPjE8L3RleHQ+DQo8cmVjdCB4PSI5MTAuOTA5OTk5OTk5OTk5NCIgeT0iMTEzMS43Mjk5OTk5OTk5OTk4IiB3aWR0aD0iNTUuMDgwMDAwMDAwMDAwMDA1IiBoZWlnaHQ9IjY4LjM0IiBmaWxsPSIjZDFlZWU0IiByeD0iNCIvPg0KPHRleHQgeD0iOTM4LjQiIHk9IjExNzEuOSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MjwvdGV4dD4NCjxyZWN0IHg9IjExNDMuNzI0OTk5OTk5OTk5NSIgeT0iMTE3NS4zMzUiIHdpZHRoPSI0NS4zOSIgaGVpZ2h0PSI0OC40NDk5OTk5OTk5OTk5OTYiIGZpbGw9IiNmZmNjNzciIHJ4PSI0Ii8+DQo8dGV4dCB4PSIxMTY2LjQiIHk9IjEyMDUuNiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEzM2UzNiI+MTwvdGV4dD4NCjxyZWN0IHg9IjEyMjguMzg1IiB5PSIxMTc1LjMzNSIgd2lkdGg9IjQ1LjM5IiBoZWlnaHQ9IjQ4LjQ0OTk5OTk5OTk5OTk5NiIgZmlsbD0iI2QxZWVlNCIgcng9IjQiLz4NCjx0ZXh0IHg9IjEyNTEuMSIgeT0iMTIwNS42IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTMzZTM2Ij4yPC90ZXh0Pg0KPGxpbmUgeDE9IjExMDQuMTk5OTk5OTk5OTk5NCIgeTE9IjEwOTAuMjQ1MDAwMDAwMDAwMSIgeDI9IjExMDQuMTk5OTk5OTk5OTk5NCIgeTI9IjEwOTEiIHN0cm9rZT0iI2ZmY2M3NyIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8dGV4dCB4PSIxMTA0LjE5OTk5OTk5OTk5OTQiIHk9IjEwODQiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIj5DMTEuMSAgVjU8L3RleHQ+DQo8bGluZSB4MT0iMTAzNi4zNjk5OTk5OTk5OTk0IiB5MT0iMTIwNC4wNyIgeDI9IjEwMzYuMzY5OTk5OTk5OTk5NCIgeTI9IjEyNjAiIHN0cm9rZT0iI2ZmY2M3NyIgc3Ryb2tlLXdpZHRoPSIyIi8+DQo8dGV4dCB4PSIxMDM2LjM2OTk5OTk5OTk5OTQiIHk9IjEyODUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IndoaXRlIj5DMTIuMSAgVjU8L3RleHQ+DQo8bGluZSB4MT0iMTE2Ni40MTk5OTk5OTk5OTk0IiB5MT0iMTIyNy43ODQ5OTk5OTk5OTk5IiB4Mj0iMTE2Ni40MTk5OTk5OTk5OTk0IiB5Mj0iMTI2MCIgc3Ryb2tlPSIjZmZjYzc3IiBzdHJva2Utd2lkdGg9IjIiLz4NCjx0ZXh0IHg9IjExNjYuNDE5OTk5OTk5OTk5NCIgeT0iMTI4NSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiPkMxMC4xICBIMzM8L3RleHQ+DQo8dGV4dCB4PSI3OTMiIHk9IjEwODIiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iI2QxZWVlNCI+SjEg5pyd5LiKIOKGkTwvdGV4dD4NCjx0ZXh0IHg9IjUzIiB5PSIxMzkwIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiNiNjQwMjciPuaOouWktOWFiOaWreeUteaOpeWcsOOAguafpeefrei3r+eUqOaWreeUteeUtemYu+aho++8jOmAmueUtea1i+WOi+eUqOebtOa1geeUteWOi+aho+OAguS4peemgeaKiueUtea1geihqOW5tuaOpeWcqOeUtea6kOS4pOerr+OAgjwvdGV4dD4NCjx0ZXh0IHg9IjUzIiB5PSIxNDM1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZpbGw9IiMxMzNlMzYiPuS4pOmdouWbvuWPquekuuaEj+ebuOWvueS9jee9ru+8jOS4jeaMiSAx4oi2MSDmiZPljbDvvIzkuI3kvZzkuLrnhIrnm5jmiJbmnb/moYblm77jgILpobbop4blnZDmoIflkoznhIrnm5jlsLrlr7jop4Hlrp7nianmtYvngrkuY3N244CCPC90ZXh0Pg0KPHRleHQgeD0iNTMiIHk9IjE0NzIiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgZmlsbD0iIzEzM2UzNiI+SjEg5Y2V54us5L6b55S144CCVFA0LjYg5LuF6YeP5rWL77yMVFAxLjEg5LuF5L2c5Y+C6ICD77yM56aB5q2i5LuO6LCD6K+V5Zmo5ZCR5p2/5LiK55S15rqQ5Zue54GM44CCPC90ZXh0Pg0KPC9zdmc+DQo="></details><p class="minor">用图中所列去耦及储能电容的第 2 脚或 TP1.5、TP4.1 作地。点号表示焊盘编号，不是元件值。先断电夹地，勿把电流表并接在电源两端。D4、G5、G6 的值到该步骤再回来填。无可靠读数留空，按不同工况分别导出。首板筛查采用保守窗口，不能凭瞬态或单次读数判定 USB 合规。</p><div class="gridtable"><table><thead><tr><th>测点</th><th>状态</th><th>实测</th><th>单位</th><th>条件</th></tr></thead><tbody>'+readings.map(([k,x,n,u,h])=>'<tr><td>'+x+'</td><td>'+n+'</td><td><input type="number" step="any" id="m'+k+'" aria-label="'+n+' '+u+'" placeholder="未测"></td><td>'+u+'</td><td>'+h+'</td></tr>').join('')+'</tbody></table></div><div id="margin" class="minor"></div></section>';
+}
+function inputsUI(){
+ const slot=i=>'<button class="slot" id="slot'+i+'" aria-label="'+nameOf(i)+'"><b>'+(i<12?'K'+(i+1):i<16?'按压':i%2?'↻ 顺':'↺ 逆')+'</b><small></small></button>';
+ return '<section class="flow"><div class="flex"><h3>临时布局 · 24 个动作 × 4 层</h3><span class="tag" id="bank"></span></div>'+
+ '<div class="compact"><label>连接<select id="route"><option>USB</option><option>BLE</option></select></label><label>当前层<select id="layer"><option>L0</option><option>L1</option><option>L2</option><option>L3</option></select></label><label>每向<select id="amount"><option value="1">单格</option><option value="30">整圈 30 格</option></select></label></div>'+
+ '<p class="minor">此处只选记录分组，不能切换键盘。先操作实体组合键。K1 在左上角，E1、E2 在上排，E3 在中间，E4 在最下。用英文输入法，松开修饰键。每次按下再松开，旋钮一次一格，等提示后继续。</p>'+
+ '<div id="keys"><div class="switches">'+order.slice(0,12).map(slot).join('')+'</div><div class="knobs">'+[0,1,2,3].map(n=>'<div class="knob"><b>E'+(n+1)+'</b>'+[16+2*n,12+n,17+2*n].map(slot).join('')+'</div>').join('')+'</div></div>'+
+ '<div class="compact"><button id="begin" class="strong">启用聚焦检测</button><button id="stop" disabled>停止</button><button id="first">选下一未测项</button></div>'+
+ '<div id="pad" tabindex="-1" role="group" aria-label="仅此区域处理检测键码"><div id="ask" aria-live="polite"></div><p class="minor" id="hint">尚未启用。单击动作可选为下一项。</p></div>'+
+ '<div class="compact"><b id="chosen"></b><button id="manual">手动通过</button><button id="bad" class="warntext">标记异常</button><button id="undo">清除此项</button></div>'+
+ '<p class="minor">蓝色表示浏览器收到了预期按下与释放，绿色表示手动确认。无法识别输入来源，测试时不要使用其他键盘。失焦、隐藏页面、按 Esc、点停止或连续 60 秒没有匹配事件都会停止。未完成的整圈计数会清除。页面只记动作、次数和确认方式，不保存任何键入字符或按键顺序。</p>'+
+ '<p class="minor">按下和释放只能证明收到了对应信号，单格检查不能验证一圈无漏计。整圈模式满 30 次自动停止，请核对旋钮实际停在起始刻度。到起点仍不足 30 次、提前完成、重计或反转都请手动标为异常。</p></section>';
+}
+function lightsUI(){return '<section class="flow"><h3>按物理灯链逐一核实</h3><div class="lights">'+lightOrder.map(n=>'<label>L'+n+checkSelect('led'+n,'L'+n+' 实测')+'</label>').join('')+'</div><p class="minor">编号按灯珠位号排列成实际串行顺序。结果独立填写，不检测 LED 电流或颜色。</p></section>'}
+const extra=[
+ fields,()=>'',measurementUI,()=>'',inputsUI,lightsUI,()=>'<section class="flow"><h3>记录挂起与负载</h3><p>在 03 上电填写读数，G5 备注写主机状态、测量起点和波形文件名。不同场景先导出再改值，清空不适用的旧读数。若无法同步观察总线与电流，进入挂起时间留空。</p><button id="toReadings">返回 03 填读数</button></section>',()=>'<section class="flow"><h3>实测摘要</h3><div class="counts" id="totals"></div><div id="summary"></div><label>现象、仪表、返工与复测记录<textarea id="notes" maxlength="4000" placeholder="自填备注会随结果导出，勿含隐私信息。"></textarea></label><div class="compact"><button class="strong" id="exportEnd">导出记录 JSON</button><button id="printEnd">打印 / 保存 PDF</button></div><p class="minor">本页不会自动判定可投产。未测、跳过与异常独立列出。JSON 可下次从“继续记录”读入。</p></section>'
+];
+$('steps').innerHTML=phases.map(([name],s)=>'<button id="step'+s+'"><span>0'+(s+1)+'　'+name+'</span><small></small></button>').join('');
+$('panels').innerHTML=phases.map(([name,title,help,items],s)=>
+ '<div class="stage" id="stage'+s+'" hidden><section class="flow"><div><p class="eyebrow">0'+(s+1)+' / 08　'+name+'</p><h2>'+title+'</h2></div><p>'+help+'</p></section>'+
+ (s==0?fields():'')+
+ '<section>'+items.map(([id,label,desc])=>'<div class="item"><div><strong><span class="tag">'+id+'</span>'+label+'</strong><p>'+desc+'</p></div>'+checkSelect('t'+id,id+' '+label)+'<input maxlength="300" autocomplete="off" id="n'+id+'" aria-label="'+id+' 现象" placeholder="填写现象或复测结果（选填）"></div>').join('')+'</section>'+
+ (s?extra[s]():'')+'</div>').join('');
+function change(){
+ $('store').textContent="记录已变化。刷新前请先导出。";
+}
+function update(){
+ let nums=tag.map(k=>rows.filter(([id])=>data.tasks[id].state===k).length);
+ $('progress').textContent=nums[1]+' / '+rows.length;
+ $('countInfo').textContent='未测 '+nums[0]+'　异常 '+nums[2]+'　跳过 '+nums[3];
+ $('countInfo').className='minor'+(nums[2]?' warntext':'');
+ for(const [id]of rows)$('t'+id).className='status '+data.tasks[id].state;
+ for(const n of lightOrder)$('led'+n).className='status '+data.lights['L'+n];
+ phases.forEach((p,i)=>{
+  const passed=p[3].filter(([id])=>data.tasks[id].state==='ok').length;
+  $('step'+i).querySelector('small').textContent=passed+'/'+p[3].length;
+ });
+ $('totals').innerHTML=nums.map((n,i)=>'<div>'+text[i]+'<b>'+n+'</b></div>').join('');
+ const counts=arr=>['ok','fail','skip',''].map(k=>text[tag.indexOf(k)]+' '+arr.filter(x=>x===k).length).join('，');
+ $('summary').textContent='检查清单与专项分开统计。'+['USB','BLE'].map(c=>c+' 动作共 96 项，'+counts(data.actions[c].flat().map(x=>x.state))+'。').join('')+'24 颗灯，'+counts(Object.values(data.lights))+'。';
+ const m=data.measurements, flags=[];
+ const check=(name,low,high,description)=>{
+  const bad=m[name]!==null && (m[name]<low||m[name]>high);
+  $('m'+name).classList.toggle('fail',bad);
+  $('m'+name).setAttribute('aria-invalid',String(bad));
+  if(bad)flags.push(description)
+ };
+ check('v33',3,3.6,'V33 超出 U3 工作范围');check('low',3,3.6,'V33 最低值异常');check('v5',4.5,5.25,'复查 V5 供电');check('hub',4.5,5.25,'U2 近端 V5 越界');check('logic',4.5,5.5,'U8 近端 V5 越界');check('h33',3.15,3.50,'复查 H33 和 Hub 内部 LDO');check('low5',4.5,5.25,'V5 最低值异常');check('in6',4.5,5.5,'U6 近端 PORT5 越界');check('low6',4.5,5.5,'运行时 PORT5 最低值异常');check('ports',0,100,'首轮两口合计超过试验上限');
+ check('time',0,10,'复查总线空闲后的挂起时间');check('configured',0,7.5,'复查已配置挂起的板内电流及预留负载');check('unconfigured',0,2.5,'复查未配置挂起电流与时间窗');
+ check('port',4.5,5.5,'确认 PORT5 测量状态及 U6 供电');check('pre',0,100,'复查配置前电流及时间窗');check('idle',0,500,'有线空载电流异常');check('peak',0,500,'复查峰值、限流与测量带宽');
+ check('vbus',4.5,5.25,'复核 J1 空载稳态 VBUS、线损与电源设定');
+ check('off',0,0.8,'复核 J2 空载 TYPE5 关断、放电时间与回灌');
+ check('on',4.5,5.25,'复核 J2 已接 TYPE5 的负载、供电与线损');
+ check('sleep',0,7.5,'复核挂起稳态电流、主机状态与测量时间窗');
+ const measured=readings.filter(([k])=>m[k]!==null).length;
+ const stats='电气已填 '+measured+' / '+readings.length+'，未测 '+(readings.length-measured)+'，待复核 '+flags.length;
+ const negative=readings.some(([k])=>m[k]!==null&&m[k]<0);
+ const warning=flags.length?'暂停并核查。'+flags.join('。')+'。'+(negative?'请核量程、单位和探头方向。':'')+'单个峰值或瞬态不能判定 USB 合规。':'';
+ $('measurementCount').textContent=stats;
+ $('measurementCount').className='minor'+(warning?' warntext':'');
+ $('margin').className=warning?'notice':'minor';
+ $('margin').textContent=warning||'首板筛查不能自动判通过。已配置挂起且两下行空载时，预留 5 mA 给外接设备，按 7.5 mA 核查板内电流。未配置按 2.5 mA 复核。请分别计算最不利连续 1 s 平均值。';
+ $('voltageAlert').hidden=!warning;
+ $('voltageAlert').textContent=warning;
+ $('summary').textContent+=stats+'。'+warning;
+ $('migration').hidden=!data.legacy;
+ $('migration').textContent=data.legacy?legacyText(data.legacy):'';
+}
+function legacyText(prior){
+ const timing=prior.time===null?'旧版计时未测。':'旧版计时 '+prior.time+' ms 从主机挂起算至电流稳定，不能用于 10 ms 检查。';
+ const states=revised.map(id=>id+' '+text[tag.indexOf(prior.states[id])]).join('、');
+ return '第一版记录已归档。'+timing+'原结论为 '+states+'。上述项目的旧“通过”在迁移时已重置为未测，原异常、跳过和备注保留。请按新版条件复核。';
+}
+function refill(){
+ for(const k of ['board','stack','date','unit','host','notes'])$(k).value=data[k];
+ for(const [id]of rows){$('t'+id).value=data.tasks[id].state;$('n'+id).value=data.tasks[id].note}
+ for(const [id]of readings)$('m'+id).value=data.measurements[id]??'';
+ for(const n of lightOrder)$('led'+n).value=data.lights['L'+n];
+ update();draw();
+}
+function show(i,move=true){
+ halt();stage=i;
+ phases.forEach((p,j)=>{$('stage'+j).hidden=i!==j;$('step'+j).className=i===j?'on':'';$('step'+j).setAttribute('aria-current',i===j?'step':'false')});
+ $('prev').disabled=i===0;$('next').disabled=i===7;
+ if(move)$(!$('voltageAlert').hidden?'voltageAlert':!$('migration').hidden?'migration':'panels').scrollIntoView({block:'start'});
+}
+phases.forEach((p,i)=>{$('step'+i).onclick=()=>show(i)});
+$('toReadings').onclick=()=>{show(2);if($('voltageAlert').hidden)$('msleep').scrollIntoView({block:'center'})};
+$('prev').onclick=()=>show(Math.max(0,stage-1));$('next').onclick=()=>show(Math.min(7,stage+1));
+for(const k of ['board','stack','date','unit','host','notes'])$(k).oninput=()=>{data[k]=$(k).value;change()};
+for(const [id]of rows){
+ $('t'+id).onchange=()=>{data.tasks[id].state=$('t'+id).value;change();update()};
+ $('n'+id).oninput=()=>{data.tasks[id].note=$('n'+id).value;change()};
+}
+for(const n of lightOrder)$('led'+n).onchange=()=>{data.lights['L'+n]=$('led'+n).value;change();update()};
+for(const [id]of readings)$('m'+id).oninput=()=>{let n=$('m'+id).valueAsNumber;data.measurements[id]=Number.isFinite(n)?n:null;change();update()};
+const pad=$('pad');
+function draw(){
+ const bank=activeBank();
+ $('bank').textContent=route+' · L'+l+'　已核对 '+bank.filter(a=>a.state==='ok').length+'/24';
+ for(let i=0;i<24;i++){
+  const a=bank[i],el=$('slot'+i);
+  el.className='slot '+(a.method==='browser'?'auto':a.state)+(i===index?' now':'');
+  el.querySelector('small').textContent=a.method==='browser'?'收到 ×'+a.count:(a.state==='ok'?'手动通过':text[tag.indexOf(a.state)]);
+ }
+ $('chosen').textContent='当前 '+nameOf(index);
+ $('begin').disabled=active;$('stop').disabled=!active;
+ $('ask').textContent=active?(sync?'先短按左上 K1 确认 L'+l:'请操作 '+nameOf(index)+(index>=16&&amount===30?'　'+partial+' / 30 格':'')):'检测已关闭';
+}
+function nextMissing(){
+ const after=order.indexOf(index)+1;
+ return order.slice(after).concat(order.slice(0,after)).find(i=>!activeBank()[i].state);
+}
+function halt(why='重新开始前，确认临时映射已加载。'){
+ active=false;sync=false;partial=0;pressed=-1;clearTimeout(timer);
+ pad.removeEventListener('keydown',sense);pad.removeEventListener('keyup',sense);
+ pad.classList.remove('live');$('hint').textContent=why;draw();
+}
+function armTimer(){
+ clearTimeout(timer);timer=setTimeout(()=>halt('60 秒内没有匹配输入，检测已停止。'),60000);
+}
+function begin(){
+ if(stage!==4||document.hidden||active)return;
+ if(data.tasks.E2.state!=='ok'){halt('请先载入检测布局并手工确认上方 E2 项，避免误触原配置。');return}
+ active=true;sync=true;partial=0;pressed=-1;
+ pad.focus({preventScroll:true});
+ if(document.activeElement!==pad){halt('测试框未取得焦点，请重新点启用。');return}
+ pad.classList.add('live');pad.addEventListener('keydown',sense);pad.addEventListener('keyup',sense);
+ $('hint').textContent='正在检测。仅在此区域聚焦时生效。按 Esc 或单击框外停止。';
+ armTimer();draw();
+ pad.scrollIntoView({block:'nearest'});
+}
+function mark(state,method='',count=null){
+ activeBank()[index]={state,method,count};change();draw();update();
+}
+function sense(e){
+ if(!active||!e.isTrusted||e.target!==pad||document.activeElement!==pad||document.hidden||stage!==4)return;
+ if(e.code==='Escape'){e.preventDefault();halt('已手动停止。');return}
+ if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing){
+  halt('请先松开修饰键并使用英文输入法。未记录此次操作。');return
+ }
+ const slot=order.find(i=>codeOf(l,i)===e.code);
+ if(slot===undefined){
+  if(e.type==='keydown'&&sync&&['Digit1','Digit2','Digit3','Digit4'].includes(e.code)){
+   e.preventDefault();halt('K1 对应其他层。请先切到目标层，或更改页面分组。');
+  }
+  return;
+ }
+ e.preventDefault();
+ if(e.repeat)return;
+ if(e.type==='keydown'){
+  if(pressed!==-1){halt('多键重叠。请先松开全部按键，再逐项试。');return}
+  if(slot!==(sync?0:index)){
+   $('hint').textContent='与预期不符。请确认所选层、位置和旋向。本次未计数。';
+   return;
+  }
+  pressed=slot;armTimer();$('hint').textContent='已收到按下，等待释放。';return;
+ }
+ if(e.type!=='keyup'||slot!==pressed)return;
+ pressed=-1;armTimer();
+ if(sync){
+  sync=false;
+  if(index!==0){$('hint').textContent='本次 K1 只作识层。现在请操作选中的位置。';draw();return}
+ }
+ partial++;
+ const target=index>=16?amount:1;
+ if(partial<target){$('hint').textContent='继续同向，每次一格。跳格或反向请停止并手动记异常。';draw();return}
+ mark('ok','browser',partial);partial=0;
+ if(target===30){halt('检测到 30 次释放，请核对实际一圈。若提前或滞后请手动标记异常。');return}
+ const n=nextMissing();
+ if(n===undefined){halt('本组没有未测动作。检查异常、跳过与整圈计数后再换组。');return}
+ index=n;$('hint').textContent='已收到匹配的按下和释放。请按提示继续，或点击停止。';draw();
+}
+for(let i=0;i<24;i++)$('slot'+i).onclick=()=>{index=i;halt('已选 '+nameOf(i)+'。启用后先用 K1 确认所在层。')};
+$('route').onchange=()=>{route=$('route').value;index=0;halt('请在实体键盘上确认连接方式。')};
+$('layer').onchange=()=>{l=$('layer').selectedIndex;index=0;halt('页面分组已切换。实体切层请按稳 E2 + E3。')};
+$('amount').onchange=()=>{amount=Number($('amount').value);halt('只对新的旋转检查生效。旧结果保留原次数。')};
+$('begin').onclick=begin;$('stop').onclick=()=>halt('已停止。');
+$('first').onclick=()=>{const n=nextMissing();if(n!==undefined)index=n;halt(n===undefined?'当前层没有未测项。':'已选 '+nameOf(index))};
+$('manual').onclick=()=>{halt();mark('ok','manual')};$('bad').onclick=()=>{halt();mark('fail','manual')};$('undo').onclick=()=>{halt();mark('')};
+pad.addEventListener('blur',()=>{if(active)halt('焦点已移出，检测自动停止。')});
+window.addEventListener('blur',()=>{if(active)halt('窗口已失焦，检测自动停止。')});
+window.addEventListener('pagehide',()=>halt());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt('页面已隐藏，检测自动停止。')});
+window.addEventListener('beforeprint',()=>{halt();$('paper').textContent=printReport()});
+function printReport(){
+ const arr=['拾光 L12 · 首板验收记录', '板型 '+(data.board||'未填')+'　PCB 层数 '+(data.stack||'未填')+'　日期 '+(data.date||'未填'),
+ '样板 '+(data.unit||'未填')+'　主机和仪表 '+(data.host||'未填'),''];
+ for(const [id,n]of rows)arr.push(id+'  ['+text[tag.indexOf(data.tasks[id].state)]+'] '+n+'　'+data.tasks[id].note);
+ if(data.legacy)arr.push('',legacyText(data.legacy));
+ arr.push('','电气读数',$('measurementCount').textContent,$('margin').textContent);
+ for(const [id,x,n,u,hint]of readings)arr.push(x+' '+n+'　'+(data.measurements[id]===null?'未测':data.measurements[id]+' '+u)+'　'+hint);
+ arr.push('','灯光',lightOrder.map(n=>'L'+n+' '+text[tag.indexOf(data.lights['L'+n])]).join('　'));
+ for(const c of ['USB','BLE'])for(let j=0;j<4;j++){
+  arr.push('',c+' L'+j);
+  const bank=data.actions[c][j];
+  const items=order.map(i=>nameOf(i)+' '+(bank[i].method==='browser'?'浏览器×'+bank[i].count:text[tag.indexOf(bank[i].state)]+(bank[i].method?'(人工)':'')));
+  for(let k=0;k<items.length;k+=4)arr.push(items.slice(k,k+4).join('　'));
+ }
+ arr.push('','现象与复测',data.notes||'未填','仅记录测试者选择和对应输入。页面无法识别输入来源。未测和跳过均不能当作通过。');
+ return arr.join('\n');
+}
+function decode(obj){
+ const dst=blank(),assert=v=>{if(!v)throw new Error('不匹配的记录')};
+ const limited=(s,n)=>{assert(typeof s==='string'&&s.length<=n);return s};
+ const state=x=>{assert(tag.includes(x));return x};
+ assert(obj&&(obj.format===dst.format||obj.format==='SG12L-bench-1'));
+ for(const k of ['board','stack']){assert(Array.from($(k).options).some(o=>o.value===obj[k]));dst[k]=obj[k]}
+ for(const [k,n]of [['date',10],['unit',60],['host',160],['notes',4000]])dst[k]=limited(obj[k],n);
+ assert(!dst.date||/^\d{4}-\d{2}-\d{2}$/.test(dst.date));
+ for(const [id]of rows)dst.tasks[id]={state:state(obj.tasks[id].state),note:limited(obj.tasks[id].note,300)};
+ const old=obj.format==='SG12L-bench-1';
+ for(const [id]of readings){
+  const value=old&&added.includes(id)?null:obj.measurements[id];
+  assert(value===null||Number.isFinite(value));dst.measurements[id]=value
+ }
+ if(old){
+  const prior={from:obj.format,time:dst.measurements.time,states:{}};
+  dst.measurements.time=null;
+  for(const id of revised){
+   prior.states[id]=dst.tasks[id].state;
+   if(dst.tasks[id].state==='ok')dst.tasks[id].state=''
+  }
+  if(prior.time!==null||Object.values(prior.states).some(Boolean))dst.legacy=prior
+ }else if(obj.legacy!==undefined&&obj.legacy!==null){
+  const previous=obj.legacy;
+  assert(previous.from==='SG12L-bench-1'&&(previous.time===null||Number.isFinite(previous.time)));
+  const prior={from:previous.from,time:previous.time,states:{}};
+  for(const id of revised)prior.states[id]=state(previous.states[id]);
+  dst.legacy=prior
+ }
+ for(const n of lightOrder)dst.lights['L'+n]=state(obj.lights['L'+n]);
+ for(const c of ['USB','BLE']){
+  assert(Array.isArray(obj.actions[c])&&obj.actions[c].length===4);
+  for(let j=0;j<4;j++){
+   const bank=obj.actions[c][j];assert(Array.isArray(bank)&&bank.length===24);
+   for(let i=0;i<24;i++){
+    const a=bank[i];state(a.state);
+    assert((a.method==='browser'&&a.state==='ok'&&(a.count===1||i>=16&&a.count===30))||
+           (a.method==='manual'&&['ok','fail'].includes(a.state)&&a.count===null)||
+           (a.method===''&&a.state===''&&a.count===null));
+    dst.actions[c][j][i]={state:a.state,method:a.method,count:a.count};
+   }
+  }
+ }
+ return dst;
+}
+function exportFile(){
+ halt();
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;
+ a.download='SG12L-验收记录'+(data.date?'-'+data.date:'')+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000);
+ $('store').textContent='下载已请求。请确认文件已保存，刷新会清空本页。';
+}
+function printNow(){halt();$('paper').textContent=printReport();window.print()}
+function fresh(){
+ route='USB';l=0;index=0;amount=1;
+ $('route').selectedIndex=0;$('layer').selectedIndex=0;$('amount').selectedIndex=0;
+ refill();show(0);
+}
+$('download').onclick=$('exportEnd').onclick=exportFile;
+$('print').onclick=$('printEnd').onclick=printNow;
+$('load').onclick=()=>{halt();$('file').click()};
+$('file').onchange=async()=>{
+ const file=$('file').files[0];$('file').value='';if(!file)return;
+ try{
+  if(file.size>512000)throw new Error();
+  const next=decode(JSON.parse(await file.text()));
+  if(!confirm('确认用本地记录覆盖本页？未导出的内容会丢失。'))return;
+  data=next;fresh();$('store').textContent='已读入文件。实际测试状态以本人核对为准。';
+ }catch(err){$('store').textContent='文件无法读取或格式不完整。请使用本页导出的验收 JSON，不能导入 VIA 布局。'}
+};
+$('reset').onclick=()=>{
+ halt();
+ if(!confirm('清空全部记录？未导出的内容无法恢复。'))return;
+ data=blank();fresh();$('store').textContent='已清空。所有项目恢复为未测。';
+};
+refill();show(0,false);
+</script>
+</body>
+</html>

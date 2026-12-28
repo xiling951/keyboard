@@ -1,0 +1,67 @@
+{
+  "pcb\\SG12L-C5.epcb2": {
+    "saved_sha256": "ade7d6bbc287b53dd42da5d50c4b7bc75bd4e6664fb441af332fdf3e1dc348a8",
+    "copy_sha256": "a5fecc518b8d030abb6b012a3b6316006ed81aecbd6f02181e9f81201691d2b9",
+    "editor_defaults": {
+      "omit_null_view_colour": 5,
+      "show_default_view": 3,
+      "no_group_VIA": 181,
+      "no_group_LINE": 2204,
+      "no_group_STRING": 1,
+      "typed_italic": 1,
+      "typed_bold": 1,
+      "restored_native_junction_segments": 162,
+      "native_lines": 2366
+    }
+  },
+  "sch\\SG12L-SYS\\01-Controller.esch2": {
+    "saved_sha256": "b2b442aa783dc63c276c01579d7169cf64f09084f4bf3530c6592c8353ff7127",
+    "copy_sha256": "b2b442aa783dc63c276c01579d7169cf64f09084f4bf3530c6592c8353ff7127",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\02-Host-Hub.esch2": {
+    "saved_sha256": "224ef36ccb906cc8781ed81f7430720bbe6388f1602f1d8f09eda370db00d563",
+    "copy_sha256": "224ef36ccb906cc8781ed81f7430720bbe6388f1602f1d8f09eda370db00d563",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\03-Power.esch2": {
+    "saved_sha256": "8cc842ea0135080a946e1c993526c2f0741a3e49c813ffa5721a893625a8fe15",
+    "copy_sha256": "8cc842ea0135080a946e1c993526c2f0741a3e49c813ffa5721a893625a8fe15",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\04-Expansion.esch2": {
+    "saved_sha256": "a6f18cb37a93090cb0f69e1309b6dea25e76b650c1c2f4d598436db719006c08",
+    "copy_sha256": "a6f18cb37a93090cb0f69e1309b6dea25e76b650c1c2f4d598436db719006c08",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\05-Bluetooth.esch2": {
+    "saved_sha256": "97c4966a39c4c688d432d58814b251227c3366fd3fcc59a20a289a60a13ed308",
+    "copy_sha256": "97c4966a39c4c688d432d58814b251227c3366fd3fcc59a20a289a60a13ed308",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\06-Key-Matrix.esch2": {
+    "saved_sha256": "f835e40f71e6b197dd2170af3a4b7d91a82d7386ec6965362bc167010d986f0d",
+    "copy_sha256": "f835e40f71e6b197dd2170af3a4b7d91a82d7386ec6965362bc167010d986f0d",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\07-Dials.esch2": {
+    "saved_sha256": "d6e0871365590d173da23c2311a7ed4425a73857fa26efaa6e4300144c02cc1f",
+    "copy_sha256": "d6e0871365590d173da23c2311a7ed4425a73857fa26efaa6e4300144c02cc1f",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\08-Lighting.esch2": {
+    "saved_sha256": "ebad591f9a6e2834984855375452d3fb1983835a992bc1024ebd73602f8834f2",
+    "copy_sha256": "ebad591f9a6e2834984855375452d3fb1983835a992bc1024ebd73602f8834f2",
+    "editor_defaults": {}
+  },
+  "sch\\SG12L-SYS\\SG12L-SYS.ecfg": {
+    "saved_sha256": "466cb0c922450307b9887d07b8199a0b8740683a94eeac05d20b726ae96511a8",
+    "copy_sha256": "466cb0c922450307b9887d07b8199a0b8740683a94eeac05d20b726ae96511a8",
+    "editor_defaults": {}
+  },
+  "SG12L-projectR5.eprj3": {
+    "saved_sha256": "2dbedccb0ddebe8331c6439871be52b4f5c9b8888fd6b5241ab4b75638df02dc",
+    "copy_sha256": "2dbedccb0ddebe8331c6439871be52b4f5c9b8888fd6b5241ab4b75638df02dc",
+    "editor_defaults": {}
+  }
+}

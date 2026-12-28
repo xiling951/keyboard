@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>拾光 12L · 材料与打印费</title><style>
+:root{--bg:#f6f7f2;--ink:#193837;--deep:#176a60;--weak:#5a706d;--line:#d4ded8;--paper:#fffefa}
+*{box-sizing:border-box}html{scroll-padding-top:26px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 'Segoe UI','Microsoft YaHei UI',sans-serif}
+a{color:var(--deep);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a8bfb5}
+a:hover{color:#bb4d54;text-decoration-color:currentColor}
+main,.shell{width:min(1180px,93%);margin:auto}header{padding:24px 0 20px}.shell,.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:700;letter-spacing:.065em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand:before{content:"";background:var(--deep);width:29px;height:23px;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 66%,0 66%)}
+code{font:12px Consolas,monospace;color:var(--weak);letter-spacing:.035em}
+.hero{background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:.86fr 1.17fr;align-items:stretch;border-radius:24px;overflow:hidden;}
+.lead{padding:clamp(24px,3vw,43px)}.lead p{color:var(--weak);line-height:1.78;margin:12px 0 22px}.lead strong{color:var(--ink)}
+h1{margin:7px 0 11px;letter-spacing:.01em;font-size:clamp(28px,3vw,41px);font-weight:660;line-height:1.35}
+a.poster{display:flex;background:#ebe6e1}a.poster img{display:block;width:100%;object-fit:cover;object-position:center;height:100%;min-height:300px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.button{background:var(--deep);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;display:inline-block;font-size:14px}
+.button:hover{background:#20433e;color:#fff}.button.light{color:var(--ink);background:#edf1eb}.button.light:hover{background:#e4eae4}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0}
+.facts div{display:flex;gap:1px;flex-direction:column;border-left:2px solid #aecfc5;padding-left:16px}.facts small{font-size:13px;color:var(--weak)}.facts b{font-size:20px;letter-spacing:.015em}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;margin-top:6px}
+nav{position:sticky;top:28px;align-self:start}nav a{display:block;text-decoration:none;color:var(--ink);padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+nav code{display:block;padding-bottom:10px}article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px clamp(18px,3vw,35px) 32px}
+h2{font-size:24px;letter-spacing:.01em;font-weight:650;margin:38px 0 16px;padding-top:32px;border-top:1px solid var(--line);line-height:1.42}
+article h2:first-child{margin-top:0;border:0}h3{font-size:18px;color:var(--deep);margin:32px 0 8px}
+p{margin:14px 0}ul,ol{padding-left:23px}li{margin:9px 0;padding-left:5px}li::marker{font-weight:700;color:var(--deep)}strong{font-weight:650}
+.scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.63}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#e8f0eb;font-size:13px;color:#255a50}
+td:first-child{font-weight:550;min-width:118px}td:nth-child(2){min-width:94px}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#f7f8f4}
+.photos,.sheets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sheets{grid-template-columns:repeat(3,1fr);margin:0 0 25px}.sheet,.pic{display:flex;flex-flow:column;text-decoration:none;color:var(--ink);overflow:hidden;border-radius:10px;background:white;border:1px solid var(--line)}
+.pic img,.sheet img{width:100%;display:block;margin:auto}.pic span,.sheet span{padding:10px 14px;font-size:13px;font-weight:610}.sheet span{font-size:12px;line-height:1.55;padding:8px}
+.pic:hover,.sheet:hover{border-color:var(--deep)}.pic:last-child{grid-column:1/-1}
+footer{padding:42px 0;color:var(--weak);font-size:13px}footer a{float:right}
+@media(max-width:920px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px}nav code{display:none}.hero{grid-template-columns:1fr}.poster{order:-1}a.poster img{min-height:0;height:auto}.facts{gap:14px;grid-template-columns:1fr 1fr}.facts b{font-size:17px}}
+@media(max-width:640px){.shell code{display:none}.sheets{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:1fr}body{font-size:14px}.hero{border-radius:16px}nav a{font-size:12px}h2{font-size:20px}.layout{gap:20px}.facts b{font-size:16px}td,th{padding:9px;font-size:13px}}
+@media print{body{background:white;font-size:10pt}header,nav,.actions,.sheets,.photos,footer,.poster,.facts,#gallery{display:none!important}.layout,.hero,main{display:block;width:auto}.hero,article{border:0;padding:0}.lead{padding:0}h2,h3{break-after:avoid;font-size:14pt}h2{margin:10px 0 4px;padding-top:15px}.scroll{overflow:visible}table,th,td{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+ main{max-width:1050px}article{padding-top:28px;margin-bottom:32px} h1{font-size:30px} pre{overflow-x:auto;padding:1.05em;background:#f2f5f2;border:1px solid #dae4de;border-radius:12px;line-height:1.55}</style></head><body><main><header class="row"><a href="装配说明.html" class="brand">拾光 12L · 装配手册</a><a href="原图对照.html">原图对照</a></header><article><h1>拾光 12L · 一台的用料和分盘</h1>
+<p>按整机实物数取 <strong>29 件</strong>。C/S 先二选一，键帽和铭牌再二选一。打印方向沿用对应 STL，3MF 仅负责摆盘。下列排版可用 220 × 220 方床；尺寸较小的机器可以改用<a href="加工">单件文件</a>。若切片软件要求按整组或独立部件导入，优先按独立物件摆放，检查贴床及支撑。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>C 整板</th>
+<th>S 小板</th>
+<th style="text-align: right;">实心估重</th>
+<th>颜色建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="分色排版/C-01-面壳与指窝.3mf">面壳 + E3</a></td>
+<td><a href="分色排版/S-01-面壳与指窝.3mf">面壳 + E3</a></td>
+<td style="text-align: right;">60.89 g</td>
+<td>淡粉白或薄荷青，渐变可以后喷</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="分色排版/C-02-透白底盒与定位板.3mf">底盒 + 定位板 + 9 套筒</a></td>
+<td><a href="分色排版/S-02-透白底盒与定位板.3mf">底盒 + 定位板 + 8 套筒 + 左架</a></td>
+<td style="text-align: right;">C 37.93 / S 40.50 g</td>
+<td>半透明自然色，定位板实体厚度 1.50</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="分色排版/通用-03-银灰三钮.3mf">E1、E2、E4</a></td>
+<td>同左</td>
+<td style="text-align: right;">14.48 g</td>
+<td>银灰或白色，E4 下环遮盖后另涂</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="加工/樱花粉F区/12颗键帽.3mf">F 区</a> 或 <a href="加工/薄荷数字区/12颗键帽.3mf">数字区</a></td>
+<td>同左</td>
+<td style="text-align: right;">13.07～13.08 g</td>
+<td>选一组樱粉键帽，凹字后填色</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="加工/樱花粉F区/badge-pink.stl">青色花牌</a> 或 <a href="加工/薄荷数字区/badge-mint.stl">浅色折角牌</a></td>
+<td>同左</td>
+<td style="text-align: right;">6.80～6.84 g</td>
+<td>选一件，可并入同色盘</td>
+</tr>
+</tbody>
+</table></div>
+<p>两版均为 2 + 11 + 3 + 12 + 1 件。定位板已按 H1、H2 Ø3.44 浅沉头排版，每台只印一张。这里包含全部旋钮，<strong>不用再取四旋钮.3mf</strong>。S 版 02 已含左架。两版 02 的 USB-A 前缘均有 0.80 深的浅槽，槽底厚 1.20，保持平放、槽口朝上，此处用实心。若改用切割定位板，切片中删除这块定位板，净用料减少约 9.69 g，另计片材和沉头加工。打印店可按不同纯色分盘，一个零件只用一种颜色。为节省起步费，可将铭牌、银灰三钮并到透白组并手工上色。合并时先重新排版。</p>
+<h2>重量从哪里来</h2>
+<p><a href="分色排版/单色零件.csv">每个 STL 及件数</a> · <a href="分色排版/各套用量.csv">整套计算表</a> · <a href="分色排版/回读.csv">3MF 尺寸与回读</a> · <a href="源文件/materials.py">生成脚本</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>估算项</th>
+<th style="text-align: right;">C / F 区</th>
+<th style="text-align: right;">C / 数字</th>
+<th style="text-align: right;">S / F 区</th>
+<th style="text-align: right;">S / 数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成品实心</td>
+<td style="text-align: right;">133.17</td>
+<td style="text-align: right;">133.22</td>
+<td style="text-align: right;">135.74</td>
+<td style="text-align: right;">135.80</td>
+</tr>
+<tr>
+<td>支撑</td>
+<td style="text-align: right;">8.60</td>
+<td style="text-align: right;">8.60</td>
+<td style="text-align: right;">8.60</td>
+<td style="text-align: right;">8.60</td>
+</tr>
+<tr>
+<td>外圈</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">3.52</td>
+<td style="text-align: right;">3.52</td>
+</tr>
+<tr>
+<td>十件试印（选配）</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">4.07</td>
+</tr>
+<tr>
+<td>合计估算 g</td>
+<td style="text-align: right;"><strong>149.21</strong></td>
+<td style="text-align: right;"><strong>149.27</strong></td>
+<td style="text-align: right;"><strong>151.93</strong></td>
+<td style="text-align: right;"><strong>151.99</strong></td>
+</tr>
+<tr>
+<td>备料 170 g 后余量</td>
+<td style="text-align: right;">20.79</td>
+<td style="text-align: right;">20.73</td>
+<td style="text-align: right;">18.07</td>
+<td style="text-align: right;">18.01</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>成品按各 STL 封闭实体净体积 × 数量 × <strong>1.27 g/cm³</strong> 计算，密度为本次 PETG 估算输入。孔槽和内腔已扣除，壳壁、柱、键帽和其余模型余下的部分均按满填。实际密度和填充按材料及切片调整。</li>
+<li>支撑按每件默认方向，筛选低于约 45° 的朝下面片，略去贴床面。每片水平投影乘重心离床高度，近模型端取 0.30 厚实心接触层，其余按 20% 直柱填充。投影重叠和遮挡未扣，桥接、树状支撑、扩边、支撑侧墙及拆除损耗未模拟。整套支撑主要在 12 枚帽腔和两个大旋钮底部。小孔不应塞入难于去除的支撑。</li>
+<li>外圈按各件外接矩形周围 4 mm 宽、0.20 mm 厚的圆角单层环估算。实际按翘曲情况启用。单件或键帽原盘间距较小时先重新排版，避免外圈相接。</li>
+<li>试装可取<a href="加工/试配/六种孔试片.3mf">六种孔试片</a>和<a href="首件试装/K1-单键试装.3mf">单键四件</a>。合计实心 3.47 g，支撑和外圈后约 4.07 g。该套件可包含一个备用套筒。</li>
+<li>170 g 用于给挤出起线、材料切换和少量返工留余地。<strong>以上为几何估算，未运行切片，没有成品称重。</strong> 若需要整块重打，余量可能不够。</li>
+</ul>
+<h2>代打费用怎样看</h2>
+<p>这里只估算一套打印件。板费、电子料、螺丝、脚垫、S 版细导线、接插件和上色工具另计，见<a href="../采购/采购说明.md">采购说明</a>与<a href="../采购/分色与代打.md">分色及代打</a>。自己购买整卷材料时，首购现金额按整卷计，不能用这一台的净消耗替代。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th>算式</th>
+<th style="text-align: right;">打印额</th>
+<th style="text-align: right;">加 ¥8 预估邮费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PETG 公开起价</td>
+<td>170 g × ¥0.06/g</td>
+<td style="text-align: right;">¥10.20 起</td>
+<td style="text-align: right;">¥18.20 起</td>
+</tr>
+<tr>
+<td>单件纯色预算档</td>
+<td>170 g × ¥0.15/g</td>
+<td style="text-align: right;">¥25.50</td>
+<td style="text-align: right;">¥33.50</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://www.cvei3d.com/faq">层维科技公开 FAQ</a> 将 PETG 列为每克 0.06 元起，并明确还要评估模型、支撑和后处理。第二档沿用采购清单的单件纯色情景。<strong>没有向商家发送模型或获得本项目报价。</strong> 运费按一包假设，不含分多次打样的额外运费。小零件最低价、半透明耗材、细喷嘴、支撑去除、抛光及涂装均可能另计。以下单前店家确认的切片克重、可做精度和到手总额为准。</p></article></main></body></html>

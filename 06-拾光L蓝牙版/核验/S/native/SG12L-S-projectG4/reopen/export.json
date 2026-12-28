@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "files": {
+    "Gerber.zip": {
+      "size": 323849,
+      "mime": "application/zip",
+      "sha256": "0f0db9907b864afe24ea55711a4e503c6217f94f1fd9368ca0a45cc346472524"
+    },
+    "IPC-D-356A.ipc": {
+      "size": 109878,
+      "mime": "",
+      "sha256": "5244f62a185f2e9a01e2ed16812ed431ac8102f2109f4756f1d34f45c5828038"
+    },
+    "Netlist.net": {
+      "size": 211149,
+      "mime": "",
+      "sha256": "c5072eb4c88882ef331a2c30102d8b15553d807bd42fe668bf92f2a43c544b49"
+    },
+    "Placement.tsv": {
+      "size": 43460,
+      "mime": "text/csv",
+      "sha256": "42c63b78fea393d4d4bf94fbe6b98d3dbfc6467a2f94872bae7913b2d223c1ee"
+    },
+    "BOM.tsv": {
+      "size": 4292,
+      "mime": "text/csv",
+      "sha256": "24b5e24dca10cd8e2e28ce8e91fd9fdaac82a535f38672407cd465624c310d46"
+    },
+    "PcbInfo.txt": {
+      "size": 735,
+      "mime": "text/plain",
+      "sha256": "57f27351463c7761037a963c919c82640e03bddd8bf226eabe391eadd76b3968"
+    }
+  },
+  "errors": {}
+}

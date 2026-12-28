@@ -1,0 +1,179 @@
+SG12L C5 · 双端固件离线核验
+
+构建和主机测试均使用所附项目源码。日志摘录去除了机器路径和重复编译输出。未连接硬件。
+PASS 为自动断言通过。MODEL 为指定假设下的计算。CHECK 为须进一步判断或实测的项目。
+
+1. U1 · QMK 0.29.0 · 最终构建返回 0
+arm-none-eabi-gcc.exe (xPack GNU Arm Embedded GCC x86_64) 13.3.1 20240614
+Linking: .build/shiguang_sg12l_via.elf                                                              [OK]
+Copying shiguang_sg12l_via.bin to qmk_firmware folder                                               [OK]
+.mstack            1024   536870912
+.pstack            2048   536871936
+.vectors            192   134217728
+.text             42634   134217920
+.rodata            2344   134260556
+.ARM.exidx            8   134262900
+.data              1484   536873984
+.bss               6184   536875472
+.heap              5640   536881656
+
+2. U3 · PlatformIO 6.2.0 · 最终构建返回 0
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-C3-DevKitM-1
+HARDWARE: ESP32C3 80MHz, 320KB RAM, 4MB Flash
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b
+ - tool-esptoolpy @ 2.41100.0 (4.11.0)
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5
+|-- NimBLE-Arduino @ 2.4.0
+RAM:   [=         ]   7.3% (used 23828 bytes from 327680 bytes)
+Flash: [==        ]  15.7% (used 492694 bytes from 3145728 bytes)
+======================== [SUCCESS] Took 147.65 seconds ========================
+esptool.py v4.11.0
+File size: 515712 (bytes)
+Image version: 1
+Entry point: 4038192e
+6 segments
+
+Segment 1: len 0x14f78 load 0x3c060020 file_offs 0x00000018 [DROM]
+Segment 2: len 0x02eb4 load 0x3fc90c00 file_offs 0x00014f98 [DRAM,BYTE_ACCESSIBLE]
+Segment 3: len 0x081bc load 0x40380000 file_offs 0x00017e54 [IRAM]
+Segment 4: len 0x5556c load 0x42000020 file_offs 0x00020018 [IROM]
+Segment 5: len 0x0889c load 0x403881bc file_offs 0x0007558c [IRAM]
+Segment 6: len 0x00018 load 0x50000000 file_offs 0x0007de30 [RTC_IRAM,RTC_DRAM]
+Checksum: 17 (valid)
+Validation Hash: 73d45286043bfdb23e5b5198c9de7f4850fde79c68b0a97f5380474ea642ebb9 (valid)
+ELF SHA-256 ca85525daad9904be5185ada86d81a32f21fe907c543c8991fbff2b7701cc00f
+515712 b6333a9ea856b5d658f2e364f0f5b2f8a23b4a63465e95f21bef9538510bd5cf  SG12L-U3-app-0x010000.bin
+581248 549b49a9021571bcd3d82a29320326b8533a41dc15a546c7841a6520699f1c55  SG12L-U3-full-0x000000.bin
+
+3. 交付镜像、引脚和 HID 报告
+PASS - STM32F072CB: 46664 bytes, MSP=0x20000400, reset=0x8000191, 4096-byte NVM excluded
+PASS - USB 5347:5C12: bus powered 100 mA, keyboard, VIA FF60:61 IN/OUT 32, shared HID
+PASS - embedded 121-byte macro table matches VIA app serialization, including M10 and 5 empty slots
+PASS - embedded keymaps match the VIA app decoder for all 64 keys and 32 turns
+PASS - PWM frequency and period 24 MHz / 31; software timing 333/958 ns, 625/667 ns, reset 337 us
+PASS - ARM ELF load segments, exact HID/keymap symbols, 1735 macro bytes, STOP WFI, 5640 B heap
+PASS - C3 DIO 4 MB, ROM bootloader, partition table, NVS region, OTA marker and 515712 app bytes with SHA-256
+PASS - compiled BLE report map: keyboard 8, mouse 5, system 2, consumer 2, LED output 1
+PASS - C3 ELF matches app, CCCD 18 x 16 B, CSFC 3 x 8 B, local/peer bond tables 3 each
+PASS - board C: STM32 pins, encoder phases, pullup supplies, USB, UART, pixel order
+PASS - board S: STM32 pins, encoder phases, pullup supplies, USB, UART, pixel order
+
+ELF 反例。已拦截三种情况，包括原来的 8/1 表、仅扩容至 18/1 的中间版本及不匹配的 ELF 与应用镜像。
+
+4. 上游宏游标问题最小复现 · 预期在原始版本复现
+QMK dynamic_keymap.c SHA-256 aa7837765cc5e8730a2317ce60fab9098ba8274a62e67897d7b7ce8d8beced07
+expected ABCDEFGHIJKLMNOP
+received AAAAAAAAAAAAAAAA
+REPRODUCED - all macro IDs select slot 0
+
+5. 主机模拟与双端联调 · 无真实外设或无线电
+PASS - taps/holds, debounce, switch/layer chords, early release, late Delete suppression, 32-bit wrap
+PASS - boot-held Delete suppressed, 4096 mechanical switch states
+PASS - factory M0..M10 action and release, M11..M15 empty, no reseed on ordinary boot, explicit reset
+PASS - received ABCDEFGHIJKLMNOP, 16 distinct VIA slots, delays, release and interrupted writes
+PASS - all J4 lengths, physical PWM limit, suspend black, flip persistence and CRC fallback
+PASS - 4 EC11s: two edges/detent, bounce, flip, two-bit jump rejection
+PASS - E2+E3: physical scan, 1.1 s hold, no push leakage, cycle 0/1/2/3/0 and NVM restore
+PASS - cold boot holdoff, remembered BLE with and without USB, wired HID available, no early LED or radio, rollover latch
+PASS - stop entry register model, wake race, pullup rails and row drive off, zero ghost rotation on resume
+PASS - cold boot all four held for 6000 ms, explicit pairing request and release guard
+PASS - USB standby, BLE reports, lost ACK retry, timeout, generation, suspend/resume, NVM and no-host boot
+PASS - 128 single-bit corruptions and 16 missing-byte positions rejected, next frame recovered
+PASS - simulated C3 application releases IO18/19 for the ROM-only USB path
+PASS - 1-byte keyboard LED output and no-battery BAS initialized to zero without notification
+PASS - encrypted subscription gate, neutral baseline, 4 reports, retry without duplicated wheel motion
+PASS - fast resubscription flushes old input, renewed report generation works, duplicate subscription is idempotent
+PASS - keyboard unsubscribe blocks all input until keyboard subscription is re-established
+PASS - one active connection, replacement of saved peer list, no advertising if list update fails
+PASS - staggered keyboard, media, wheel and system subscriptions and per-report retry of failed neutral
+PASS - timeout released all reports, bonded-only reconnect, stale command rejected and deep sleep requested
+PASS - U1/U3 integrated handshake and 300 wheel events across sequence wrap with lost TX/ACK
+PASS - integrated disconnect, ignored offline input, neutral reconnect, no replay
+PASS - integrated same-link resubscription drops both queued wheel events and accepts only the fresh one
+PASS - integrated system and media notifications, switch to wired, peer sleep request
+
+五种独立测试副本分别省略输出报告初始化、电量初始化、快速退订标志、逐报告中立确认或列表刷新，均按预期被对应断言拦截。
+
+6. VIA 结构及应用解析 · 上游校验库提示与 Node 实验性提示未列入
+PASS - VIA V3 source and converted schemas, 4x4 slots and encoder IDs 0..3, 58 controls
+PASS - VIA app parsed Factory layout with 64 keys, 32 encoder actions and 121 macro bytes
+PASS - VIA app parsed F13-F23 layout with 64 keys, 32 encoder actions and 49 macro bytes
+PASS - VIA app parsed Empty layout with 64 keys, 32 encoder actions and 16 macro bytes
+
+7. 两版布局、引脚及几何方向
+CHECK - C5 J3 drill diameters 4 x 0.90 / 2 x 2.30, C6 B270, C13 B180, C36/C37 B0, V33 to GND
+PASS - SG12L placement.json: 159 refs, 621 pads, pin assignments and transformed positions checked
+CHECK - nearest other pad centres to antenna rectangle (mm): [(1.45, 'C14.1'), (1.88, 'R8.2'), (2.36, 'C13.1'), (2.99, 'R8.1')]
+CHECK - EC11 bracket slot (mm): [1.55, 3.8]
+CHECK - C5 J3 drill diameters 4 x 0.90 / 2 x 2.30, C6 B270, C13 B180, C36/C37 B0, V33 to GND
+PASS - SG12L-S placement.json: 153 refs, 594 pads, pin assignments and transformed positions checked
+CHECK - nearest other pad centres to antenna rectangle (mm): [(1.45, 'C14.1'), (1.88, 'R8.2'), (2.36, 'C13.1'), (2.99, 'R8.1')]
+CHECK - EC11 bracket slot (mm): [1.55, 3.8]
+CHECK - C5 J3 drill diameters 4 x 0.90 / 2 x 2.30, C6 B270, C13 B180, C36/C37 B0, V33 to GND
+PASS - SG12L layout.json: 159 refs, 621 pads, pin assignments and transformed positions checked
+CHECK - nearest other pad centres to antenna rectangle (mm): [(1.45, 'C14.1'), (1.88, 'R8.2'), (2.36, 'C13.1'), (2.99, 'R8.1')]
+CHECK - EC11 bracket slot (mm): [1.55, 3.8]
+CHECK - C5 J3 drill diameters 4 x 0.90 / 2 x 2.30, C6 B270, C13 B180, C36/C37 B0, V33 to GND
+PASS - SG12L-S layout.json: 153 refs, 594 pads, pin assignments and transformed positions checked
+CHECK - nearest other pad centres to antenna rectangle (mm): [(1.45, 'C14.1'), (1.88, 'R8.2'), (2.36, 'C13.1'), (2.99, 'R8.1')]
+CHECK - EC11 bracket slot (mm): [1.55, 3.8]
+
+8. 代表性正电源路径与天线 · 35 µm 铜厚估算，不含负极、过孔和开关损耗
+PASS - routed pad/part data agree with placement: SG12L
+PASS - RF rectangle 6 x 18 mm outside substrate, minimum geometric gap 0.193 mm
+CHECK - Whole touching copper objects below can include T-branch overrun and skip short overlapping segments. Prefer the split V5 centreline report in the USB review.
+CHECK - U3.19 x9 to U3.9 and GND via by explicit copper, no open hole under EP, nearest GND via 2.52 mm from EP centre
+CHECK - U6.13 x1 to U6.10 and GND via by explicit copper, no open hole under EP, nearest GND via 1.80 mm from EP centre
+MODEL - VBUS   J1.A4B9   to U4.6      22.85 mm, 1 vias,  32.62 mOhm trace estimate
+MODEL - V5     U4.1      to U2.20     32.84 mm, 1 vias,  36.90 mOhm trace estimate
+MODEL - V5     U4.1      to U5.6      50.24 mm, 2 vias,  55.00 mOhm trace estimate
+MODEL - V5     U4.1      to U7.1      44.06 mm, 1 vias,  48.22 mOhm trace estimate
+MODEL - V33    U7.5      to U3.1      14.30 mm, 0 vias,  15.65 mOhm trace estimate
+MODEL - V33    U7.5      to U1.24     33.00 mm, 2 vias,  65.97 mOhm trace estimate
+MODEL - PORT5  U5.1      to J3.1      16.28 mm, 0 vias,  31.44 mOhm trace estimate
+MODEL - PORT5  U5.1      to U6.1      13.69 mm, 0 vias,  26.44 mOhm trace estimate
+MODEL - TYPE5  U6.12     to J2.A4B9   11.29 mm, 1 vias,  21.39 mOhm trace estimate
+MODEL - H33    U2.21     to U9.5      24.93 mm, 2 vias,  57.11 mOhm trace estimate
+PASS - routed pad/part data agree with placement: SG12L-S
+PASS - RF rectangle 6 x 18 mm outside substrate, minimum geometric gap 0.193 mm
+CHECK - Whole touching copper objects below can include T-branch overrun and skip short overlapping segments. Prefer the split V5 centreline report in the USB review.
+CHECK - U3.19 x9 to U3.9 and GND via by explicit copper, no open hole under EP, nearest GND via 2.81 mm from EP centre
+CHECK - U6.13 x1 to U6.10 and GND via by explicit copper, no open hole under EP, nearest GND via 1.80 mm from EP centre
+MODEL - VBUS   J1.A4B9   to U4.6      25.50 mm, 4 vias,  36.41 mOhm trace estimate
+MODEL - V5     U4.1      to U2.20     32.44 mm, 1 vias,  36.46 mOhm trace estimate
+MODEL - V5     U4.1      to U5.6      49.68 mm, 2 vias,  54.38 mOhm trace estimate
+MODEL - V5     U4.1      to U7.1      44.06 mm, 1 vias,  48.22 mOhm trace estimate
+MODEL - V33    U7.5      to U3.1      14.30 mm, 0 vias,  15.65 mOhm trace estimate
+MODEL - V33    U7.5      to U1.24     57.44 mm, 2 vias,  98.90 mOhm trace estimate
+MODEL - PORT5  U5.1      to J3.1      16.64 mm, 0 vias,  32.14 mOhm trace estimate
+MODEL - PORT5  U5.1      to U6.1      15.06 mm, 2 vias,  29.08 mOhm trace estimate
+MODEL - TYPE5  U6.12     to J2.A4B9    5.85 mm, 1 vias,  11.07 mOhm trace estimate
+MODEL - H33    U2.21     to U9.5      31.50 mm, 2 vias,  72.17 mOhm trace estimate
+
+9. 电流、折返充电、时序和 LED 平均电流敏感性演算
+MODEL - STM32 + two phase rails + four columns: 27.545 + 12.121 + 4.408 = 44.074 mA
+MODEL - LED wired: 24-pixel full white mean 20.33 mA; max across 24..32 = 20.33 mA
+MODEL - LED USB+BLE: 24-pixel full white mean 13.55 mA; max across 24..32 = 13.55 mA
+MODEL - LED 5 V only: 24-pixel full white mean 33.88 mA; max across 24..32 = 33.88 mA
+MODEL - common nominal limits 500.0 mA at J1, 240.96 mA over J2 and J3 together
+MODEL - deliberately mixed estimates with 2x100 mA loads and high-speed hub typical: 342.6 mA before ESP and auxiliary loads
+MODEL - Q1 delay at 5 V for 1 / 2.5 V gate = 4.99 16.04 ms
+MODEL - U9 fault delay at 3.0 V, nominal RC and VT+ endpoints = 32.25 45.56 ms
+MODEL - U5 zero extra load, nominal 400 uF, short/limit 1.00: 8.30 ms
+MODEL - U5 zero extra load, nominal 400 uF, short/limit 0.65: 10.22 ms
+MODEL - U5 zero extra load, nominal 400 uF, short/limit 0.54: 11.12 ms
+MODEL - U5 zero extra load, nominal 400 uF, short/limit 0.40: 12.68 ms
+MODEL - example only, 480 uF, 5.25 V, 85% limit, alpha 0.4: 18.79 ms
+CHECK - load must be below available start current; 100 mA constant load vs 40% limit gives inf
+MODEL - WS2812B-2020-V6 high0 low0 high1 low1 ns 333.33 958.33 625.0 666.67 reset us 337.12
+
+10. 本轮读取的板级文件 SHA-256
+f3d36bff18cc98d64f9ac07b0cc19b7f9dd8f076a21a5817b247b42e2d53abf2  C/placement.json
+dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a  C/layout.json
+2911e428d574fac92a71a5c7f4455e49f3dd368f3dfc821c2a336b2322cb847a  C/io.json
+41bc40d985db53539bf73732b3fe6670e25a897618abaf8d0d5bbe1e2b9ed5f9  S/placement.json
+b6f4ab2912e01d5a5c938172c1d54d3135a2a2ed8478f3e173d50ac0071286cc  S/layout.json
+d1078f9f91ef520de4787f44d37ddddc900fce36a13ecdc3692fa3e57d898bd4  S/io.json
+
+11. 实板未验证项目
+ROM 下载、USB 和浏览器实际枚举、蓝牙空口、VIA 写后掉电保持、深睡和 STOP 恢复、接口负载、静电与浪涌、天线、接插件实物适配。

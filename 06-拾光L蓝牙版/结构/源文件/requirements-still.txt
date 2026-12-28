@@ -1,0 +1,4 @@
+# Optional. Separate CPython 3.11 x64 virtual environment.
+numpy==1.26.4
+bpy==4.5.4
+Pillow==11.1.0

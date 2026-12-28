@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 B · 采购清单与实付核算</title><style>
+:root{font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#193b37;background:#f3f5ef;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{width:min(1030px,95%);margin:30px auto}h1{margin:0;font-size:clamp(26px,4vw,34px)}p{margin:.5rem 0;color:#415f58}
+header,footer,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+aside{background:#fff4dd;border-left:4px solid #dca141;padding:12px 16px;margin:13px 0;color:#714215}
+aside[data-state=over]{color:#8e361c;background:#ffe8d8;border-color:#bc4828}
+aside[data-state=ok]{color:#0c594b;background:#def5e9;border-color:#267661}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;overflow:hidden;margin-top:20px;border:1px solid #d3e2d6}
+.cards div{padding:14px 19px;background:white}.cards div:first-child{background:#17584e;color:white}
+.cards b{display:block;font-size:clamp(20px,3.4vw,30px)}
+button,input{font:inherit;color:inherit;border:1px solid #b6ccc5;border-radius:7px;background:white;padding:6px 12px}button{cursor:pointer}
+button.dark{color:white;background:#17584e}button:focus-visible,input:focus{outline:2px solid #c9942a;outline-offset:2px}
+input{width:102px;padding:6px 8px;text-align:right}input:invalid{background:#fff2e9;border:1px solid #bc4828}
+input::placeholder{color:#6b7d77}a{color:#146453}
+.scroll{overflow:auto;border-radius:10px;border:1px solid #dae5df;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:720px;text-align:right;background:white}
+td,th{padding:11px 14px;border-bottom:1px solid #e2e9e3}th,td:first-child{text-align:left}td:first-child{width:45%}
+thead{background:#dfebe4}thead th:not(:first-child){text-align:right}
+td:not(:first-child){white-space:nowrap}tbody tr:hover{background:#fbfaf3}
+td small{display:block}td label{font-weight:600}small{color:#516963;font-size:13px}
+details{margin-top:3px;font-size:13px;color:#516963}summary{cursor:pointer}
+tr[data-priority=yes]{background:#f9fbf4}tr[data-priority=yes] label{color:#9d561e}
+@media(max-width:720px){.cards{grid-template-columns:1fr 1fr}.cards div:first-child{grid-column:span 2}.cards div{padding:10px 14px}td,th{padding:9px}}
+@media print{button,footer,details{display:none}.cards div:first-child{color:#193b37}td,th{padding:4px 8px}.scroll{overflow:visible}table{min-width:0}tr{break-inside:avoid}}
+.eyebrow{letter-spacing:.1em;color:#146453;font-weight:700;font-size:12px}.intro{display:flex;justify-content:space-between;flex-wrap:wrap;margin:14px 0;gap:8px}.intro a{font-size:14px;font-weight:600}.panel{background:white;border-radius:10px;padding:16px 19px;margin:14px 0;border:1px solid #d6e4db}.panel details{font-size:14px}.panel summary{font-weight:700;color:#16584d}h2{font-size:19px;margin:0 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.grid>div{border-left:2px solid #b2cebe;padding-left:12px}.grid b{display:block;font-size:18px}.grid small{display:block}.tag{font-size:12px;padding:3px 8px;display:inline-block;border-radius:5px;background:#f9e8d2;color:#81471b}.cards .warn{color:#a93a1d}#budgetLabel{color:inherit}.tip{margin:12px 0;font-size:14px}td details{max-width:420px}td summary{color:#155c52}nav a{text-underline-offset:3px}#status{border-radius:0 9px 9px 0}.cards div{display:flex;flex-direction:column;justify-content:center}.cards b{line-height:1.3;margin:5px 0}.guide{font-size:14px} .guide a{white-space:nowrap} .guide summary{font-size:15px} .phead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.phead h2{margin:0}.cards small{color:inherit}.cardline{padding-top:10px}.phead .tag{margin-left:auto}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.grid>div{padding-left:8px}main{margin-top:13px}.panel{padding:12px 14px}.phead .tag{margin-left:0}}@media print{main{width:100%;margin:0}.grid{gap:6px}.intro,nav,.tip{display:none}.panel{break-inside:avoid}body{background:white}.cards{break-inside:avoid}}
+</style>
+<main><div class="eyebrow">SG12B　 /　拾光蓝牙版　 /　2026.12.27</div>
+<header><h1>采购清单与实付核算</h1><div class="actions"><button id="clear">清空实付</button><button id="export" class="dark">导出核价记录</button></div></header>
+<nav class="intro"><a href="采购清单.csv" download>下载采购清单 CSV</a><a href="../嘉立创下单审查.html">查看嘉立创下单审查</a><a href="../电路/SG12B-SCH.svg">电路连接图</a><a href="../电路/SG12B-pad.csv" download>焊盘表 CSV</a><a href="#items">逐项核价 ↓</a></nav>
+<p>首购一把，含余板、耗材和预计运费。总额上限 <strong>¥200.00</strong>。已备好焊接工具、电脑和 USB 电源，新增支出需补填。</p>
+<section class="cards" aria-live="polite"><div><span id="totalLabel">无券首购测算</span><b id="total">¥273.58</b></div><div id="stateCard" class="warn"><span id="budgetLabel">至少还需节省</span><b id="balance">¥73.58</b></div><div>五片沉金板合计上限<b id="room">¥55.59</b></div></section>
+<aside id="status" role="status">无券测算超出预算 73.58 元。尚未下单。</aside>
+<p><b>有明确数据口规格的备选</b>　<a href="https://item.jd.com/product/IvMk3OiVch6xVkqxL_FEwA.html" target="_blank" rel="noreferrer">绿联 CM806-35583</a> 标价 69.90 元，上行 USB-C，接键盘后余 1A + 2C 数据口。替代下表 24.80 元选项时，无券合计 318.68 元，板费上限 10.49 元。只有实际抵扣 126.17 元且其他费用不变，才降至 192.51 元。<a href="补充询价.md">查看规格与询价来源</a></p>
+<section class="panel"><div class="phead"><h2>无券基准</h2><span class="tag">板厂已报价 · 其余待核</span></div>
+<div class="grid cardline"><div><b>¥129.17　沉金板</b><small>5 片共计，未含快递。板费 20.00 ＋ 喷镀费 106.17 ＋ 手动两次确认 3.00。</small></div><div><b>¥24.80　成品 Hub</b><small>佳点电子 2A2C 比价线索，未核实选项、库存、外形与 C 口数据能力。</small></div><div><b>¥119.61　其余首购</b><small>电路 31.93、键盘件 38.68、结构 22.00、短线 5.00、耗材 6.00、物流 16.00。</small></div></div>
+<details class="guide"><summary>核对板厂报价与适用条件</summary><p>2026 年 12 月 27 日 09:42，本机<a href="https://www.jlc.com/newOrder/" target="_blank" rel="noreferrer">嘉立创在线计价</a>。双层 9.8 × 9 cm、单片 5 片、1.6 mm、1 oz、绿油白字、过孔盖油、沉金 1 μin。TG135 不指定，普通过孔沉铜不指定，常规赔付，免费客编，无 SMT 与钢网，AOI 飞针全测。</p><p>未填发票、确认订单方式、发货方式、地址、联系方式、快递六项。报价包括手动两次确认 3 元，未使用优惠券，板厂运费尚未结算。请以最终订单复核。<a href="../嘉立创下单审查.html">查看详细审查</a></p></details>
+<details class="guide"><summary>仅当实际抵扣 126.17 元时，首购测算为 147.41 元（资格未核）</summary><p>仅在<a href="https://www.jlc.com/coupons" target="_blank" rel="noreferrer">官方 2–4 层沉金券</a>适用于本账号和文件，并实际免掉 20 元板费及 106.17 元喷镀费时，保留手动两次确认 3 元。其余都按基准计时，首购为 <b>147.41 元</b>，余 52.59 元。未核领券资格，本页不会自动抵扣。仅在结算明确时将板费实付填为 3 元或实际显示值。</p><p>本设计为程序生成的 EDA 文件，专用券可能不适用。通用券与上月 PCB 已发货订单实付有关。可查<a href="https://www.jlc.com/portal/server_guide_65083.html" target="_blank" rel="noreferrer">打样规则</a>及<a href="https://www.jlc.com/portal/factoryVisitDetails/65741" target="_blank" rel="noreferrer">近期规则调整</a>。</p></details>
+<details class="guide"><summary>购买前先核对 Hub、主控、宽体芯片和键轴</summary><p>Hub 接入键盘后，至少还要有 USB-A 和 USB-C 各一个下行数据口可同时使用。辅助供电或纯充电口不计。短线需支持数据传输。<a href="https://manuals.plus/ae/3256810334612668" target="_blank" rel="noreferrer">EJAY HST-3A1C 和 HST-2A1C-CR</a> 可另行询价，外形与到手价待核。</p><p>低价 ESP32-S3 板须核实针序、排距、外形与原生 USB。U2 候选为华冠 PCF8574T/TR，参照<a href="https://datasheet.lcsc.com/datasheet/pdf/4b90e43acbd9bf893744018942fdd643.pdf#page=3" target="_blank" rel="noreferrer">规格书</a>核对地址与宽体封装。轴体须透光且能避开 2020 灯及焊点。主控、U2、键轴改按原预留额时多 15.69 元，整套将达 289.27 元。</p></details>
+</section>
+<section class="panel"><h2 id="items">按整单金额核算</h2>
+<p>板与 Hub 合计上限 <b id="both"></b>　按已填板费计算的 Hub 额度 <b id="hub"></b></p>
+<p class="tip">下方每行填实际应付小计。空白暂用参考值，0 表示已包含或无需花费。整包购买填整包价，快递只计一次。新购工具、代焊和漏项填最后一行。数据仅在本页临时保存，关闭前请导出。</p>
+<button id="expand">展开全部来源和核对事项</button></section>
+<div class="scroll"><table><thead><tr><th>零件与报价依据</th><th>首购</th><th>参考小计</th><th>实付小计</th><th>核算金额</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><small>仅核对金额，焊盘、针序、Hub 数据端口、打印件配合与亮度限制另行验收。</small><button id="print">打印核价单</button></footer>
+</main>
+<script>
+'use strict';
+const rows=[["主板","沉金板 5 片","90 × 98 mm 双层 FR-4，厚 1.6 mm，沉金 1 μin，5 片单片交付","单",1,1,129.17,"嘉立创无券报价","real","五片共计 129.17 元，装 1 片，余 4 片。含板费 20、喷镀 106.17、手动两次确认 3 元。不含运费。这里只填五片合计实付，不再另计确认费。"],["连接","USB Hub","佳点电子 MTT 2A2C USB 2.0 带辅助供电款或等效成品","个",1,1,24.8,"比价线索","jia","比价页 24.80 元，具体选项待核。键盘占用一口后，还需 A 和 C 各一数据口能同时工作。核上行线是否随附、壳体尺寸及绑带避让。"],["电路","U1","ESP32-S3 SuperMini，ESP32-S3FH4R2","块",1,1,13.6,"同芯片待核","esp2","双排 9 针，脚距 2.54 mm、排距 15.24 mm，外形按 23.5 × 18 mm。核实针序及原生 USB-C，不能只看商品名。 此价未证实与本板针序一致。"],["电路","U1 排针","2.54 mm 直插单排 1×40 拆成两段 1×9","条",1,1,0.2,"商家标价","header","1 条裁两段，余下 22 个针位。"],["电路","U2","华冠 HGSEMI PCF8574T/TR，SOP-16W，1.27 mm 脚距","片",1,1,4.5,"替代件单片目标","pcf3","规格书支持 3.3 V、100 kHz。勿选 AT 或窄体。4.50 元为询价目标。原 NXP PCF8574T/3,518 参考 9.79 元。"],["电路","U3","SN74AHCT1G125DBVR，SOT-23-5","片",1,1,2,"估算","ahct","核对 AHCT 和 DBV 后缀。"],["电路","R1、R2","4.7 kΩ，0603，1%","颗",2,10,0.04,"商家区间上限","r","I²C 上拉。"],["电路","R3","330 Ω，0603，1%","颗",1,10,0.04,"商家区间上限","r","RGB 数据信号串联。"],["电路","R4","10 kΩ，0603，1%","颗",1,10,0.04,"商家区间上限","r","RGB 输入下拉。"],["电路","C1–C22","0.1 µF，0603","颗",22,30,0.05,"商家标价","c1","20 颗灯及两颗芯片各 1 颗。"],["电路","C23","4.7 µF，0805","颗",1,5,0.16,"商家标价","c2","核对封装与直流偏压下的有效容值。"],["电路","D1–D16","1N4148W，SOD-123","只",16,16,0.12,"商家标价","d","与 WS 后缀的 SOD-323 封装不同。 散件 16 只无备件。"],["电路","L1–L20","Worldsemi WS2812B-2020-V6","颗",20,22,0.2824,"商家标价","led","正面 12 颗键灯和 4 颗旋钮灯，背面 4 颗底灯。 另留 2 颗。"],["键盘件","K1–K12 轴座","凯华 MX 标准热插拔轴座","只",12,12,0.5,"同类估算","socket","核对背面焊盘与开孔，勿买矮轴座。 无备件。"],["键盘件","K1–K12 轴体","透光 MX 三脚轴，底壳避开 SMD 灯","颗",12,12,0.6,"历史参考","wind","历史风铃轴成本仅作参照，未核当前 12 颗散买价、针脚与 2020 灯避让。原轴按 1.20 元/颗估。"],["键盘件","K1–K12 键帽","1U 十字口、同高度，透光或半透明","颗",12,12,1.15,"同类估算","cap","若按整套出售应计全套价格。"],["键盘件","E1–E4","立式 EC11 按压编码器，6 mm D 轴，兼容 EC11E_SW 孔位","只",4,4,2.5,"同类估算","enc","A/C/B 脚距 2.5 mm，两定位脚间距 11.2 mm，按压脚间距 5 mm，两排信号脚相距 14.5 mm。EC11D 只作价格参照。"],["键盘件","E1–E4 旋钮帽","直径约 15 mm，D 形内孔按实物匹配","个",4,4,0.42,"商家标价","knob","创造迷 CZM3666 标称 6 × 4.5 mm 半轴孔，核实扁位、柄长及按压行程。"],["结构","打印件","A 底盒、B 定位板、C 顶盖、T 试孔片","套",1,1,17,"材料估算","shell","四件约 43.628 cm³，17 元为打印目标。分件最低收费、支撑和试孔片另寄费用均要计入。"],["结构","上板","M2 × 16 mm 螺钉","颗",4,4,0.15,"估算","","对穿固定。 按散件估算，若有整包最低要求，填整包价。"],["结构","顶盖","尼龙 M2 × 20 mm 螺栓及配套尼龙螺母","套",2,2,0.5,"估算","","两组均用绝缘尼龙件。核螺栓头能落入凹槽。 按散件估算，若有整包最低要求，填整包价。"],["结构","紧固","M2 螺母，上板用","颗",4,4,0.1,"估算","","装好后不能碰焊点。 按散件估算，若有整包最低要求，填整包价。"],["结构","脚垫","4 mm 厚自粘防滑脚垫","枚",4,4,0.25,"估算","","压紧后与桌面仍有间隙。"],["结构","支架绑带","10 mm 宽魔术贴或扎带，按 Hub 外形定长","条",2,2,1,"估算","","避开端口和天线。"],["连接","短线","USB-A 至 USB-C 短数据线","根",1,1,5,"估算","","Hub 到键盘，要求供电及数据均能通过。"],["杂项","耗材","小包装焊锡、助焊剂与清洁耗材","份",1,1,6,"估算","","按已有烙铁等工具，整包购入不足时填实价。"],["杂项","物流","所有包裹运费合计","项",1,1,16,"估算","logi","包括 PCB、打印件及全部材料的实付运费。按两单各 8 元、其余免邮估算。已含在别行的运费不重复计算。"],["杂项","其他支出","工具、电源、转接件、代焊与其他漏项","项",1,1,0,"自行补填","","默认已有工具、电脑和 USB 5 V 供电，自行焊接。另购或委托加工时填入实付金额，无此项时填 0。"]], refs={"ahct":["立创商城 C7484","https://item.szlcsc.com/7961.html","确认料号和 SOT-23-5 封装。小批量价格待核，先按一片 2 元留款。"],"header":["禾邦排针","https://www.hebangdianzi.com/list-16-0.html","2.54 mm、1×40 普通单排针约 0.20 元/条。"],"d":["禾邦开关二极管","https://hebangdianzi.com/list-4-20.html","1N4148W（SOD-123）和 1N4148WS（SOD-323）1 只档均为 0.12 元。后缀和封装不同。"],"r":["禾邦 0603 电阻","https://hebangdianzi.com/list-2-7.html","0603 1% 电阻标价区间 0.016–0.04 元/颗，按上限和每种 10 颗预留，店铺起订量需复核。"],"c1":["禾邦 100 nF","https://hebangdianzi.com/list-3-12-3.html","0603、50 V、10%，5 颗档 0.05 元/颗。"],"c2":["禾邦 4.7 µF","https://hebangdianzi.com/list-3-13-4.html","0805、50 V，5 颗档 0.16 元/颗。"],"led":["油柑网 354553","https://youganw.com/product/detail/354553","WS2812B-2020-V6，标价 0.2824 元/颗，1 颗起购，页面快照库存足 25 颗。"],"enc":["迪姆科技 EC11D","https://www.easychips-dm.com/cn/product/EC11D.html","20 定位、20 脉冲、带按压，页面参考价 1.60 元/只，标有 100 只/盒。散买暂按 2.50 元/只估，仍要核对焊脚图。"],"knob":["创造迷 CZM3666","https://www.chuangzaomi.com/product/98960.html","外径 15 mm、6 × 4.5 mm 半轴孔，塑料帽 0.42 元/个。未确认与具体编码器匹配，按 0.50 元/个留量。"],"socket":["同类项目实际用料","https://oshwhub.com/shirllen/hitbox","两种轴座合计 40 只花费 19.50 元，仅参照数量级。该项目有矮轴，不能照买其轴与轴座。"],"cap":["XDA 无刻键帽参考","https://www.taouq.com/id-bN3Q3P3ugtoRrGqJ8ruyyQSQt6-BmWKKNHrQ62K875hD/","同类无刻帽比价页约 1.15 元，具体数量和配色需核准。需透光字或浸染时重新核价。"],"shell":["嘉立创 9600 白色树脂调价说明","https://www.jlc-3dp.cn/companyNewsDetails/65492.html","0.30 元/g，未考虑起步价、后处理、精度要求、分件及运费。"],"jia":["佳点电子 MTT 2A2C USB 2.0 比价页","https://tao.hooos.com/goods_N0rKVwMh5tG8NRrvGkFxxyiRtB-rkOPPMubdOgRaXZiR.html","标价 24.8 元，未再扣淘金币。具体选项、尺寸、随附线材、C 口数据功能和付费金额均需核。"],"logi":["嘉立创包邮条件","https://www.jlc.com/portal/server_guide_4105.html","样板指定方式下单和特定配送可包邮，以结算页显示为准。"],"esp2":["勇泰发电子 S3FH4R2 比价页","https://www.taouq.com/id-3wn2eoDSAtYe2XZVeju0Rgf9tJ-8ZkvvmF0DpJ3Kj9tA/","标价 13.60 元，未核准排距及 USB 走线，不能借此认定符合设计。"],"pcf3":["立创商城 C2987288","https://item.szlcsc.com/3440020.html","华冠型号与封装。待核可买到的单片价格。"],"wind":["开源项目轴体成本记录","https://oshwhub.com/lyj0329/dactyl-helloword-ergonomic-keyboard-esp32","风铃轴历史成本，未核小批量与灯位。"],"real":["嘉立创下单审查","../嘉立创下单审查.html","2026 年 12 月 27 日 09:42 本机在线报价。"]};
+const by=id=>document.getElementById(id), fmt=c=>(c/100).toFixed(2), show=c=>'¥'+fmt(c);
+const cost=r=>Math.round(r[5]*r[6]*100), quotes=rows.map(()=>null);
+by('rows').innerHTML=rows.map(([group,name,spec,unit,n,q,p,kind,key,info],i)=>{
+ const price=fmt(cost(rows[i])),ref=refs[key];
+ return '<tr data-priority="'+(i<2?'yes':'no')+'"><td><label for="i'+i+'">'+name+'</label><small>'+spec+'</small><small>用 '+n+' '+unit+'　参考单价 '+p+' 元</small><details><summary>'+kind+'</summary>'+info+' '+(ref?'<a target="_blank" rel="noreferrer" href="'+ref[1]+'">'+ref[0]+'</a>　'+ref[2]:'')+'</details></td><td>'+q+' '+unit+'</td><td>'+price+'</td><td><input id="i'+i+'" min="0" type="number" step=".01" inputmode="decimal" placeholder="待核"></td><td id="v'+i+'"></td></tr>'
+}).join('');
+function update(){
+ let total=0,invalid=false,missing=0;
+ rows.forEach((r,i)=>{
+  const node=by('i'+i);
+  invalid ||= !node.validity.valid;
+  const amount=quotes[i]=(node.value===''?null:Math.round(Number(node.value)*100));
+  if(amount===null)missing++;
+  const actual=amount??cost(r);
+  by('v'+i).textContent=fmt(actual);total+=actual;
+ });
+ const balance=20000-total,maxPCB=balance+(quotes[0]??cost(rows[0]));
+ by('export').disabled=invalid;
+ const maxHub=balance+(quotes[1]??cost(rows[1])), maxBoth=maxPCB+(quotes[1]??cost(rows[1]));
+ by('both').textContent=invalid?'—':maxBoth<0?'两者全免仍超支':show(maxBoth);
+ by('hub').textContent=invalid?'—':maxHub<0?'即使免费也会超支':show(maxHub);
+ by('totalLabel').textContent=missing===rows.length?'无券首购测算':missing?'实付与未填参考合计':'已填实付合计';
+ by('stateCard').className=balance<0?'warn':''; by('budgetLabel').textContent=balance<0?'至少还需节省':'预算余量';
+ by('total').textContent=invalid?'—':show(total);
+ by('balance').textContent=invalid?'—':show(Math.abs(balance));
+ by('room').textContent=invalid?'—':maxPCB<0?'板费全免仍超支':show(maxPCB);
+ by('status').dataset.state=invalid||balance<0?'over':missing?'partial':'ok';
+ by('status').textContent=invalid?'请检查红框。实付金额需为非负数，最多两位小数。':(missing?'尚有 '+missing+' 项费用待核。':'全部费用已手工填写。')+(balance<0?'当前合计超过 200 元，采购预算未通过。':missing?'这里显示的是测算金额，不能据此认定已达标。':'按所填金额，首购合计未超过 200 元。');
+ return {missing,total,balance,maxPCB};
+}
+document.addEventListener('input',update);
+by('clear').onclick=()=>{if(!confirm('清空已填金额吗？'))return;rows.forEach((r,i)=>by('i'+i).value='');update()};
+by('expand').onclick=()=>{const elements=[...document.querySelectorAll('details')],expand=elements.some(el=>!el.open);elements.forEach(el=>el.open=expand);by('expand').textContent=expand?'收起全部来源和核对事项':'展开全部来源和核对事项'};
+by('print').onclick=()=>window.print();
+by('export').onclick=()=>{
+ const {missing,total,balance}=update();if(by('export').disabled)return;
+ const list=[['分类','位号或配件','规格','首购量','单位','参考小计','实付小计','核算金额','状态','核对要求'],
+ ...rows.map((r,i)=>[r[0],r[1],r[2],r[5],r[3],fmt(cost(r)),quotes[i]===null?'':fmt(quotes[i]),fmt(quotes[i]??cost(r)),quotes[i]===null?'待核':'手填',r[9]]),
+ ['合计',fmt(total)],['余量',fmt(balance)],['待核项',missing]];
+ const data=list.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));
+ link.href=url;link.download='拾光B-采购核价记录.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+update();
+</script></html>

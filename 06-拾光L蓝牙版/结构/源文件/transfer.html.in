@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 12L · 给这台键盘留个名字</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#173e40;background:#f5f6ef}
+main{width:min(1140px,92%);margin:auto}header,.nav,.head,.actions,.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header,.head,.line{justify-content:space-between}header{padding:25px 0 20px;border-bottom:1px solid #d1dfd9;font-size:14px}.nav{gap:22px}
+a{color:#17685d;text-underline-offset:4px}.nav a,.logo{text-decoration:none}.logo{font-weight:bold;font-size:19px;letter-spacing:.05em;color:inherit}
+small,.over{color:#59736d;font-size:13px}.over{display:block;letter-spacing:.15em;font:700 12px/1.5 Consolas,monospace;color:#237664}
+h1,h2{margin:.25em 0;letter-spacing:-.03em}h1{font-size:clamp(26px,4vw,51px);line-height:1.28}h2{font-size:23px}
+p{margin:8px 0 16px;color:#45635d}.head{padding:32px 0 7px}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.panel,.sample{position:relative;border-radius:22px}.panel{padding:28px;background:#fff;border:1px solid #d9e2db}
+.sample{display:grid;place-items:center;overflow:hidden;background:linear-gradient(155deg,#dceae5,#acd0c7);min-height:320px}.sample.pink{background:linear-gradient(155deg,#f7e7e3,#edc6c9)}
+.sample svg{width:94%;overflow:visible}.sample .over{position:absolute;top:25px;left:25px;color:#214740}.sample .scale{position:absolute;bottom:22px;right:25px;letter-spacing:.085em;font:12px/1.2 Consolas,monospace;color:#374f4c}
+input,button{font:inherit;color:inherit}button{cursor:pointer;border-radius:10px;background:white;padding:9px 15px;border:1px solid #c9d9d4;font-size:14px}button:hover,.nav a:hover{text-decoration:underline;text-underline-offset:5px}button[aria-pressed="true"]{border-color:#347669;background:#e7f1ed;color:#194d43;font-weight:bold}
+input{display:block;width:100%;margin:7px 0 5px;padding:12px 15px;font-size:18px;border:1px solid #bed5cb;border-radius:12px;background:#f9fbf9}input:focus-visible,button:focus-visible,a:focus-visible{outline-offset:3px;outline:2px solid #26796b}
+label,.label{font-weight:bold;font-size:14px}.line{padding-top:18px}.actions{margin:23px 0 12px}.primary{color:white;background:#19665a;border-color:#19665a}.choice{display:flex;gap:7px}
+.cols{display:grid;grid-template-columns: .95fr 1.25fr;gap:27px;margin:32px 0 45px;align-items:start}.paper{background:white;box-shadow:0 4px 18px #2640390a;border:1px solid #dbe5e0}#sheet{width:100%;height:auto;display:block}
+.steps{padding:18px 3px}.step{padding:15px 0 10px;border-top:1px solid #c9d9d4}.step b{display:block}.step span{display:inline-block;margin-right:10px;color:#277162;font:700 12px/1.2 Consolas,monospace}
+@media(max-width:840px){.grid,.cols{grid-template-columns:1fr}.panel{padding:22px}.sample{min-height:clamp(215px,48vw,332px)}.sample .over{top:18px;left:20px}.sample .scale{bottom:17px;right:18px}.head{padding-top:23px}.cols{margin-top:15px}.nav{gap:12px}.choice button{padding:7px 11px}}
+@page{size:A4 portrait;margin:0}
+@media print{body,main,.cols,.paper{width:210mm;height:297mm;margin:0;padding:0;display:block;border:0;box-shadow:none;background:white}#sheet{width:210mm;height:297mm}header,.head,.grid,.steps,.noPrint{display:none!important}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<main>
+<header><a class="logo" href="装配说明.html">拾光 12L</a><div class="nav"><a href="装配透视.html">三维装配</a><a href="原图对照.html">照片对照</a><a href="装配说明.html">结构手册</a></div></header>
+<div class="head"><div><span class="over">A7 &nbsp; / &nbsp; YOUR NAME HERE</span><h1>给这台键盘留个名字</h1><p>在无字牌的折角和双槽之间，放一行名字或想说的话。</p></div></div>
+<div class="grid">
+<div class="sample" id="stage">
+<span class="over">铭牌效果预览 &nbsp; / &nbsp; 68 × 18.08 mm</span>
+<svg id="tag" viewBox="6 58 81.4 30" xmlns="http://www.w3.org/2000/svg" aria-label="自填牌面预览" role="img">
+<defs>
+<linearGradient id="top" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#f8f3e9"/></linearGradient>
+<filter id="shadow" x="-35%" y="-65%" width="170%" height="255%"><feGaussianBlur stdDeviation="1.85"/></filter>
+<path id="outline" d="M15.3 62.22 H76.7 Q80.7 62.22 80.7 66.22 V78.2 Q80.7 80.3 78.6 80.3 H20.37 Q19.5 80.3 18.89 79.69 L13.31 74.11 Q12.7 73.5 12.7 72.63 V64.82 Q12.7 62.22 15.3 62.22Z"/>
+</defs>
+<use href="#outline" fill="#203734" opacity=".28" transform="translate(.7 2.7)" filter="url(#shadow)"/>
+<use href="#outline" fill="#aaa99e" transform="translate(0 .9)"/>
+<use href="#outline" fill="#e4dfd5"/><path d="M16.2 63.88 H76.5 Q79.04 63.88 79.04 66.4 V77.8 Q79.04 78.64 78.22 78.64 H20.2 L14.36 72.8 V65.6 Q14.36 63.88 16.2 63.88Z" fill="url(#top)" stroke="#fffdf7" stroke-width=".18"/>
+<g id="marks" color="#23645c">[[MARKS]]</g>
+<text id="namePreview" x="47.3" y="72.65" fill="#23645c" font-size="4.6" text-anchor="middle" font-weight="700">拾光 12L</text>
+</svg>
+<span class="scale">可用贴字区 &nbsp;44 × 9 mm</span></div>
+<div class="panel">
+<label for="copy">铭牌文字</label>
+<input id="copy" maxlength="32" placeholder="写一句短短的话" autocomplete="off" value="拾光 12L">
+<small id="hint" aria-live="polite">建议 9 个汉字以内。留空可手写。</small>
+<div class="line"><span class="label">预览字色</span><div class="choice"><button id="teal" aria-pressed="true">松绿</button><button id="berry" aria-pressed="false">莓粉</button></div></div>
+<div class="line"><span class="label">字形</span><div class="choice"><button id="sans" aria-pressed="true">黑体</button><button id="serif" aria-pressed="false">宋体</button></div></div>
+<div class="actions"><button class="primary" id="print">打印整页纸样</button><button id="save">下载 SVG</button><button id="reset">重置</button></div>
+<small>两种字色会一起排到 A4 纸上。名字只用于当前页面，刷新后恢复默认。</small>
+</div></div>
+<div class="cols">
+<div class="steps">
+<span class="over">PRINT AT 100%</span><h2>先用普通纸试一下</h2>
+<p>右侧纸样包含三套键帽的原尺寸字形，各有彩色与黑色两份。键位参照原作照片，字体、图案与两个铭牌是本项目重绘的版本。底部留了自填名字的位置。</p>
+<div class="step"><b><span>01</span>选无字牌</b><p>只打印一片 <a href="加工/通用选件/badge-blank.stl">无字牌 STL</a>。本页生成贴字和描字纸，实体模型仍保留左折角和右下双槽。</p></div>
+<div class="step"><b><span>02</span>按 100% 打印</b><p>选 A4 纵向、无页边距，关闭页眉页脚与自动缩放。纸上校准线应长 50 毫米。自填姓名用本机字体，换电脑打印请先检查字形。</p></div>
+<div class="step"><b><span>03</span>把名字放上去</b><p>裁去四角标记，靠铭牌中央试摆，留开折角和双槽。可用细笔按纸样描字，或自备薄贴膜印刷，压平后修边。</p></div>
+<small>手机和平板的打印设置可能会缩放。需要矢量文件时使用下载按钮，也可打开<a href="预览/A7-键帽与铭牌描字纸.svg">原始纸样</a>。</small>
+</div>
+<div class="paper">[[SHEET]]</div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),labels=[...document.querySelectorAll('#sheet .name')];
+const tint=['#23645c','#ae4862'],families=['"Microsoft YaHei UI","PingFang SC",sans-serif','"Songti SC",SimSun,serif'];
+let swatch=0,font=0;
+function state(keys,i){keys.forEach((k,j)=>$(k).setAttribute('aria-pressed',String(j===i)))}
+function draw(){
+ const text=$('copy').value.trim(),n=$('namePreview');n.textContent=text;n.setAttribute('font-family',families[font]);n.setAttribute('font-size',4.6);
+ const len=n.getComputedTextLength(),h=4.6*Math.min(1,42/Math.max(.1,len));
+ for(const el of [n,...labels]){el.textContent=text;el.setAttribute('font-family',families[font]);el.setAttribute('font-size',h.toFixed(3));el.setAttribute('y',((el===n?71.04:217)+h*.35).toFixed(3))}
+ n.setAttribute('fill',tint[swatch]);$('marks').setAttribute('color',tint[swatch]);$('stage').classList.toggle('pink',swatch===1);
+ $('hint').textContent=text?(h<2.7?'字高已缩至 '+h.toFixed(1)+' mm，建议缩短以方便描字。':'已排入 44 × 9 mm 的贴字区。留空可手写。'):'已留空，两张贴字框可手写。';
+ state(['teal','berry'],swatch);state(['sans','serif'],font)
+}
+$('copy').oninput=draw;['teal','berry','sans','serif'].forEach((k,i)=>$(k).onclick=()=>{if(i<2)swatch=i;else font=i-2;draw()});
+$('reset').onclick=()=>{$('copy').value='拾光 12L';swatch=font=0;draw()};
+$('print').onclick=()=>{draw();window.print()};
+$('save').onclick=()=>{draw();const xml=new XMLSerializer().serializeToString($('sheet'));const link=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml;charset=UTF-8'}));link.href=url;link.download='拾光12L-键帽与铭牌-A4.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+draw();if(document.fonts)document.fonts.ready.then(draw);
+</script></body></html>

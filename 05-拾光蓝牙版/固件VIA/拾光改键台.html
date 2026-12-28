@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 12+4 · 双模改键台</title>
+<style>
+:root{--bg:#f4f5ee;--ink:#133f37;--text:#315a50;--line:#ccdcd2;--hi:#a7dfc4;--red:#f78479;--card:#fffdf6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:28px 20px 56px;max-width:1180px;font:15px/1.6 "Microsoft YaHei UI",sans-serif;color:var(--ink);background:var(--bg)}
+header,.row,.bar,.heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.heading{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:.04em}h2{font-size:19px}small,.sub{font-size:13px;color:var(--text)}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:9px;padding:8px 12px;max-width:100%}
+button{cursor:pointer;font-weight:550}button:hover{border-color:var(--ink)}button:disabled{opacity:.46;cursor:default}.dark,.active{color:white;background:var(--ink);border-color:var(--ink)}
+.bar{margin:18px 0 20px;background:#ddece3;border-radius:12px;padding:12px 16px}
+#status{flex:1;min-width:190px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+article{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card);min-width:0}
+.heading{margin-bottom:12px}.pad{background:var(--ink);padding:14px;border-radius:15px;margin:13px 0 10px}
+.keys,.encoders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.encoders{margin-bottom:14px}
+.enc{display:grid;gap:4px;text-align:center;color:#e5f6ef}
+.enc button,.keys button{font-size:13px;border:0;overflow-wrap:anywhere;padding:5px 3px;line-height:1.35}
+.enc button{background:#cbe5d6;color:#133f37;min-height:34px}.enc .knob{background:#97d2b9;min-height:42px}
+.keys button{background:#fff6df;box-shadow:inset 0 -4px #dddbc9;min-height:60px;color:var(--ink)}
+.keys button:last-child{background:#ffaba2;box-shadow:inset 0 -4px #d9766a}
+.pad button.selected{outline:3px solid #ffbf40;outline-offset:0}
+#slot{border-top:1px solid var(--line);padding-top:12px;margin:15px 0 8px}
+.mod{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mod label{background:#edf4ee;padding:5px;border-radius:7px}
+.mod input{accent-color:var(--ink)}
+#layers{display:flex;gap:4px;flex-wrap:wrap}#layers button{padding:6px 11px}
+#steps>div{display:flex;align-items:center;gap:8px;margin-top:8px}#steps select{flex:1;min-width:0}
+#palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#palette label{display:grid;gap:3px;text-align:center;font-size:13px}
+input[type=color]{padding:1px;width:100%;height:33px;border-radius:6px;cursor:pointer}
+#divisors{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#divisors label{display:grid;gap:2px}#divisors select{padding:6px}
+.stack{display:grid;gap:16px;min-width:0}
+footer{margin-top:18px}
+#testlog{font:14px/1.7 "Consolas","Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:900px){.grid{grid-template-columns:1fr}body{padding:15px}article{padding:14px}}
+@media(max-width:530px){body{padding:10px}h1{font-size:23px}.keys,.encoders{gap:5px}.pad{padding:8px}.enc button,.keys button{font-size:11px}.mod{gap:4px}}
+</style></head>
+<body>
+<header><div><h1>拾光 12+4 <small>双模改键台</small></h1><p class="sub">ESP32-S3 · 通过 USB 修改，蓝牙与有线共用同一份配置</p></div>
+<div class="row"><button id="load">导入 JSON</button><input id="file" type="file" accept=".json" hidden><button id="dump">导出 JSON</button><button id="reset">载入默认值</button></div></header>
+<div class="bar"><button id="connect" class="dark">连接串口</button><button id="read" disabled>读取设备</button><button id="write" disabled class="dark">写入并校验</button><span id="status" role="status">离线编辑中。仅写入并校验后才更改设备。</span></div>
+<div class="grid">
+<div class="stack">
+<article>
+<div class="heading"><h2>键位与旋钮</h2><div id="layers"></div></div>
+<div class="pad"><div id="encoders" class="encoders"></div><div id="keys" class="keys"></div></div>
+<p class="sub">点选一个位置，再修改下方功能。旋钮的按压、左转和右转各占一个位置。</p>
+<h2 id="slot"></h2><div id="action"></div>
+<p class="sub" style="margin-top:12px">组合按键始终保留。按住 E1 和 E4 约 1 秒切换有线与蓝牙，按住 E2 和 E3 约 1 秒循环切换四层。</p>
+</article>
+<article>
+<div class="heading"><h2>快捷键序列</h2><select id="macro"></select></div>
+<p class="sub">每组最多 8 步，空白步骤跳过。编辑完请将键位功能设为相应的“宏”。</p>
+<div id="steps"></div>
+</article>
+</div>
+<div class="stack">
+<article><div class="heading"><h2>20 区灯光</h2><select id="effect"><option>熄灭</option><option>常亮</option><option>呼吸</option><option>按键响应</option></select></div>
+<div class="row"><label for="level">亮度</label><input id="level" type="range" min="0" max="16"><output id="brightness"></output></div>
+<div id="palette"></div>
+<div class="row"><button id="same">全部跟随 K1</button><button id="mint">恢复配色</button></div>
+<p class="sub" style="margin-top:10px">色块用于选色。硬件亮度上限为 16/255，全灯点亮时会进一步限亮。</p></article>
+<article><h2>旋钮方向与步进</h2><div id="divisors"></div>
+<p class="sub">转两格才响应一次时，试着从 4 改为 2。每只可独立改变方向。</p></article>
+<article><div class="heading"><h2>上板测试</h2><button id="test" disabled>开始测试</button><button id="query" disabled>查看状态</button></div>
+<p id="testlog">先连接设备。测试时只显示物理输入，停止发送 HID 动作。</p></article>
+</div></div>
+<footer class="sub">用桌面 Chrome 或 Edge 打开。请选择拾光板的 USB 串口。当前页面只支持 SG01 协议，不能导入 VIA 定义或其他型号的配置。</footer>
+<script id="codec">
+"use strict";
+const names={0:"停用",40:"Enter",41:"Esc",42:"退格",43:"Tab",44:"空格",45:"-",46:"=",47:"[",48:"]",49:"反斜杠",51:";",52:"单引号",53:"反引号",54:",",55:".",56:"/",57:"Caps Lock",70:"截图键",71:"Scroll Lock",72:"Pause",73:"Insert",74:"Home",75:"Page Up",76:"Delete",77:"End",78:"Page Down",79:"→",80:"←",81:"↓",82:"↑",83:"Num Lock",84:"小键盘 /",85:"小键盘 *",86:"小键盘 -",87:"小键盘 +",88:"小键盘 Enter",98:"小键盘 0",99:"小键盘 .",101:"菜单",
+0x10e2:"静音",0x10ea:"音量减",0x10e9:"音量加",0x10b5:"下一曲",0x10b6:"上一曲",0x10cd:"播放/暂停",0x2001:"上滚",0x2002:"下滚",0x5000:"下一灯效",0x5001:"亮度增加",0x5002:"亮度降低"};
+for(let i=0;i<26;i++)names[4+i]=String.fromCharCode(65+i);
+for(let i=0;i<10;i++)names[30+i]=String((i+1)%10);
+for(let i=0;i<12;i++){names[58+i]="F"+(i+1);names[104+i]="F"+(i+13);}
+for(let i=0;i<9;i++)names[89+i]="小键盘 "+(i+1);
+names[50]="非美式 #";names[100]="非美式反斜杠";
+for(let i=0;i<16;i++)names[0x3000+i]="宏 "+(i+1);
+for(let i=0;i<4;i++)names[0x4000+i]="切到第 "+i+" 层";
+names[0x4004]="透传到第 0 层";
+const modifiers=["Ctrl","Shift","Alt","Win"];
+function factory(){
+ const base=[0x10e2,74,0x0127,0x0117,0x011d,0x011c,0x0106,0x0119,0x0116,0x0109,0x0a16,0x0807,0x10b6,0x10cd,0x10b5,0x050d,0x10ea,0x10e9,0x2001,0x2002,0x012d,0x012e,0x032b,0x012b];
+ const presets=[[0x104,0x106,0x119,0x11b,0x105,0x10c,0x118,0x116,0x11d,0x31d,0x3000,0x4000],[62,0x23e,41,0x10f,74,75,78,77,80,44,79,0x4000],[41,82,74,75,80,81,79,78,43,40,77,0x4000]];
+ const keys=[base,...presets.map(a=>[...base.slice(0,4),...a,...base.slice(16)])];
+ const macros=Array.from({length:16},()=>Array(8).fill(0));macros[0].splice(0,2,0x104,0x106);
+ return {type:"SG01",keys,macros,rgb:Array.from({length:20},(_,i)=>i===11?"#ff3f4a":i===9?"#5bdda4":i>=12?"#3b8678":"#ffd490"),step:[4,4,4,4],level:6,effect:1};
+}
+function check(p){
+ const arr=(a,n,f)=>Array.isArray(a)&&a.length===n&&a.every(f);
+ const valid=(a,macro=false)=>Number.isInteger(a)&&a>=0&&a<65536&&
+ (a===0||(a<4096&&!!(a&255)&&!!names[a&255])||(a>=4096&&(!macro||a<12288)&&!!names[a]));
+ if(!p||p.type!=="SG01"||!arr(p.keys,4,r=>arr(r,24,a=>valid(a)))||!arr(p.macros,16,r=>arr(r,8,a=>valid(a,true)))||
+ !arr(p.rgb,20,c=>typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c))||!arr(p.step,4,v=>[1,-1,2,-2,4,-4].includes(v))||
+ !Number.isInteger(p.level)||p.level<0||p.level>16||!Number.isInteger(p.effect)||p.effect<0||p.effect>3)throw Error("配置格式或动作值无效");
+ return p;
+}
+function hex(v){return (v&255).toString(16).padStart(2,"0");}
+function pack(p){
+ check(p);return ("53473031"+[...p.keys.flat(),...p.macros.flat()].map(a=>hex(a)+hex(a>>8)).join("")+
+ p.rgb.map(c=>c.slice(1)).join("")+p.step.map(hex).join("")+hex(p.level)+hex(p.effect)).toUpperCase();
+}
+function unpack(raw){
+ if(!/^53473031[0-9a-f]{1028}$/i.test(raw))throw Error("读回数据长度或版本不符");
+ const b=raw.match(/../g).map(v=>parseInt(v,16));let i=4;
+ const grid=(r,c)=>Array.from({length:r},()=>Array.from({length:c},()=>b[i++]+256*b[i++]));
+ const keys=grid(4,24),macros=grid(16,8),rgb=Array.from({length:20},()=>"#"+hex(b[i++])+hex(b[i++])+hex(b[i++]));
+ return check({type:"SG01",keys,macros,rgb,step:b.slice(i,i+4).map(v=>v>127?v-256:v),level:b[i+4],effect:b[i+5]});
+}
+function label(a){
+ if(a===0||a>=4096)return names[a];
+ return [...modifiers.filter((m,i)=>a&(256<<i)),names[a&255]].join("+");
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const make=(tag,value,cls)=>{let n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n;};
+let cfg=factory(),page=0,slot=4,macro=0,dirty=false,port=null,reader,writer,online=false,busy=false,testing=false,pending=null;
+function say(t){$("status").textContent=t;}
+function change(){dirty=true;say("有未写入的改动，请导出文件或写入设备。");}
+function position(i){return i<4?"E"+(i+1)+" 按压":i<16?"K"+(i-3):"E"+(1+Math.floor((i-16)/2))+(i%2?" 右转":" 左转");}
+function actionControl(source,a,allow,commit){
+ const line=make("div",null,"mod"),select=make("select"),initial=a<4096?a&255:a;
+ for(const k in names){if(!allow&&+k>=12288)continue;select.add(new Option(names[k],k));}
+ select.value=initial;
+ const boxes=modifiers.map((m,i)=>{let lbl=make("label"),box=make("input");box.type="checkbox";box.checked=a<4096&&!!(a&(256<<i));lbl.append(box,m);return {lbl,box};});
+ function save(){
+  let b=+select.value;
+  if(b&&b<256)boxes.forEach(({box},i)=>{if(box.checked)b|=256<<i;});
+  commit(b);change();sync();
+ }
+ function sync(){for(let {box} of boxes){box.disabled=+select.value>=256||!+select.value;if(box.disabled)box.checked=false;}}
+ select.onchange=save;line.append(select);
+ for(let {lbl,box} of boxes){box.onchange=save;line.append(lbl);}sync();source.append(line);
+}
+function drawKeys(){
+ $("layers").replaceChildren();$("encoders").replaceChildren();$("keys").replaceChildren();
+ for(let i=0;i<4;i++){const b=make("button","层 "+i,page===i?"active":"");b.onclick=()=>{page=i;drawKeys();};$("layers").append(b);}
+ function control(i,prefix,cls=""){
+  const b=make("button",prefix+label(cfg.keys[page][i]),cls+(i===slot?" selected":""));
+  b.title=position(i);b.onclick=()=>{slot=i;drawKeys();};return b;
+ }
+ for(let i=0;i<4;i++){const enc=make("div",null,"enc");enc.append(make("span","E"+(i+1)),control(i,"按 · ","knob"),control(i*2+16,"↶ "),control(i*2+17,"↷ "));$("encoders").append(enc);}
+ for(let i=4;i<16;i++)$("keys").append(control(i,""));
+ $("slot").textContent="第 "+page+" 层　"+position(slot);
+ $("action").replaceChildren();
+ actionControl($("action"),cfg.keys[page][slot],true,v=>{cfg.keys[page][slot]=v;drawKeys();});
+}
+function drawMacro(){
+ $("steps").replaceChildren();
+ for(let i=0;i<8;i++){
+  let step=make("div");step.append(make("small",String(i+1)));
+  actionControl(step,cfg.macros[macro][i],false,v=>{cfg.macros[macro][i]=v;});
+  $("steps").append(step);
+ }
+}
+function drawPalette(){
+ $("palette").replaceChildren();
+ cfg.rgb.forEach((color,i)=>{
+   const n=make("label",i<12?"K"+(i+1):i<16?"E"+(i-11):"底 "+(i-15)),c=make("input");
+   c.type="color";c.value=color;c.oninput=()=>{cfg.rgb[i]=c.value;change();};n.append(c);$("palette").append(n);
+ });
+ $("level").value=cfg.level;$("brightness").textContent=cfg.level+" / 16";$("effect").selectedIndex=cfg.effect;
+}
+function drawAll(){
+ drawKeys();drawMacro();drawPalette();$("divisors").replaceChildren();
+ cfg.step.forEach((v,i)=>{
+  const n=make("label","E"+(i+1)),s=make("select");
+  for(const k of [4,2,1,-4,-2,-1])s.add(new Option((k>0?"正向":"反向")+" · "+Math.abs(k)+" 跳变",k));
+  s.value=v;s.onchange=()=>{cfg.step[i]=+s.value;change();};n.append(s);$("divisors").append(n);
+ });
+}
+for(let i=0;i<16;i++)$("macro").add(new Option("宏 "+(i+1),i));
+$("macro").onchange=e=>{macro=+e.target.value;drawMacro();};
+$("level").oninput=e=>{cfg.level=+e.target.value;$("brightness").textContent=cfg.level+" / 16";change();};
+$("effect").onchange=e=>{cfg.effect=e.target.selectedIndex;change();};
+$("same").onclick=()=>{cfg.rgb.fill(cfg.rgb[0]);drawPalette();change();};
+$("mint").onclick=()=>{cfg.rgb=factory().rgb;drawPalette();change();};
+function replaceable(){return !dirty||confirm("替换尚未写入的改动？");}
+$("reset").onclick=()=>{if(replaceable()){cfg=factory();drawAll();change();}};
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ try{const f=e.target.files[0];if(!f||!replaceable())return;if(f.size>65536)throw Error("文件大于 64 KB");
+ const input=check(JSON.parse(await f.text()));cfg=unpack(pack(input));drawAll();change();}
+ catch(err){say(err.message);}finally{e.target.value="";}
+};
+$("dump").onclick=()=>{const blob=new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"});
+ const a=make("a");a.href=URL.createObjectURL(blob);a.download="Shiguang-SG01.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);};
+function lock(){
+ $("connect").disabled=busy;$("connect").textContent=online?"断开":"连接串口";
+ for(const key of ["read","write","query","test"])$(key).disabled=busy||!online;
+ $("test").textContent=testing?"退出测试":"开始测试";
+}
+function receive(line){
+ if(line.startsWith("KEY ")){
+   let [,l,v]=line.split(" ").map(Number);
+   if(v>=0&&v<24&&l>=0&&l<4){slot=v;page=l;drawKeys();$("testlog").textContent="当前层 "+l+" · "+position(v)+"　设备处于测试模式";}
+   return;
+ }
+ if(!pending)return;
+ if(line.startsWith("ERR "))pending.fail(Error("设备拒绝命令 · "+line));
+ else if(line.startsWith(pending.tag))pending.ok(line);
+}
+async function request(text,tag){
+ let timer;
+ if(!writer||pending)throw Error("串口忙或不可用");
+ const reply=new Promise((ok,fail)=>{pending={ok,fail,tag};timer=setTimeout(()=>fail(Error("设备未按预期响应，请核对 USB 端口和固件。")),4500);});
+ try{const [line]=await Promise.all([reply,writer.write(new TextEncoder().encode(text+"\n"))]);return line;}
+ finally{clearTimeout(timer);pending=null;}
+}
+async function listen(own){
+ let line="";const decoder=new TextDecoder();
+ try{while(true){let {value,done}=await own.read();if(done)break;line+=decoder.decode(value,{stream:true});
+ let parts=line.split("\n");line=parts.pop().slice(-3000);for(const s of parts)receive(s.trim());}}
+ catch(err){say("串口已中断 · "+err.message);}
+ finally{own.releaseLock();if(reader===own){reader=null;if(pending)pending.fail(Error("串口已断开"));if(online){online=false;testing=false;lock();say("设备已断开。");}}}
+}
+async function close(){
+ online=false;testing=false;
+ if(reader){try{await reader.cancel();}catch{}reader=null;}
+ if(writer){try{writer.releaseLock();}catch{}writer=null;}
+ if(port){try{await port.close();}catch{}port=null;}
+ lock();
+}
+async function task(fn){
+ if(busy)return;busy=true;lock();
+ try{await fn();}
+ catch(e){say(e.message);}
+ finally{busy=false;lock();}
+}
+$("connect").onclick=()=>task(async()=>{
+ if(online){if(testing)await request("TEST 0","OK mode");await close();say("已断开。编辑内容仍保留在本页。");return;}
+ if(!navigator.serial)throw Error("此浏览器未开放 Web Serial。请使用桌面 Chrome 或 Edge，或从 localhost 打开页面。");
+ try{
+ if(port)await close();port=await navigator.serial.requestPort();
+ await port.open({baudRate:115200,bufferSize:4096});
+ await port.setSignals({dataTerminalReady:true,requestToSend:true});
+ reader=port.readable.getReader();writer=port.writable.getWriter();listen(reader);
+ await request("HELLO","SG01 518");online=true;say("拾光已连接。建议先读取设备并导出备份。");
+ }catch(e){await close();throw e;}
+});
+$("read").onclick=()=>task(async()=>{
+ if(!replaceable())return;
+ const raw=(await request("GET","DATA ")).slice(5);cfg=unpack(raw);drawAll();dirty=false;say("已读取 4 层键位、16 组宏和 20 颗灯的设置。");
+});
+$("write").onclick=()=>task(async()=>{
+ if(!confirm("将当前页面的全部配置写入这把键盘？设备原配置将被替换。"))return;
+ const data=pack(cfg);await request("PUT "+data,"OK saved");
+ if((await request("GET","DATA ")).slice(5)!==data)throw Error("写后读回不一致，请重新连接并读取。");
+ dirty=pack(cfg)!==data;say(dirty?"已保存写入时的配置，另有新改动。":"写入完成，读回 518 字节一致。");
+});
+$("test").onclick=()=>task(async()=>{
+ await request(testing?"TEST 0":"TEST 1","OK mode");testing=!testing;
+ $("testlog").textContent=testing?"请按键或转动旋钮，按压旋钮后请松开。":"已退出测试，键盘恢复正常。";
+});
+$("query").onclick=()=>task(async()=>{
+ const [,route,ready,layer,matrix,mode]=(await request("STATUS","STATE ")).split(" ");
+ testing=mode==="TEST";$("testlog").textContent=[route,ready==="READY"?"已连接":"等待主机","第 "+layer+" 层",matrix==="MATRIX_OK"?"矩阵在线":"未读到 PCF8574",testing?"测试":"正常"].join(" · ");
+});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+drawAll();lock();
+</script></body></html>

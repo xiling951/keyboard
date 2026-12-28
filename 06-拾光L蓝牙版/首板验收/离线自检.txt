@@ -1,0 +1,21 @@
+SG12L C5 首板检查工具开发核对
+仅坐标、映射和 DOM 模拟。未操作真实设备或浏览器，未生成实测记录。
+v24.13.0  jsdom 26.1.0
+Python 3.11.9
+
+PASS both layouts, 32 shared pads and nets, 64 rows in CSV
+PASS v1 migration archives 7 changed conclusions and prior timing, keeps notes/fail/skip and 12 comparable readings, blanks 8 additions and timing; v2 compatibility and malformed archive rejection
+PASS separate USB idle, U3 command and boot time bases, TYPE5 state and 1 s window instructions
+PASS 21 range prompts (17 existing and 4 conditional) at 105 boundary and blank cases, clearing, counts and rejection of incomplete records
+PASS 43 manual checks, 21 empty readings, 24 manual light checks, no network or persistent storage API
+PASS loading required, wrong layer, repeat, untrusted event, Escape, focus loss, modifier, missing release
+PASS both transports x 4 layers x 24 actions verify against actual Bench JSON, including encoder order and wrong-slot rejection
+PASS independent 30-detent confirmation, manual override, timeout and hidden-page stop
+PASS manual voltage warning, readback validation, text-only printing, no raw key data, full reset
+PASS embedded probe diagram, local export and restore via in-memory file mocks
+PASS populated v1 file import, all 8 pages show alerts, summary and print warnings, 2 simultaneous warnings, retest and v2 round-trip, rejected import leaves state unchanged
+PASS VIA v12 decoder L0 K1=Digit1 followed by 23 distinct ordinary usages; no modifiers or macros
+PASS VIA v12 decoder L1 K1=Digit2 followed by 23 distinct ordinary usages; no modifiers or macros
+PASS VIA v12 decoder L2 K1=Digit3 followed by 23 distinct ordinary usages; no modifiers or macros
+PASS VIA v12 decoder L3 K1=Digit4 followed by 23 distinct ordinary usages; no modifiers or macros
+PASS bundled Factory and VIA definition byte-identical to the firmware release

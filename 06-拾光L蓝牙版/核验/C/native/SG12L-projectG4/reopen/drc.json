@@ -1,0 +1,14 @@
+{
+  "detail": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1798438628994
+  },
+  "rats": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  }
+}

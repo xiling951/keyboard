@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "project": "SG12L-projectG4",
+  "variant": "C",
+  "eda": "JLCEDA Pro 4.1.128.eafc08c8",
+  "saved_atoms": 14359,
+  "schema_failures": 0,
+  "folder_files": 11,
+  "bundle_counts": {
+    "FOOTPRINT": 28,
+    "SYMBOL": 32,
+    "DEVICE": 49,
+    "BOARD": 1,
+    "SCH": 1,
+    "SCH_PAGE": 8,
+    "PCB": 1
+  },
+  "readback": {
+    "VIA": 181,
+    "LINE": 2366
+  },
+  "schematic_pins": 540,
+  "components": 159,
+  "exports": {
+    "Gerber.zip": "caed7f7cec848eb06b56a2de1f0b56b88b75450ac56e18c6f98b7fb909b28718",
+    "IPC-D-356A.ipc": "0c6ac762cd5250425233911463c557d7d836f271efe04b3891904948d1f34fc5",
+    "Netlist.net": "d64e6b0632eb87290d3c913be80e8739cef8390b636cc1cac0021a82835583eb",
+    "Placement.tsv": "77545d55226839ffc7f32e8e2e0304296f53dbd7129ff6c9c9f8502ffda641fc",
+    "BOM.tsv": "d7741252bde14db7d9772ace842c8c1526d447b7e81853d47a9524647145ea72",
+    "PcbInfo.txt": "890f7c367d43ec98a9860e2f47fa18bdc9cf291251d0fb08c7a26adc64b47066",
+    "Schematic.zip": "2ff4f4cac27f259daaa546f1db2f45bb10bfc80933fe9c3a8f91c2463af02088",
+    "Editable.epro2": "bd8c02ce53064cbc0b4c8cb68f272b7800760e77369bffa5287bc0e38d0421fa"
+  },
+  "layout_sha256": "dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a",
+  "stackup": {
+    "layer_ids": [
+      1,
+      2,
+      15,
+      16
+    ],
+    "order_with_dielectrics": [
+      [
+        1,
+        1000,
+        0.035
+      ],
+      [
+        361,
+        1001,
+        0.2104
+      ],
+      [
+        15,
+        1002,
+        0.0152
+      ],
+      [
+        362,
+        1003,
+        1.065
+      ],
+      [
+        16,
+        1004,
+        0.0152
+      ],
+      [
+        363,
+        1005,
+        0.2104
+      ],
+      [
+        2,
+        9000,
+        0.035
+      ]
+    ],
+    "mark": "SG12L G4",
+    "stack": "JLC04161H-7628"
+  },
+  "cam": true,
+  "networks": 109,
+  "opens": {},
+  "shorts": {},
+  "unmapped_or_floating": [],
+  "enIG_estimated_pct": 5.3374,
+  "enIG_with_walls_pct": 9.5834,
+  "layers": {
+    "G1": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "G2": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBL": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBO": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBP": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBS": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTL": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTO": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTP": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTS": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    }
+  },
+  "can_order": false
+}

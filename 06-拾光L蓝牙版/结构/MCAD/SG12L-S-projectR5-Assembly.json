@@ -1,0 +1,35 @@
+{
+  "layout": "b6f4ab2912e01d5a5c938172c1d54d3135a2a2ed8478f3e173d50ac0071286cc",
+  "Gerber": "d316caf4839cff36f458d2e15c0806f6ce3e06e1b0204a74c05af4caad6f831c",
+  "GKO": "ff74394b68f78d7ae8bfa7d9d25d188fe13a40dbd7c4a5ba669903a69a6f080c",
+  "stencil": "b6cc503251dc17406a7be22c29def2e2103e24a5ca2bf9b3c44a00a3db93b7e2",
+  "drill_count": 288,
+  "via_count": 190,
+  "cast_slots": 16,
+  "profile_vertices": 90,
+  "GTP": 141,
+  "GBP": 313,
+  "file": "SG12L-S-projectR5-Assembly.step",
+  "sha256": "5656666a1d7c44f19df3e53d15e69d8b14f835df79d49b9f3e59912560a2f8b5",
+  "instances": 302,
+  "solids": 337,
+  "readback_solids": 337,
+  "bounds": [
+    -4.3,
+    -98.1,
+    -14.1,
+    130.0,
+    4.3,
+    28.58
+  ],
+  "extents": [
+    134.3,
+    102.4,
+    42.68
+  ],
+  "volume_mm3": 149242.545317,
+  "volume_relative_error": 3.9816906311340736e-10,
+  "invalid_solids": [],
+  "assembly_occurrences": 310,
+  "styles": 272
+}

@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>保持 C5 走线，改用 1.6 mm 四层板会有什么变化</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../../工程入口.html">工程入口</a><a href="../../../下单审查.html">下单审查</a><a href="../../../下单审查.pdf">四页审查单 PDF</a><a href="../../../核验/USB与电源/四层对比.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>保持 C5 走线，改用 1.6 mm 四层板会有什么变化</h1>
+<p><strong>若能接受四层板价差，优先给 C 整板增加两层完整的接地参考面。</strong> 对 J3 的一段直线，原 0.25 mm 线宽、0.22 mm 边间距不变，在下列带阻焊的对称截面假设中，两层约 112 Ω，四层约 90–96 Ω。U1 与 U3 的算例也向 90 Ω 靠近。最大的结构收益是 USB 与其他网络交叉时可以直接参考内层地。变更叠层不会解决 U4 限流、蓝牙峰值电流或 J3 差分线绕行的问题。</p>
+<p>这份计算只研究局部截面对参数的敏感性。结果不能当作本板的实测阻抗、工厂公差、认证或高速通过判据。</p>
+<h2>比较条件</h2>
+<p>层叠假设为 L1 原顶面、L2 接地、L3 接地、L4 原底面。上下表面走线各参考相邻的内层。假设地针和地过孔均可靠接入两内层，截面附近没有避空、分割或反焊盘。使用 GND/GND 可避免把底面 USB 的主要参考改成电源铜。若某次实际设计改为 L2 地、L3 电源，请另行核查跨参考面的高频回流。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>算例</th>
+<th style="text-align: right;">信号铜下表面至参考地的距离</th>
+<th style="text-align: right;">基材相对介电常数</th>
+<th>取值理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两层示意</td>
+<td style="text-align: right;">1.50000 mm</td>
+<td style="text-align: right;">4.3</td>
+<td>1.6 mm 成品厚度下的假设，尚无本批压合实测值</td>
+</tr>
+<tr>
+<td>四层名义</td>
+<td style="text-align: right;">0.21040 mm</td>
+<td style="text-align: right;">4.4</td>
+<td>嘉立创 <a href="https://jlcpcb.com/features/4-layer-pcb">四层示意图</a> 和 <a href="https://jlcpcb.com/blog/pcb-layout-parasitic-capacitance">JLC04161H-7628 条目</a></td>
+</tr>
+<tr>
+<td>四层外层等效</td>
+<td style="text-align: right;">0.18034 mm</td>
+<td style="text-align: right;">4.6</td>
+<td>嘉立创<a href="https://cart.jlcpcb.com/client/template/placeOrder/impedance.html">阻抗参数页</a>对 7628 外层给出的 7.1 mil 算例与该页介电常数</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种四层取值来自资料口径不同的敏感性示例，不能把结果的范围理解成该型号的生产上下偏差。正式确认时需要工厂提供这批板的外层铜厚、压合后介质厚度、介电常数与测试频率、阻焊及成品蚀刻上宽和下宽。若指定了其他叠层，先复算再决定线宽和间距。</p>
+<p>三种算例均按 0.035 mm 厚的矩形铜，比较两侧无同层地和外侧有对称同层地两种边界。带阻焊时，按参数页取基材上 0.8 mil 即 20.32 µm、铜上 0.5 mil 即 12.7 µm，介电常数 3.8。侧边包覆宽度假设等于铜上厚度，未建模弯月面和焊盘开窗。两根线之间不放接地铜。铜的外侧共面地视为无限延伸。</p>
+<h2>同样走线的对比</h2>
+<p>以下均为带阻焊、外侧同层地距 0.25654 mm 的假设，单位为 Ω。列中的尺寸为铜线宽与线边净距，单位 mm。每一行只更换参考面距离与介电常数。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>参考位置</th>
+<th style="text-align: right;">线宽 / 边间距</th>
+<th style="text-align: right;">两层</th>
+<th style="text-align: right;">四层名义</th>
+<th style="text-align: right;">四层外层等效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J3 直线，Y=37.0</td>
+<td style="text-align: right;">0.250 / 0.220</td>
+<td style="text-align: right;">111.92</td>
+<td style="text-align: right;">95.82</td>
+<td style="text-align: right;">89.81</td>
+</tr>
+<tr>
+<td>U3 较长直线，Y=38.0</td>
+<td style="text-align: right;">0.190 / 0.230</td>
+<td style="text-align: right;">121.89</td>
+<td style="text-align: right;">107.57</td>
+<td style="text-align: right;">101.56</td>
+</tr>
+<tr>
+<td>U1 斜段</td>
+<td style="text-align: right;">0.205 / 0.27937</td>
+<td style="text-align: right;">126.58</td>
+<td style="text-align: right;">108.63</td>
+<td style="text-align: right;">101.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>J3 所选直线的两边同层地距与该假设吻合。U1、U3 的实际附近铜皮不总是对称，另一层也有非地投影。请对照 <a href="../../../核验/USB与电源/C/实际截面.csv">C 的Gerber 截面尺寸</a> 和 <a href="../../../核验/USB与电源/S/实际截面.csv">S 的Gerber 截面尺寸</a>。这里的尺寸由 Gerber 求交读取，没有使用实物。把两侧同面地移除，其余条件不变时，J3 一行变为 121.92、97.55、91.02 Ω。若保留同面地但不计阻焊，则分别为 118.17、100.58、94.03 Ω。</p>
+<p>J1、J2 的保护器下线边距为 1.65 mm。C 的 J3 绕行处局部达到 2.85 mm。它们很短且附近存在焊盘、间隙或可变地形。另在<a href="../../../核验/USB与电源/同走线四层对比.csv">完整算例表</a>里把相应间距假想为无限长直线，展示走线分离对耦合的影响。<strong>不能把这两行数值当作插座、保护器或弯折的阻抗。</strong> 评估这些位置需要三维模型或 TDR、眼图。</p>
+<h2>复算和交叉检查</h2>
+<p><a href="../../../核验/USB与电源/field_example.py">field_example.py</a> 采用二维有限体积法。差分对关于中间平面对称，正线施加 +1 V，负线 −1 V，计算半边。中间面与参考地设零电位，远侧边界采用零法向通量。将材料边界和金属边沿放在网格线上，用离散通量平衡求电位。正线的单位长度电荷除以 1 V 得到奇模电容 C；将介质全换为空气再求 C₀。对无磁、近似无耗的准 TEM 线，L≈1/(c²C₀)，所以 Z奇≈1/(c√(CC₀))，差分阻抗取两倍。原理可参照<a href="https://www.lancaster.ac.uk/cockcroft-institute/education/Carter_EM_book/EM_Waves_PDF/CHAPTER_3.pdf">兰卡斯特大学准 TEM 传输线章节</a>。</p>
+<p>基础求解器用平行板电容的解析值检查，并对每一例核对静电能量与积分电荷。72 组<a href="../../../核验/USB与电源/截面算例.csv">无阻焊基础算例</a>改变角部目标步长和外边界，含 15 与 30 mm 边界的对比。<a href="../../../核验/USB与电源/stackup.py">stackup.py</a> 再加入非均匀阻焊，先与基础求解器的无阻焊结果核对，再对 60 个组合分别按角部目标步长 7 µm 和 3 µm 重算。各组两次结果差值均小于 1.5 Ω。这项检查只反映离散与边界选择的一部分影响，未量化实物材料、粗糙度、间隙、公差或频率带来的总误差。</p>
+<h2>选用四层时仍要做的事</h2>
+<ol>
+<li>对照 <a href="https://www.ti.com/lit/ds/symlink/bq24392-q1.pdf#page=13">TI USB 2.0 高速线布局建议</a>，让工厂按 90 Ω 差分目标复核最终叠层和可接受公差。先处理上行 J1 和外部 J2/J3 的 480 Mb/s 路径，再调板内全速段。避免为全线调宽而在密脚处突破间距。</li>
+<li>单独导出并回读两个内层。确认地网连续、非地过孔避空、内层对板边及铣槽退让，特别是 U3 天线开口。翻版时不能把两层 Gerber 直接指定为四层下单。</li>
+<li>保留换层点附近地过孔，避免贯穿避空把平面割成狭颈。检查 J3 的绕行、TVS 过渡和接插件引出。若能改布线，优先保持对线走向和间距，局部处理长度偏差。</li>
+<li>样板上记录 USB-C 正反插的实际协商速率、持续传输与掉线，同时测试供电波形。计划量产前用工厂阻抗条或实板 TDR，加上 USB 高速眼图和回流测试。这个算例不包含四层生产文件。</li>
+</ol><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

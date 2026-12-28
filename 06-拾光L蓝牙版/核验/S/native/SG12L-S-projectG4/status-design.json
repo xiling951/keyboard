@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "project": "SG12L-S-projectG4",
+  "mcp": "JLCEDA Pro 4.1.128.eafc08c8",
+  "mode": "HALF_OFFLINE",
+  "validated": {
+    "SG12L-S-G4.epcb2": 4382,
+    "01-Controller.esch2": 1118,
+    "02-Host-Hub.esch2": 1342,
+    "03-Power.esch2": 785,
+    "04-Expansion.esch2": 1064,
+    "05-Bluetooth.esch2": 786,
+    "06-Key-Matrix.esch2": 663,
+    "07-Dials.esch2": 567,
+    "08-Lighting.esch2": 1172
+  },
+  "draw": "{'ok': True, 'made': 2344, 'createdVias': 190, 'changed': True, 'saved': True, 'stamp': 'SG12L-S",
+  "copper": "{'ok': True, 'regions': 4, 'saved': True}",
+  "layers": [
+    1,
+    2,
+    15,
+    16
+  ],
+  "counts": {
+    "count": 153,
+    "padCount": 538,
+    "lineCount": 2387,
+    "viaCount": 190
+  },
+  "routes": {
+    "fully_covered_segments": [
+      [
+        "GND",
+        1,
+        0.195,
+        [
+          79.3,
+          31.0
+        ],
+        [
+          80.1,
+          31.0
+        ]
+      ]
+    ],
+    "via_diameter_resolution_mil": 0.1,
+    "planned_lines": 2344,
+    "native_lines": 2387,
+    "width_groups": 178,
+    "max_centerline_error_mm": 2e-07,
+    "coalesced": [],
+    "unequal_groups": 0,
+    "missing_groups": [],
+    "via_count": 190
+  },
+  "checked_pads": 538,
+  "nets": 107,
+  "max_xy_error_mm": 0.001768,
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "checkedAt": 1798438775118
+  },
+  "by_type": {},
+  "ratlines": 0,
+  "has_more": false,
+  "drc_pass": true,
+  "pages": 8,
+  "placed": 153,
+  "strict": true,
+  "issues": 0,
+  "schematic_check": {
+    "ok": true,
+    "pages": 8,
+    "components": 153,
+    "logical_pins": 530,
+    "all_ids_checked": 153,
+    "missing": [],
+    "unexpected": [],
+    "errors": []
+  },
+  "export": "{'ok': True, 'files': {'Gerber.zip': {'size': 323503, 'mime': 'application/zip', 'sha256': '7f25"
+}

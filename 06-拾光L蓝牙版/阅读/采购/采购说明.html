@@ -1,0 +1,207 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 L · 做一台的采购与核价</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../工程入口.html">工程入口</a><a href="../../下单审查.html">下单审查</a><a href="../../下单审查.pdf">四页审查单 PDF</a><a href="../../采购/采购说明.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>拾光 L · 做一台的采购与核价</h1>
+<p>默认按双层板预算。另见<a href="四层选购差价.html">四层板选购差价</a>和<a href="../核验/工艺对照/工艺合规说明.html">双层板工艺核验</a>。</p>
+<p><strong>建议先做 C 整板。小批省钱按 ¥352.88 询价，按两店合单并自购焊材估 ¥525.33。</strong> 两个方案均不依赖优惠券。200 元作为优化参考。低价需要多店拆售、代打起价、借到工位及焊材，尚未拿到整套成交报价。合单方案把 36 项电子料分到两家，按较宽松的包装、余料、运费和材料预算估算。2026 年 12 月 27 日公开数据，未登录商城、加购、发文件、提交订单或核实结算。</p>
+<p><a href="C整板采购路径.html">先看 C 整板采购路径</a>　·　<a href="../../采购/C小批省钱询价.csv">C 小批逐项询价</a>　·　<a href="../../采购/C无券合单清单.csv">C 无券合单清单</a>　·　<a href="焊接选项.html">自装和代焊</a></p>
+<p><a href="../../采购/采购清单.html">打开离线核价页</a>　·　<a href="../../采购/S无券小批询价.csv">S 版无券逐项询价</a>　·　<a href="../../采购/采购清单.csv">两版全部明细</a>　·　<a href="../../采购/商城价格证据.csv">商城价格证据</a>　·　<a href="装配替代与核对.html">装配替代与核对</a>　·　<a href="../../采购/36项选型复核.csv">36 项选型</a>　·　<a href="分色与代打.html">分色与代打</a>　·　<a href="分单与优惠复核.html">分单与优惠复核</a></p>
+<h2>无券时怎样选择</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>首购口径，人民币</th>
+<th style="text-align: right;">C 整板</th>
+<th style="text-align: right;">S 紧凑板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>小批省钱，工具和焊材可共享，按 ¥0.06/g 起价</strong></td>
+<td style="text-align: right;"><strong>352.88</strong></td>
+<td style="text-align: right;"><strong>325.56</strong></td>
+</tr>
+<tr>
+<td>小批省钱，工具和焊材可共享，按 ¥0.15/g</td>
+<td style="text-align: right;">368.18</td>
+<td style="text-align: right;">340.86</td>
+</tr>
+<tr>
+<td>两店合单，工具和焊材可共享，按 ¥0.15/g</td>
+<td style="text-align: right;">460.63</td>
+<td style="text-align: right;">433.31</td>
+</tr>
+<tr>
+<td><strong>两店合单，自购焊材、借工具，按 ¥0.15/g</strong></td>
+<td style="text-align: right;"><strong>525.33</strong></td>
+<td style="text-align: right;"><strong>498.01</strong></td>
+</tr>
+<tr>
+<td>两店合单，工具和焊材都购买，按 ¥0.15/g</td>
+<td style="text-align: right;">752.53</td>
+<td style="text-align: right;">725.21</td>
+</tr>
+<tr>
+<td>整组原包装比较，工位和焊材共享</td>
+<td style="text-align: right;">481.88</td>
+<td style="text-align: right;">454.56</td>
+</tr>
+<tr>
+<td>整组原包装比较，自购工具和焊材</td>
+<td style="text-align: right;">773.78</td>
+<td style="text-align: right;">746.46</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>C 版优先。</strong> 左列无需飞线，板厂五片价比 S 多 ¥33.52，但能省下手焊架固定胶和细线。按合单预算实际多 ¥27.32。S 使用相同外观和板载 Hub，左列 3 个轴座和 3 颗灯需打印载架并手焊。A3 示意 16 条连接关系，实际按 <a href="../../结构/预览/A6-S版分支裁线.svg">A6 裁线图</a> 初裁 22 段，共 754 mm，单独备线 1 m。整机只买一个版本，五片板一次计费，剩余四片不折现。</li>
+<li><strong>共享取决于工位。</strong> 有可借工具才可减 ¥227.20。若焊锡、锡膏、助焊膏、吸锡带和清洁用品也由工位提供，再减 ¥56.70 及相应快递。未包括个人电脑、电池、包装礼盒和调试仪器。键盘通过 J1 供电，蓝牙方式亦需外部 5 V。上表按本人自行装配、个人工时无现金支出计，若需租用工位、代焊、补件或另购调试设备，另加实付。</li>
+<li><strong>首刷要实测。</strong> 两颗芯片设计经 J1 和板载 Hub 直刷，一条支持 USB 2.0 数据的上行线已计入。<a href="../../采购/救援选件.csv">救援选件</a> 中的 3.3 V USB 转串口板、第二条数据线和额外邮费预留合计 ¥21.90。SWD 另计。</li>
+<li><strong>物流逐店结。</strong> 小批法共留 ¥43.00，其中电子四笔合计 ¥18，圣禾堂 ¥13，代打 ¥8，小件 ¥4，板厂按指定包邮条件估，非包邮另加。合单自购焊材共留 ¥58.00，具体见 <a href="C整板采购路径.html">C 版分单</a>。均未核实地址或合仓。</li>
+<li><strong>优惠仅备查。</strong> <a href="../../采购/小批询价.csv">旧版 S 有券试算</a>和<a href="../../采购/采购清单.csv">两版全部明细</a>中 S 的降本列均将 P01 记为 ¥3。仅当板厂实际减 ¥126.56 时才适用，此时小批 ¥0.06/g 情景为 ¥199.00，按 ¥0.15/g 为 ¥214.30。没有假设用户有资格或需要自行领券。C 版超出尺寸，主预算始终不计券。</li>
+</ul>
+<h2>怎样复核沉金订单</h2>
+<p>在 <a href="https://www.jlc.com/newOrder/">嘉立创国内下单页</a> 仅做过参数试算。两层 FR-4，1.6 mm，外层 1 oz，白油黑字，单款单片、不拼板，5 片，1 µin 沉金，过孔盖油，手动确认两次。两次试算都未填写发票、订单确认方式、发货方式、地址、联系方式和快递，未提交订单。最终交期、板厂复审与运费另核。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>外接矩形</th>
+<th style="text-align: right;">工程</th>
+<th style="text-align: right;">板费</th>
+<th style="text-align: right;">喷镀</th>
+<th style="text-align: right;">两次确认</th>
+<th style="text-align: right;">未含运费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>125.7 × 93.8 mm</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">31.83</td>
+<td style="text-align: right;">108.25</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;"><strong>163.08</strong></td>
+</tr>
+<tr>
+<td>S</td>
+<td>99.9 × 93.8 mm</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">106.56</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;"><strong>129.56</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>S 试算显示正常 3 天。交期以实际审单为准。板厂的两层或四层沉金券涉及以下条件。</p>
+<ol>
+<li><a href="https://www.jlc.com/portal/server_guide_65083.html">官方打样规则</a> 要求长宽各不超过 100 mm，5 片，单片出货，不拼板，不选阻抗。双面板支持杂色。四层仅 1.6 mm 绿油。本节按 R5 双层核算。G4 使用单独的四层制板文件，见<a href="四层选购差价.html">四层选购差价</a>。C 整板长边超过 100 mm，S 版仍需另核资格。</li>
+<li><a href="https://www.jlc.com/coupons">领券中心</a> 对 2–4 层沉金通用券要求上月 PCB 实付满 ¥20 且已发货。EDA 专用券要求完全使用嘉立创 EDA 原生设计。项目包含程序生成的文件，仅有可导入工程无法证明资格。开源文件、返单和拆单也受限。板厂须确认本次独立设计的资格。不能用 OSP 券替代沉金券。</li>
+<li><a href="https://www.jlc.com/portal/q7i65741.html?code=7">2026 年 12 月 16 日公告</a> 已取消 1–4 层领取沉金券的题库考试要求。部分领券页文字尚未更新，其他资格依然要核。没有将抽奖、金豆、会员补贴或新用户优惠计入。</li>
+<li>沉金面积须不超过整板 20%。按 S 版 placement 的单面轮廓 6902.97 mm²，将每个导电焊盘按包围矩形每侧外扩 0.10 mm，通孔正反各计一次，合计约 1179.05 mm²，占 17.08%。仅为焊盘预估，未考虑铣槽扣除、其他露铜或孔壁。以最终生产文件及 CAM 审核为准。</li>
+<li><a href="https://www.jlc.com/portal/server_guide_4105.html">PCB 包邮规则</a> 对广东省内列明支持的快递及重量。省外要求通过 PC 小助手、5 片单片、不加工艺边、不拼版且选择有包邮标识的物流。浏览器试算不能证明包邮。电子件按 <a href="https://www.szlcsc.com/mroHelp/202.html">立创商城运费说明</a> 另计。</li>
+</ol>
+<h2>小批目标从何而来</h2>
+<p><a href="../../采购/C小批省钱询价.csv">C 询价表</a> 和 <a href="../../采购/S无券小批询价.csv">S 无券询价表</a> 逐一列出店铺、型号、数量、价格来源和待核条件。把每组一次买齐所需的<strong>整行金额</strong>与下表比，换供应商先核料号与封装。下表的聚合页可能显示优惠、旧价或多规格中的低价，均未核实在该数量下能成交。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>采购渠道</th>
+<th>关键内容</th>
+<th style="text-align: right;">询价目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深圳市优信电子</td>
+<td><a href="https://www.taouq.com/id-nnDD7d8SMt3jaV09GzFkm3I0tP-BmWKKNHgGWK7nkAU0/">U1</a> ¥11.12、<a href="https://tao.hooos.com/tag_usb%20hub%E8%8A%AF%E7%89%87_1.html">U2</a> ¥2.54、<a href="https://tao.hooos.com/goods_g7rgXJYu3t2ZMKzreBUoo6catr-oMZ778FBA3yAvrJtY.html">U3</a> ¥13.60、<a href="https://www.taouq.com/id-GpvoDwzT8tYkJZ8WZbUYv0tQtJ-OpRwwaFZ74e2wW7HN/">CH217A</a> 2 颗、<a href="https://tao.hooos.com/search?w=323n">二极管</a> 10 只装 2 包</td>
+<td style="text-align: right;">29.36</td>
+</tr>
+<tr>
+<td>深圳华强杰通电子</td>
+<td><a href="https://www.taouq.com/id-K9jZv5ZT3toVOoXp4eCmpASJtW-BmWKKNHrv3ONB2KCJ/">EC11E15244G1</a> 按 ¥6.80 × 4。<a href="https://tao.hooos.com/goods_PwjzomS3tnKokdCvVMHPt6-BmWKKNHrv3ONB2KCJ.html">同店另一索引</a>，需核对 20F、真伪、按压和数量</td>
+<td style="text-align: right;">27.20</td>
+</tr>
+<tr>
+<td>百能云芯</td>
+<td><a href="https://www.icdeal.com/product/117535798970296.html">瀚源轴座</a> 10 只起且按 10 只递增，20 × ¥0.325。<a href="https://www.icdeal.com/product/117535798970295.html">配套 MX 茶轴</a> 5 只起且按 5 只递增，15 × ¥0.7999</td>
+<td style="text-align: right;">18.50</td>
+</tr>
+<tr>
+<td>圣禾堂</td>
+<td><a href="https://www.bomman.com/details/1469210745546956802">CJ 2N7002</a> 2 × ¥0.072954，<a href="https://www.bomman.com/details/1300676810485592066">村田 100 µF</a> 4 × ¥3.13。另配 <a href="https://www.bomman.com/details/1636397856114278404">U7</a> ¥0.514、<a href="https://www.bomman.com/details/1636397856198164483">U9</a> ¥0.201、<a href="https://www.bomman.com/details/1636397856131055631">TVS</a> 3 × ¥0.509、<a href="https://www.bomman.com/details/2053730482744967169">灯</a> 25 × ¥0.31。均 1 只起，按 1 只递增</td>
+<td style="text-align: right;">22.66</td>
+</tr>
+<tr>
+<td>散料配单</td>
+<td>U6、U8、晶体、3 个 USB 母座、其余阻容。须能按清单拆售，部分无可核实零拆价</td>
+<td style="text-align: right;">21.48</td>
+</tr>
+<tr>
+<td><strong>合计，不含运费</strong></td>
+<td>板上电子、S 外焊部分及轴体</td>
+<td style="text-align: right;"><strong>119.20</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>其中百能和圣禾堂能见到符合采购量的阶梯或单只报价，合计 <strong>¥41.16</strong>。其余的线索和目标额合计 <strong>¥78.04</strong>，仍需核实当前小包装价格。圣禾堂灯珠的限时 ¥0.281 未计入。运费按整笔单列，注册优惠和运费抵用券未计入。另见 <a href="分单与优惠复核.html">同店备件另案及独立优惠档</a>。</p>
+<p><strong>最容易失守的是编码器。</strong> 若改从 <a href="https://search.ickey.cn/cate-search?cate_id=150106">云汉芯城</a> 买原厂同型号，页面 1+ 档 ¥14.52、起订及增量 1。4 个需要 ¥58.08，增加 ¥30.88，即使有券也达 ¥229.88。另有 <a href="https://tao.hooos.com/search?w=F15244">富通赋同款 20F</a> 同为 ¥6.80 线索，须再次确认。不得凭不同规格产品的最低广告价替代。</p>
+<p><strong>其次是零拆。</strong> <a href="../../采购/商城价格证据.csv">商城价格证据</a> 中的 36 项 SKU 公共商品页在查询快照均显示有库存。U9 的小批库存和价格取圣禾堂，立创编号参考 <a href="https://www.lcsc.com/product-detail/Inverters_Texas-Instruments-SN74LVC1G14DBVR_C7835.html">LCSC 目录</a>。其余 35 个料号的 JSON-LD 中的 offers.price 只作公开报价字段保留。连同 U9 按净需求相乘得到 ¥91.2633，该数没有适用数量阶梯，禁止按此结算。产品页中的 minBuyNumber、convesionRatio、minWholeNumber 和 encaptionPrice 分栏保存。部分字段相除与公开报价不一致，未据此反推单只零售价。</p>
+<ul>
+<li><a href="https://item.szlcsc.com/182116.html">0603 对照页</a> 的可见快照显示最小起订 100 个，对应换算数为 100 而 minBuyNumber 为 1。故只把换算数用作采购压力测试。<a href="../../采购/商城整组配单.csv">整组配单</a> 对每项向上取换算数的整数倍，按预计小批单价计算，电子与轴体 ¥225.90。这不是已证实的最小购买量。</li>
+<li><a href="../../采购/电子料配单.csv">净用量配单</a> 是另一份独立输入，36 个料号共 157 件，用于找商家询散料。与整组配单二选一，不能相加。每行须看最小起订、递增量、是否连带包装、余料及运费。<a href="https://hebangdianzi.com/list-2-7.html">禾邦 0603 1% 系列</a> 公示 ¥0.016–0.04，未逐值确认全部有货。R14 单独核精度。未拿到小批报价的行已明确标作询价目标。</li>
+<li>预算中低价和按包装两种方式均对每行金额按分四舍五入，再求和。预算表内不跨订单分摊余板、余料和运费。没有把一盒按需求颗数比例拆摊。</li>
+</ul>
+<h2>核价工具</h2>
+<p><strong>M01 成套打印。</strong> 先核对所选板型和配色的 29 件成品、10 件试装。C 134 g、S 136 g 取自全实心净重向上取整，170 g 含试片、支撑和余量。按套报价、按小数克计费，或切片重量低于表内净重时，无需凑克数。打开<a href="../../采购/整机采购与实价核算.xlsx">整机核价工作簿</a>的「逐项报价」，找到对应板型的 M01。K、M 数量留空，小批在 L 列或合单在 N 列填整套含税实价，O 列写计费方式、实际克重（如有）和件数。运费列在 Y03，包邮时填 0 并注明。网页仅支持整数数量，这几种情况请直接用工作簿核算。</p>
+<p><strong>M04 薄型可移双面胶。</strong> 先试舌片，牢靠可免胶。SN1174 高粘仅供比价，补胶选薄可移款，试配约 0.27 mm 间隙。<a href="https://www.chuangzaomi.com/product/54553.html">参考价</a>按一卷预留 ¥2.50。免胶时在工作簿 M04 行留空数量，按采购方式在 L 或 N 列填 0，O 列注明「舌片固定，免胶」。</p>
+<ol>
+<li><a href="../../采购/采购清单.html">离线核价页</a>仅适用 R5 双层白油，默认 C 无券合单、自购焊材。也可直达 <a href="../../采购/采购清单.html#C">C 无券小批</a> 或 <a href="../../采购/采购清单.html#S">S 无券小批</a>。顶部卡片是固定比较值，右上角随已确认的实价更新。G4 四层请打开<a href="../../采购/整机采购与实价核算.xlsx">整机核价工作簿</a>，在「整机核价」C5 选板型和颜色，E5 选采购方式。</li>
+<li>按该行单位填写实购数量和<strong>该行含税实付总额</strong>，不要填单价。物流单列。借用、赠品或包邮填 0 并说明依据。确认规格、足量和金额后逐行勾选。工具按共享口径仍须确认借用条件。另计一行须核实确实无附加支出。</li>
+<li>同一页中，各板型和核价口径的录入分别保留。未勾选、数量不足或缺少零元依据的行按估价计，导出时标为未核对。关页前导出当前方案的整单核价 CSV。不同口径请分别另存，以免混用。页面显示参考额差额仅用于比较，价格真实性、库存、设计可制性和账户资格仍须核实。</li>
+<li>在本目录用 Python 3.9 以上执行 <code>python -B 核对采购.py</code>，离线读取商城证据、HTML、CSV、两版 placement 和线材清单。核对导出表时执行 <code>python -B 核对采购.py SG12L-C-整单核价.csv</code>。任何缺项、数量不足、零元无说明、未核实都会返回失败。总额超过 200 元只作提示。参考 <a href="../../采购/采购回读.txt">本地回读结果</a>。</li>
+</ol><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

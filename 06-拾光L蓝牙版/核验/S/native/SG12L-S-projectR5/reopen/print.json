@@ -1,0 +1,55 @@
+{
+  "file": "SG12L-S-projectR5-原理图.pdf",
+  "sha256": "92ad585a8c0f9e0f9c263ebc01b7c0f2773fcaa93146a73496c1f14ddcc4d23c",
+  "source": "ceaae0f7c8fab547107c61ab6a5c6e4032bc209db3ad652eee3ed68f680c8b63",
+  "sheets": [
+    {
+      "page": 1,
+      "characters": 1037,
+      "title": "01主控与扫描接口SG12L-S/C5•SCHEMATIC1/8STM32F072CBT6•48",
+      "cjk_count": 133
+    },
+    {
+      "page": 2,
+      "characters": 1067,
+      "title": "02主机入口与板载USB集线器SG12L-S/C5•SCHEMATIC2/8J1上行数据及供电/",
+      "cjk_count": 136
+    },
+    {
+      "page": 3,
+      "characters": 699,
+      "title": "03输入保护与稳压SG12L-S/C5•SCHEMATIC3/8VBUS→U4→V5/V5→U7",
+      "cjk_count": 114
+    },
+    {
+      "page": 4,
+      "characters": 917,
+      "title": "04下行USB-A与USB-CSG12L-S/C5•SCHEMATIC4/8双口低功耗USB2.",
+      "cjk_count": 143
+    },
+    {
+      "page": 5,
+      "characters": 824,
+      "title": "05蓝牙HID与在线下载SG12L-S/C5•SCHEMATIC5/8U3以UART接收主控报告",
+      "cjk_count": 165
+    },
+    {
+      "page": 6,
+      "characters": 657,
+      "title": "06热插拔键盘与单向隔离SG12L-S/C5•SCHEMATIC6/8从使用者正面看/K1在左上",
+      "cjk_count": 107
+    },
+    {
+      "page": 7,
+      "characters": 804,
+      "title": "07四只带按压的旋转编码器SG12L-S/C5•SCHEMATIC7/8EC11E15244G1",
+      "cjk_count": 156
+    },
+    {
+      "page": 8,
+      "characters": 1248,
+      "title": "08全键RGB、旋钮灯与扩展SG12L-S/C5•SCHEMATIC8/8V5供电的WS2812",
+      "cjk_count": 134
+    }
+  ]
+}

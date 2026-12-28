@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 L12 · 复刻蓝牙版</title>
+<style>
+:root{--ink:#173336;--text:#486262;--main:#126b61;--red:#a74c43;--warm:#f8f8f4;--line:#d7e0dc;--tint:#e6f2ee;--rose:#fae8e3;--mono:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;color:var(--ink);font:15px/1.7 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;background:var(--warm);-webkit-font-smoothing:antialiased}
+a,button{font:inherit;color:inherit;cursor:pointer}a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--main)}
+button{appearance:none;border:0;background:transparent;padding:0}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ca756c;outline-offset:4px}
+[hidden]{display:none!important}
+.page{width:min(1260px,92%);margin:0 auto}
+.top{background:rgba(248,248,244,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .page,.flex,.nav,.status,.controls,.pair,.cta{display:flex;align-items:center}
+.top .page{height:66px;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;letter-spacing:.05em;font:700 16px var(--mono)}
+.logo svg{width:41px;height:39px}
+.nav{gap:clamp(18px,3vw,46px);font-weight:600;font-size:14px}.status{gap:8px;font-weight:600;color:#884936;font-size:13px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block;background:#c4745b}
+main{padding:33px 0 52px}.showcase{display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(32px,4vw,70px);align-items:center}
+.herofigure{margin:0;min-width:0}.photo{display:block;overflow:hidden;position:relative;background:#d3d4cf;aspect-ratio:1.42;border-radius:17px}
+.photo img{object-fit:cover;width:100%;height:100%;display:block;transition:transform .4s}.photo img.portrait{object-fit:contain;background:#d5d5d4}.photo:hover img{transform:scale(1.015)}
+.view-tag{position:absolute;left:16px;top:15px;padding:5px 12px;background:#fafaf6e8;font-size:12px;border-radius:7px;font-weight:600;color:#344747}
+.enlarge{position:absolute;right:13px;top:13px;background:#f8f8f4e8;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.controls{margin-top:11px;gap:7px;flex-wrap:wrap}.controls button{padding:7px 12px;border-radius:8px;font-size:13px;line-height:1.5;font-weight:500}.controls button:hover,.toggle button:hover{background:#e0e9e5}.controls button.active{background:var(--ink);color:white}.controls small{margin-left:auto;color:var(--text);font-size:12px}
+.eyebrow{color:var(--main);font:700 13px/1.4 var(--mono);letter-spacing:.09em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(43px,4.1vw,65px);line-height:1.19;margin:9px 0 13px;letter-spacing:-.055em}
+h1 em{font:600 1.04em/1 Arial,sans-serif;letter-spacing:-.055em;color:var(--red);margin-left:.16em;font-style:normal}
+.descr{font-size:clamp(15px,1.15vw,17px);line-height:1.85;max-width:34em;color:var(--text)}
+.inline{font-size:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:12px 0 22px;font-weight:600;color:var(--main)}
+.inline a:after,.suggest:after{content:' ↗';font-family:Arial;font-size:.9em}.pair{gap:22px;flex-wrap:wrap}
+.price{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0 13px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.amount span{display:block;color:var(--text);font-size:13px}.amount b{display:block;font:700 clamp(21px,2vw,31px)/1.4 Arial,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.amount.main b{color:var(--main)}.micro{font-size:13px;color:var(--text);line-height:1.65;margin:10px 0}
+.cta{gap:10px;flex-wrap:wrap;margin-top:17px}.btn{display:inline-flex;min-height:43px;align-items:center;justify-content:center;gap:8px;padding:10px 20px;background:var(--ink);border:1px solid var(--ink);font-size:14px;line-height:1.5;border-radius:8px;font-weight:600;color:#fff}
+.btn:hover{color:white;text-decoration:none;background:var(--main);border-color:var(--main)}.secondary{color:var(--ink);background:transparent;border:1px solid #8ea7a3}.secondary:hover{background:var(--tint);color:var(--ink)}
+#release{margin-top:34px;background:#fff;border:1px solid #d9e2de;border-radius:16px;padding:25px 30px 23px}
+.flex{justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font-size:24px;line-height:1.5;letter-spacing:-.02em}.n{display:inline-block;font:700 .64em var(--mono);color:#387970;margin-right:11px;vertical-align:12%}
+.toggle{display:inline-flex;gap:5px;padding:4px;border:1px solid #dce5df;border-radius:10px;background:#eff3f0;flex-wrap:wrap}
+.toggle button{font-size:14px;border-radius:6px;padding:6px 15px;color:#445d5e;font-weight:600}.toggle button[aria-pressed=true]{color:white;background:#17655c}
+.compare{display:grid;grid-template-columns:1fr .97fr;gap:35px;margin:22px 0 8px}.compat{border-left:1px solid var(--line);padding-left:32px}
+#vName{font-size:21px;margin-bottom:6px}#vName span{color:var(--main);font-size:16px}
+#vDesc,.desc{color:var(--text);font-size:14px;margin-top:5px;line-height:1.8}
+.metrics{display:grid;grid-template-columns:repeat(5,auto);gap:9px;align-items:start;margin:19px 0}
+.metrics b{font:600 24px/1.3 var(--mono);display:block}.metrics span{color:var(--text);font-size:13px}.metrics .passed b{color:var(--main)}
+.docs{display:flex;gap:9px;flex-wrap:wrap}.docs a{background:#f2f5f3;border:1px solid #e2ece8;border-radius:7px;padding:6px 12px;color:#193c39;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.docs a:hover{background:#e3f1ed;text-decoration:none}.docs a.vivid{background:var(--main);color:white;border-color:var(--main)}
+#vStack{font-weight:700}.ink{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#inkToggle{display:inline-flex;gap:10px}#inkToggle button{border-bottom:2px solid transparent;color:#627270;font-size:13px}#inkToggle button[aria-pressed=true]{color:var(--main);font-weight:700;border-color:var(--main)}
+.mono{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;letter-spacing:.01em}
+.path{font-family:var(--mono);font-size:14px;background:#eff4f2;padding:7px 12px;margin:11px 0 7px;border-radius:6px;overflow-wrap:anywhere}
+.note{display:flex;gap:12px;align-items:baseline;background:#fdf0e8;color:#693f31;border-radius:9px;padding:12px 17px;font-size:13.5px;margin:18px 0 3px}.note strong{flex:0 0 auto;color:#954a35}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}summary{color:var(--main);cursor:pointer;font-weight:600;font-size:14px}
+.verify{display:flex;align-items:start;gap:15px;flex-wrap:wrap;padding:12px 0;color:#425b5a}
+input{font:inherit;max-width:100%}input::file-selector-button{border:1px solid #91aaa2;padding:6px 14px;border-radius:6px;color:var(--ink);background:white;cursor:pointer}
+#integrity{display:block;padding-top:3px;overflow-wrap:anywhere}.bad{color:var(--red);font-weight:600}.good{color:var(--main);font-weight:600}
+.block{margin-top:45px}.block>.flex{border-bottom:1px solid #becfca;padding:0 0 14px;margin-bottom:19px}.suggest{font-size:14px;color:var(--main);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:29px;row-gap:20px}
+.tile h3{font-size:19px;margin:10px 0 5px}.tileimg{height:206px;background:#d4d5d4;border-radius:10px;display:block;overflow:hidden}
+.tileimg img{width:100%;height:100%;object-fit:cover}.tileimg.wide img{object-fit:contain}.tileimg.blue{background:#595f64}
+.tile ul,.checks ul{list-style:none;margin:13px 0 0;padding:0}
+.tile li{border-top:1px solid #dae4df}.tile li a{display:flex;justify-content:space-between;align-items:center;padding:9px 1px;gap:10px;line-height:1.5;font-size:14px}.tile li a:hover{color:#067b70}.tile li span{flex-shrink:0;font-family:var(--mono);font-size:12px;color:#647877}
+.keyrow{margin-top:23px;border-radius:12px;padding:18px 23px;background:#e6f0eb;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:20px}
+.keyrow div{color:#3d5b58;font-size:14px}.keyrow b{display:block;color:#134944;margin-bottom:5px;font-size:15px}kbd{border-radius:4px;background:white;color:var(--main);font:600 14px var(--mono);padding:2px 6px;border-bottom:2px solid #b0c5bb;vertical-align:baseline}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 30px;margin:20px 0}
+.checks h3{font-size:17px}.checks .docs,.tile .docs{margin-top:12px}.checks .docs a{background:#fff}
+footer{border-top:1px solid #bbcfc7;padding:20px 0 32px;font-size:13px;color:var(--text)}
+footer a{color:#17655c}
+@media(max-width:1050px){.showcase{gap:28px}.photo{aspect-ratio:1.27}.controls small{display:none}.controls button{padding:6px 8px}.price{gap:7px}.btn{padding:9px 14px}#release{padding:23px}.compare{gap:22px}.metrics{gap:6px}.compat{padding-left:23px}.cta{margin-top:10px}.tileimg{height:168px}.nav{gap:19px}.nav a:nth-child(3){display:none}}
+@media(max-width:800px){main{padding-top:17px}.showcase,.compare,.tiles,.keyrow,.checks{grid-template-columns:1fr}.photo{aspect-ratio:1.49}.herofigure{margin:0}.showcase{gap:21px}.controls{gap:8px}.nav{display:none}.controls button{font-size:12.5px;padding:6px 8px}.descr,.desc{font-size:14px}.top .page{height:54px}.logo{font-size:14px}.logo svg{width:34px}.status{font-size:12px}.price{gap:4px}.amount span{font-size:12px}.amount b{font-size:clamp(20px,5.7vw,29px)}.compat{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}#release{padding:17px 15px;margin-top:23px}.toggle{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}.toggle button{padding:6px;font-size:13px}.metrics b{font-size:19px}.metrics span{font-size:12px}.metrics{margin:12px 0 16px}.note{display:block}.note strong{display:block;margin-bottom:3px}.btn{padding:9px 11px;font-size:13px}.docs a{font-size:12px;padding:6px 9px}.block{margin-top:29px}.tileimg{height:auto;aspect-ratio:1.7}.tileimg.wide img{object-fit:cover}.keyrow{gap:14px}.inline{margin-bottom:15px}.eyebrow{font-size:12px}h2{font-size:21px}.top{position:static}.status:before{width:6px;height:6px}}
+[hidden]{display:none!important}
+@media(max-width:450px){.eyebrow span{display:none}.view-tag:before{content:"效果图 · "}.controls{gap:3px;justify-content:space-between}.controls button{padding:6px 4px}.logo{letter-spacing:.03em;font-size:12.5px}.logo svg{width:26px}.status{font-size:11px}.amount span{font-size:11px}.amount b{font-size:clamp(17px,5.6vw,24px)}.top .status{line-height:1.4}.metrics{gap:5px}.metrics b{font-size:17px}.metrics span{font-size:11px}.cta{gap:8px}.btn{font-size:12px;padding:10px}.mono{overflow-wrap:anywhere}.verify input{min-width:0;max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<header class="top" id="start"><div class="page"><a class="logo" href="#start" aria-label="拾光 L12 回到顶部">
+<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M3 1H36Q39 1 39 5V32Q39 35 36 35H29Q26 35 26 32V21H4Q1 21 1 18V4Q1 1 3 1Z" fill="#173c3a"/>
+<g fill="#edece0"><path id="row" d="M4 5h4v3H4zM10 5h4v3h-4zM16 5h4v3h-4zM22 5h3v3h-3z"/><use href="#row" y="5"/><use href="#row" y="10"/></g>
+<g fill="#ecafa0"><circle cx="29" cy="6.5" r="1.8"/><circle cx="35" cy="6.5" r="1.8"/><circle cx="32" cy="15.5" r="4.5"/><circle cx="32" cy="27.5" r="5"/></g></svg>SHIGUANG L12</a>
+<nav class="nav"><a href="#release">工程选型</a><a href="#parts">采购与装配</a><a href="#quality">核验记录</a><a href="../07-嘉立创Agent/README.html">本机工作流 ↗</a></nav>
+<div class="status">待审稿与实测 · 未下单</div></div></header>
+<main class="page">
+<section class="showcase">
+<figure class="herofigure">
+<a class="photo" id="photoLink" href="结构/预览/01-樱花粉·键帽与旋钮.png" title="打开完整渲染图"><img id="photo" alt="樱花粉配色的 L 形小键盘，左侧 12 个键，右侧四个旋钮" src="结构/预览/01-樱花粉·键帽与旋钮.png"><span class="view-tag" id="viewtag">樱花粉 · F 区键帽</span><span class="enlarge" aria-hidden="true">↗</span></a>
+<figcaption class="controls" id="views"><button data-i="0" class="active" aria-pressed="true">樱花粉</button><button data-i="1" aria-pressed="false">薄荷蓝</button><button data-i="2" aria-pressed="false">板载接口</button><button data-i="3" aria-pressed="false">拆解图</button><button data-i="4" aria-pressed="false">灯光构想</button><small>数字样机 · 点图放大</small></figcaption></figure>
+<div class="intro"><div class="eyebrow"><span>L-SERIES　 /　 </span>USB + BLE　 /　 12 KEYS · 4 DIALS</div>
+<h1>拾光 <em>L12</em></h1>
+<p class="descr">按 SY 原作重画的 L 形小键盘。保留 12 个热插拔键位、四只可按旋钮和板载 USB Hub，新增蓝牙。外壳和键帽按照片重建。</p>
+<div class="inline"><a href="复刻对照.html">原版与复刻的差别</a><a href="结构/装配透视.html">旋转查看三维装配</a></div>
+<div class="price" aria-live="polite"><div class="amount main"><span>整机小批目标</span><b id="lowPrice">¥352.88</b></div><div class="amount"><span>整机合单估算</span><b id="allPrice">¥525.33</b></div><div class="amount"><span>其中五片沉金板</span><b id="boardPrice">¥163.08</b></div></div>
+<p class="micro"><b id="choice">C 整板 · 双层白油</b>　只装一台，已含壳帽、五金和预留运费。小批用已有工具、焊材和指定包邮渠道，合单已计焊材。均为无券估算。</p>
+<div class="cta"><a class="btn" href="下单审查.pdf">查看下单审查单　↗</a><a class="btn secondary" href="采购/整机采购与实价核算.xlsx">采购与核价　XLSX</a></div>
+</div></section>
+
+<section id="release">
+<div class="flex"><h2><span class="n">01</span>选一套工程</h2>
+<div class="toggle" id="model" aria-label="选择 PCB 版本">
+<button data-model="C2" aria-pressed="true">C 整板 · 双层</button>
+<button data-model="C4" aria-pressed="false">C 整板 · 四层</button>
+<button data-model="S2" aria-pressed="false">S 省板 · 双层</button>
+<button data-model="S4" aria-pressed="false">S 省板 · 四层</button>
+</div></div>
+<div class="compare">
+<div>
+<h3 id="vName">C 整板 · R5 <span>125.7 × 93.8 mm</span></h3>
+<p id="vDesc">12 只轴座和全部灯珠都在同一块板上，最接近原作的结构。双层更省打样费用。</p>
+<div class="metrics"><div><b id="refs">159</b><span>位号</span></div><div><b id="nets">109</b><span>网络</span></div><div><b id="lines">2366</b><span>线段</span></div><div><b id="vias">181</b><span>过孔</span></div><div class="passed"><b>0 / 0</b><span>DRC / 飞线</span></div></div>
+<div class="docs"><a data-file="viewer" class="vivid">交互查板 ↗</a><a data-file="sch">八页原理图</a><a data-file="atlas">贴装图 PDF</a><a data-file="cad">整机 STEP</a></div>
+</div>
+<div class="compat">
+<div class="ink"><div id="vStack">FR-4 双层 · 盖油</div><div id="inkToggle"><button type="button" data-color="白" aria-pressed="true">白油黑字</button><button type="button" data-color="绿" aria-pressed="false" hidden>绿油白字</button></div></div>
+<p class="desc" id="production">1.6 mm · 1 oz · 1 µin 沉金 · 5 片单片出货。板上丝印为 SG12L C5。</p>
+<div class="path" id="boardPath">制板/C/SG12L-projectR5/Gerber.zip</div>
+<div class="docs"><a data-file="native">原生 .eprj3</a><a data-file="bundle">单文件 .epro2</a><a data-file="gerber">制板 Gerber</a><a data-file="drawing">审稿图 A3</a></div>
+<p class="micro" id="feeNote">工程、板费、喷镀和两次手动确认合计 ¥163.08。尚无工厂生产稿。</p>
+</div></div>
+<div class="note"><strong>下单前仍需确认</strong><span>USB-C 定位孔离最近铜边仅 0.2001 mm，MX 部分孔间余量为 0.4648 mm。请板厂确认能否保留推荐焊盘、孔位和开窗，另核键盘板附加费。<a data-file="drawing"><u>放大孔距图</u></a>　<a href="下单审查.html"><u>逐项看审查结果</u></a></span></div>
+<details id="verify"><summary>核对制板包、下载明细与查看原生报告</summary>
+<p class="desc">在本机选择 Gerber.zip，浏览器会在本地计算 SHA-256 与此版本比对。文件不会上传。哈希匹配只说明文件相同。</p>
+<div class="mono" id="hash"></div>
+<div class="verify"><input id="gerber" type="file" accept=".zip" aria-label="选择待比较的本地制板包"><output id="integrity" role="status">尚未选择</output></div>
+<div class="docs"><a data-file="proof">光绘回读</a><a data-file="drc">DRC 原始记录</a><a data-file="replay">复核数据</a><a data-file="parts">位号表</a><a data-file="netlist">连接表</a><a data-file="bare">正面裸板</a><a data-file="silk">背面裸板</a><a data-file="innerA" hidden>内地 G1</a><a data-file="innerB" hidden>内地 G2</a><a href="阅读/制板/README.html">文件与生产稿核对</a></div>
+</details></section>
+<section class="block" id="parts">
+<div class="flex"><h2><span class="n">02</span>采购与装配</h2><a class="suggest" href="结构/原图对照.html">对照原作 11 张照片</a></div>
+<div class="tiles">
+<div class="tile"><a class="tileimg wide blue open-budget" href="采购/采购清单.html#C"><img id="buildpic" src="结构/预览/10-C版·背面装配.png" alt="C 整板的轴座与底部元件布局" loading="lazy"></a>
+<h3>算一台的首购支出</h3>
+<p class="desc" id="purchaseHelp">Excel 默认 C 双层白油，请在「整机核价」C5 核对板型。网页和 CSV 只计双层。</p>
+<ul><li><a href="采购/整机采购与实价核算.xlsx">整机实价核算 <span>XLSX ↗</span></a></li>
+<li><a class="open-budget" href="采购/采购清单.html#C">双层明细与备货进度 <span>HTML ↗</span></a></li>
+<li><a data-file="low">同版型小批询价 · 双层基准 <span>CSV ↗</span></a></li>
+<li><a href="采购/36项选型复核.csv">36 组料号与规格书 <span>CSV ↗</span></a></li>
+<li><a href="阅读/核验/二次复核/采购/README.html">逐件核料与防混料 <span>网表 ↗</span></a></li>
+<li><a href="阅读/采购/焊接选项.html">代焊工序与费用边界 <span>说明 ↗</span></a></li></ul></div>
+<div class="tile"><a class="tileimg" href="结构/装配透视.html"><img src="结构/预览/02-薄荷蓝·俯视.png" alt="薄荷数字区的键帽、铭牌和旋钮" loading="lazy"></a>
+<h3>试装外壳和键帽</h3><p class="desc">两款配色都可选。按板型配面壳、底盒与定位板，再从 F 区和数字区选一种键帽。</p>
+<ul><li><a href="结构/装配说明.html">图解装配顺序 <span>手册 ↗</span></a></li>
+<li><a href="阅读/核验/二次复核/试装/README.html">轴与螺钉试配、焊耳间距 <span>试装 ↗</span></a></li>
+<li id="wireS" hidden><a href="结构/预览/A6-S版分支裁线.svg">S 左列裁线与接点 <span>A6 ↗</span></a></li>
+<li><a href="结构/分色排版/材料与打印费.html">29 件成品与十件试样 <span>3MF ↗</span></a></li>
+<li><a href="结构/打印试装核对.html">先试一个键和旋钮孔 <span>试装 ↗</span></a></li>
+<li><a href="结构/README.html">机械装配与分件模型 <span>STEP ↗</span></a></li>
+<li><a href="结构/铭牌与描字纸.html">姓名铭牌和键帽纸样 <span>1∶1 ↗</span></a></li></ul></div>
+<div class="tile"><a class="tileimg" href="阅读/固件/README.html"><img src="结构/预览/03-樱花粉·集成接口.png" alt="集成在主板上的下行 USB-A 与 USB-C 口" loading="lazy"></a>
+<h3>烧录与改键</h3><p class="desc">STM32 负责按键、灯光和 VIA。ESP32-C3 负责蓝牙。没有电池，蓝牙使用时仍需从 J1 供 5 V。</p>
+<ul><li><a href="阅读/固件/README.html">首次烧录与恢复 <span>U1 + U3 ↗</span></a></li>
+<li><a href="固件/VIA/四层键位.svg">看四层键位和宏 <span>SVG ↗</span></a></li>
+<li><a href="固件/Shiguang-L12-VIA-V3.json" download>VIA V3 键盘定义 <span>JSON ↗</span></a></li>
+<li><a href="阅读/固件/复现与测试.html">固件构建与模拟测试 <span>日志 ↗</span></a></li>
+<li><a href="随盒使用卡.pdf">两套配色的随盒使用卡 <span>A4 ↗</span></a></li>
+<li><a href="首板验收/首板验收.html">首板实测记录与逐键验收 <span>未测 ↗</span></a></li></ul></div>
+</div>
+<div class="keyrow">
+<div><b><kbd>E2</kbd> ＋ <kbd>E3</kbd>　切换层</b>同时按稳 1.1 秒，循环 L0 至 L3。两只小旋钮从左到右为 E1、E2。</div>
+<div><b><kbd>E1</kbd> ＋ <kbd>E4</kbd>　USB / BLE</b>先触 E1，150 毫秒内按下 E4，按稳 1.1 秒。出厂 L0 和 L1 单按 E4 会发 Delete。</div>
+<div><b>蓝牙名　Shiguang L12</b>初次进入 BLE 可配对约 120 秒。加配新主机时先断开旧主机蓝牙，按住四只旋钮再上电，开始扫描后保持至少 6 秒。Hub 下游设备仍须有线连接主机。</div>
+</div>
+</section>
+<section id="quality" class="block">
+<div class="flex"><h2><span class="n">03</span>核验记录</h2><a href="阅读/核验/README.html" class="suggest">核对版本和复跑结果</a></div>
+<div class="checks">
+<div><h3>孔距与加工</h3><p class="desc">金属化长槽、无铜铣槽和钻孔单独复核。不要把 Via 附表当作第二次钻孔。</p><div class="docs"><a href="阅读/核验/工艺对照/工艺合规说明.html">双层</a><a href="阅读/核验/工艺对照/四层工艺复核.html">四层</a><a href="阅读/核验/二次复核/孔位/孔距二次核验.html">临界孔位</a><a href="阅读/钢网/README.html">手焊钢网</a></div></div>
+<div><h3>电源与负载</h3><p class="desc">先留空 J2、J3、J4。主机配置后逐级加载，首轮最多试到两口合计 100 mA。不能充电。</p><div class="docs"><a href="阅读/核验/二次复核/USB边界/README.html">电压与挂起</a><a href="阅读/核验/供电仿真/README.html">HSPICE 仿真</a><a href="核验/供电仿真/E_bias.svg">偏压波形</a><a href="首板验收/实物测点.svg">实物测点</a></div></div>
+<div><h3>USB 数据与回流</h3><p class="desc">J1、J2 各含两组插向。内层地连续性已有几何检查，仍须测端口枚举、传输和误码。</p><div class="docs"><a href="阅读/核验/USB与电源/README.html">走线复核</a><a href="阅读/核验/USB与电源/四层实板/README.html">四层回流</a><a href="阅读/核验/二次复核/上电/结论.html">上电风险</a></div></div>
+<div><h3>嘉立创专业版工作流</h3><p class="desc">本机 MCP 写入走线、过孔与铺铜。保存后重新打开，回读原理图、DRC、CAM 和制板文件。</p><div class="docs"><a href="../07-嘉立创Agent/README.html">安装与复跑</a><a href="阅读/核验/重建记录.html">独立重建</a><a href="下单参数.json">试算参数</a></div></div>
+</div></section>
+<noscript>离线脚本未运行，当前为 C 双层默认链接。请在支持本地 JavaScript 的浏览器中切换版本。</noscript>
+</main>
+<footer class="page flex"><div>拾光 L12　·　2026.12.28　/　个人学习与打样资料</div><div class="pair"><a href="https://oshwhub.com/sy12/12-jian4-xuan-niu-jian-pan">SY 原作 ↗</a><a href="复刻对照.html">资料边界</a><a href="#start">回到顶部 ↑</a></div></footer>
+<script>
+'use strict';
+const MODELS=@@DATA@@;
+const byId=id=>document.getElementById(id);
+const nodes=id=>Array.from(document.querySelectorAll(id));
+const cost=x=>'¥'+Number(x).toFixed(2);
+const nameFor=m=>m.v==='C'?'C 整板':'S 省板';
+const txt=(id,v)=>{byId(id).textContent=v};
+const photos=[['01-樱花粉·键帽与旋钮.png','樱花粉 · F 区键帽'],['02-薄荷蓝·俯视.png','薄荷蓝 · 数字键帽'],['03-樱花粉·集成接口.png','侧面 · USB-A 与 USB-C'],['05-C版·拆解.png','C 整板 · 装配层次'],['09-樱花粉·灯光构想.png','灯效示意 · 非实拍']];
+let active='C2',tone='白',chosen=0,fileVersion=0,last='';
+function view(i){
+  const pic=i===3&&active[0]==='S'?['06-S版·拆解.png','S 省板 · 装配层次']:photos[i];chosen=i;const im=byId('photo');
+  im.src='结构/预览/'+pic[0];im.alt=pic[1];im.classList.toggle('portrait',i===3);
+  byId('photoLink').href=im.src;txt('viewtag',pic[1]);
+  for(const b of nodes('#views button')){b.classList.toggle('active',+b.dataset.i===i);b.setAttribute('aria-pressed',String(+b.dataset.i===i))}
+}
+function verdict(){
+ const el=byId('integrity');el.className='';
+ if(!last)return;
+ const found=Object.entries(MODELS).find(([k,m])=>m.sha===last);
+ if(!found){el.textContent='文件不匹配。未找到与这四份制板包相同的摘要，请核查来源。';el.className='bad';return}
+ const [key,model]=found;
+ el.className=active===key?'good':'bad';
+ el.textContent=(active===key?'文件与当前版本一致。':'选错版本。这份文件属于 ')+model.n+' · '+model.l+' 层。';
+}
+function select(key,color){
+ const m=MODELS[key];if(!m)return;
+ active=key;tone=Object.hasOwn(m.prices,color)?color:Object.keys(m.prices)[0];const p=m.prices[tone];
+ const four=m.l===4, full=m.v==='C';
+ for(const b of nodes('button[data-model]'))b.setAttribute('aria-pressed',String(b.dataset.model===active));
+ for(const b of nodes('button[data-color]')){b.hidden=!Object.hasOwn(m.prices,b.dataset.color);b.setAttribute('aria-pressed',String(b.dataset.color===tone))}
+ for(const el of nodes('a[data-file]')){
+   const link=m.links[el.dataset.file];el.hidden=!link;if(link)el.setAttribute('href',link);else el.removeAttribute('href')
+ }
+ const order=m.v+' '+(four?'四':'双')+'层'+tone+'油';
+ txt('purchaseHelp','工作簿默认 C 双层白油。打开后在「整机核价」C5 '+(key==='C2'?'核对':'切至')+'「'+order+'」。网页和 CSV 只计双层。');
+ for(const el of nodes('a.open-budget'))el.setAttribute('href','采购/采购清单.html#'+m.v);
+ txt('choice',nameFor(m)+' · '+(four?'四':'双')+'层'+tone+'油');
+ for(const k of ['refs','nets','lines','vias'])txt(k,m[k]);
+ for(const [id,k] of [['lowPrice','low'],['allPrice','all'],['boardPrice','pcb']])txt(id,cost(p[k]));
+ const title=byId('vName');title.textContent=nameFor(m)+' · '+m.t+'　';const size=document.createElement('span');size.textContent=m.w+' × 93.8 mm';title.append(size);
+ txt('vDesc',(full?'12 只轴座和全部灯珠都在同一块板上，最接近原作的结构。':'左列三颗轴座与三颗灯固定在壳内载架，通过 J5、J6 手焊接入。')+(four?'两层内地改善 USB 回流，仍需实测。':'双层更省打样费用。'));
+ txt('vStack',four?'JLC04161H-7628 · 塞油':'FR-4 双层 · 盖油');
+ txt('production','1.6 mm · '+(four?'外 1 oz / 内 0.5 oz':'1 oz')+' · 1 µin 沉金 · 5 片单片出货。板上丝印为 '+m.mark+'。');
+ txt('boardPath',m.links.gerber);txt('feeNote',(p.done?'表单试算':'仅作换色比价')+'，五片合计 '+cost(p.pcb)+'。尚无工厂生产稿。'+(four?'下方 CSV 采用双层基准，四层请在工作簿切换。':''));
+ txt('hash',m.sha);
+ const buildpic=byId('buildpic');
+ buildpic.src=full?'结构/预览/10-C版·背面装配.png':'结构/预览/08-S版·载架接线.png';
+ buildpic.alt=full?'C 整板的轴座与底部元件布局':'S 省板左列载架与壳内接线';
+ byId('wireS').hidden=full;
+ if(chosen===3)view(3);
+ verdict();
+}
+function routeModel(){
+ const h=location.hash.match(/^#(C2|C4|S2|S4)(-green)?$/i);
+ if(h)select(h[1].toUpperCase(),h[2]?'绿':'白');
+}
+for(const b of nodes('#views button'))b.addEventListener('click',()=>view(+b.dataset.i));
+for(const b of nodes('button[data-model]'))b.addEventListener('click',()=>select(b.dataset.model,'白'));
+for(const b of nodes('button[data-color]'))b.addEventListener('click',()=>select(active,b.dataset.color));
+byId('gerber').addEventListener('change',async evt=>{
+ const f=evt.target.files[0],turn=++fileVersion;
+ last='';byId('integrity').className='';txt('integrity','尚未选择');
+ if(!f)return;
+ if(f.size>32*1024*1024){txt('integrity','文件超出预期尺寸。请只选一份原始 Gerber.zip。');return}
+ try{
+   txt('integrity','本地比对中…');
+   const digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());
+   if(turn!==fileVersion)return;
+   last=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');verdict()
+ }catch{if(turn===fileVersion)txt('integrity','浏览器无法本地读取或计算 SHA-256，可用 Get-FileHash 对照上方摘要。')}
+});
+select('C2','白');routeModel();window.addEventListener('hashchange',routeModel);
+</script>
+</body></html>

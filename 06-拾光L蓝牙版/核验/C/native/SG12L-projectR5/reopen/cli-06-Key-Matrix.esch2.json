@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "input": {
+    "kind": "file",
+    "bytes": 176698,
+    "records": 509,
+    "bom": false,
+    "crlf": false,
+    "path": "F:\\键盘小礼物\\06-拾光L蓝牙版\\嘉立创\\SG12L-projectR5\\sch\\SG12L-SYS\\06-Key-Matrix.esch2"
+  },
+  "docs": [
+    {
+      "index": 0,
+      "uuid": "bb4dc2431bcc33b8",
+      "docType": "FOOTPRINT",
+      "records": 32,
+      "atoms": 31,
+      "deleted": false,
+      "startLine": 1
+    },
+    {
+      "index": 1,
+      "uuid": "5b852831c55f7ac5",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 33
+    },
+    {
+      "index": 2,
+      "uuid": "26633d7f6b37eacf",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 51
+    },
+    {
+      "index": 3,
+      "uuid": "f41affe65eaaf936",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 53
+    },
+    {
+      "index": 4,
+      "uuid": "590c023e0c68918b",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 80
+    },
+    {
+      "index": 5,
+      "uuid": "15786193e27de991",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 98
+    },
+    {
+      "index": 6,
+      "uuid": "3c10067b7ef8c49d",
+      "docType": "SCH_PAGE",
+      "records": 410,
+      "atoms": 409,
+      "deleted": false,
+      "startLine": 100
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.schematic=\"547a4e4960d9a38b\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "schematic",
+      "value": "547a4e4960d9a38b",
+      "docIndex": 6,
+      "docUuid": "3c10067b7ef8c49d",
+      "docType": "SCH_PAGE",
+      "recordIndex": 101,
+      "fileLine": 102,
+      "offset": 29316,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

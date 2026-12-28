@@ -1,0 +1,40 @@
+C 采购 36 项，板上 145，板外手焊 0，另购轴体 12，共 157 件。
+S 采购 36 项，板上 139，板外手焊 6，另购轴体 12，共 157 件。
+净量、整组数量、无券小批数量、立创 29 项与圣禾堂 7 项合单数量相符。
+C 到 U6 输入焊盘的最近中心直线距离（mm）  C19 7.408, C20 12.493, C21 1.295, C32 10.603, C33 8.393
+SG12L-projectR5  35 组，装板 145，位号 159，逻辑脚 540，有名 507，悬空 33，非空网络 109，有名实体焊盘 515，通过。
+SG12L-projectG4  35 组，装板 145，位号 159，逻辑脚 540，有名 507，悬空 33，非空网络 109，有名实体焊盘 515，通过。
+S 到 U6 输入焊盘的最近中心直线距离（mm）  C19 7.408, C20 12.493, C21 1.295, C32 10.603, C33 8.393
+SG12L-S-projectR5  35 组，装板 139，位号 153，逻辑脚 530，有名 497，悬空 33，非空网络 107，有名实体焊盘 505，通过。
+SG12L-S-projectG4  35 组，装板 139，位号 153，逻辑脚 530，有名 497，悬空 33，非空网络 107，有名实体焊盘 505，通过。
+通过文件一致性与关键脚网静态核对。未审核实时商品、焊接结果或实物供电。
+
+本次输入文件 SHA-256，路径相对 06 目录
+d7741252bde14db7d9772ace842c8c1526d447b7e81853d47a9524647145ea72  核验/C/native/SG12L-projectG4/reopen/export/BOM.tsv
+d64e6b0632eb87290d3c913be80e8739cef8390b636cc1cac0021a82835583eb  核验/C/native/SG12L-projectG4/reopen/export/Netlist.net
+77545d55226839ffc7f32e8e2e0304296f53dbd7129ff6c9c9f8502ffda641fc  核验/C/native/SG12L-projectG4/reopen/export/Placement.tsv
+d7741252bde14db7d9772ace842c8c1526d447b7e81853d47a9524647145ea72  核验/C/native/SG12L-projectR5/reopen/export/BOM.tsv
+646f4652ef571caf4e5eb629aedd1649c6a547fb89574f1b737a681014e6b9e2  核验/C/native/SG12L-projectR5/reopen/export/Netlist.net
+77545d55226839ffc7f32e8e2e0304296f53dbd7129ff6c9c9f8502ffda641fc  核验/C/native/SG12L-projectR5/reopen/export/Placement.tsv
+24b5e24dca10cd8e2e28ce8e91fd9fdaac82a535f38672407cd465624c310d46  核验/S/native/SG12L-S-projectG4/reopen/export/BOM.tsv
+c5072eb4c88882ef331a2c30102d8b15553d807bd42fe668bf92f2a43c544b49  核验/S/native/SG12L-S-projectG4/reopen/export/Netlist.net
+42c63b78fea393d4d4bf94fbe6b98d3dbfc6467a2f94872bae7913b2d223c1ee  核验/S/native/SG12L-S-projectG4/reopen/export/Placement.tsv
+24b5e24dca10cd8e2e28ce8e91fd9fdaac82a535f38672407cd465624c310d46  核验/S/native/SG12L-S-projectR5/reopen/export/BOM.tsv
+22cec540ba24f2ed19581974636f5fb6b8cf55e62e8adc9b7ad2f762b826b863  核验/S/native/SG12L-S-projectR5/reopen/export/Netlist.net
+42c63b78fea393d4d4bf94fbe6b98d3dbfc6467a2f94872bae7913b2d223c1ee  核验/S/native/SG12L-S-projectR5/reopen/export/Placement.tsv
+f3d36bff18cc98d64f9ac07b0cc19b7f9dd8f076a21a5817b247b42e2d53abf2  电路/C/placement.json
+3f20218823222c44b98e1d6c67fbf9d1b6be036daa6a7cd0e3c8384bf603b8b7  电路/C/位号.csv
+63b69d1c02ad46d9fb687d4beebcef08424b527698b71b7a3a4d249f0309b614  电路/C/网表.csv
+41bc40d985db53539bf73732b3fe6670e25a897618abaf8d0d5bbe1e2b9ed5f9  电路/S/placement.json
+238006c84ebd2ec1b0b6eff36f0574fcfa3ebe5aca2341b5facaf5e2a897f18e  电路/S/位号.csv
+a7828d4b89a180c0dc64d6033c635993c70ebd70d23fdda4cf07bc95a89a9116  电路/S/网表.csv
+37264a93659e8f8f42ba83262162cea3d2842552e8d2d43bfd4d2898daa1646a  采购/36项选型复核.csv
+bcaec6b29ff28e2b0f4dff691a86a6e6f2309c9279b3e2acbfb14eec52a13494  采购/C小批省钱询价.csv
+0ce9b232e6c179a3f7fdffd03a7d5940073b7a212f7606443f17e54fe25f3a84  采购/S无券小批询价.csv
+3e2106384cf274eb8089bbb834d3e4730e62de011d3652c2441b9fdc43127ad6  采购/合单圣禾堂7项.csv
+78a547517d5881d23bb6a7bd848ef73a0cd797fd3d03f9439738299bab1607ab  采购/合单立创29项.csv
+cea93054bb9aa6b15d8cadf30622baa98f095bc045a11a9ba9ae294acc783f5a  采购/商城价格证据.csv
+a9f0e0349dcf5019587596ee767713e340602dac39035e1178fa02e05cdb7a24  采购/商城整组配单.csv
+4fadf5d05cce835d90564877606d34adeaccf6393841e1551d874994cf90a000  采购/焊接询价工序.csv
+c83d12a2779e1ca6abdee37e44f14af1018edba684dd7cbe8c3d34b72ca8cf7a  采购/电子料配单.csv
+9d0907a57565485c0c0beaf11e1b111bfaea62c5a6b1ee2b5bb7fad85c70462f  采购/采购清单.csv

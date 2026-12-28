@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "project": "SG12L-projectR5",
+  "mcp": "JLCEDA Pro 4.1.128.eafc08c8",
+  "mode": "HALF_OFFLINE",
+  "validated": {
+    "SG12L-C5.epcb2": 6912,
+    "01-Controller.esch2": 1118,
+    "02-Host-Hub.esch2": 1342,
+    "03-Power.esch2": 785,
+    "04-Expansion.esch2": 1064,
+    "05-Bluetooth.esch2": 786,
+    "06-Key-Matrix.esch2": 509,
+    "07-Dials.esch2": 567,
+    "08-Lighting.esch2": 1264,
+    "SG12L-SYS.ecfg": 2
+  },
+  "sheets": "{'ok': True, 'files': {'Schematic.zip': {'size': 899314, 'mime': 'application/zip', 'sha256': '7"
+}

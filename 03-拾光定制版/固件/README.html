@@ -1,0 +1,188 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>拾光 12+4 · 把小键盘装进 Pico</title><style>*{box-sizing:border-box}body{background:#f6f4eb;margin:0;color:#1b3934;font:16px/1.85 'Microsoft YaHei UI','Pingfang SC',sans-serif}main{max-width:1050px;margin:auto;padding:23px 36px 74px}a{color:#12614d;text-underline-offset:4px;text-decoration-color:#8fae9c}a:hover{color:#b3423e}nav,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.06em;padding:10px 0 17px;gap:10px;border-bottom:1px solid #ced4c8}nav a{text-decoration:none;font-weight:600}nav span{font:700 12px/2 Consolas,monospace;letter-spacing:.11em}article{background:#fffcf6;padding:24px 42px 40px;border-radius:16px;margin-top:24px;box-shadow:0 2px 4px #21372708}h1{font-size:clamp(26px,4vw,38px);line-height:1.4;letter-spacing:-.03em;margin:16px 0 26px}h2{font-size:23px;border-top:1px solid #dfe4db;padding-top:24px;margin:40px 0 14px;line-height:1.5}h3{font-size:18px}p,li{overflow-wrap:anywhere}li{margin:8px 0}strong{color:#0d493c}pre,code{background:#e9f1e9;font-family:Consolas,'Microsoft YaHei UI',monospace;font-size:14px;border-radius:6px;padding:2px 5px}pre{overflow:auto;padding:18px}pre code{padding:0}img{display:block;max-width:100%;max-height:570px;object-fit:contain;margin:20px auto;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid #e0e6dc;text-align:left;min-width:70px}th{background:#e2ede2;color:#193f37}tr:nth-child(2n){background:#f6f6ec}tr td:first-child{font-weight:600}.tbl{overflow-x:auto}footer{border:0;border-top:1px solid #c9d2c7;margin-top:25px;padding-top:21px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:38px;padding:30px 0;align-items:center}.hero h1{font-size:clamp(40px,5vw,62px);font-weight:700;line-height:1.16;letter-spacing:-.055em;margin:16px 0}.hero p{max-width:31em;color:#465f56}.meta{color:#627568;font:700 13px/1.4 Consolas,monospace;letter-spacing:.12em}.photo{position:relative;margin:0}.photo img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:20px;margin:0}.photo figcaption{color:#385149;font-size:12px;text-align:right;padding:7px 0}.cta{background:#114e41;display:inline-block;padding:10px 21px;color:white;text-decoration:none;border-radius:9px;margin:7px 12px 7px 0;font-size:15px}.cta:hover{background:#246756;color:white}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.tile{display:flex;flex-direction:column;background:#fffdf7;padding:21px 25px;border-radius:15px;border:1px solid #e2e5d9}.tile h2{font-size:21px;border:0;padding:0;margin:10px 0 0}.tile h2 a{text-decoration:none}.tile p{font-size:15px;margin:8px 0 15px;color:#3b5750}.tile .more{font-size:14px;display:flex;flex-wrap:wrap;gap:15px;margin-top:auto}.tile:nth-of-type(3){background:#dfede1}.warn{font-size:14px;padding:15px 18px;border-left:3px solid #d27568;background:#f9e8dd;margin:15px 0;border-radius:2px 10px 10px 2px}
+@media(max-width:720px){main{padding:15px 14px 30px}article{padding:13px 15px}body{font-size:15px}.hero,.cards{grid-template-columns:1fr}.hero{gap:13px}.tile{padding:17px}nav span{font-size:10px}ul,ol{padding-left:22px}.tbl table{min-width:580px}.hero h1{font-size:42px}}@media print{main,article{padding:0;margin:0;background:white;box-shadow:none}nav,footer{display:none}body{font-size:11pt;background:white}table{font-size:9pt}tr,img,h2{break-inside:avoid}h2{break-after:avoid}}</style><main><nav><a href="../../00-从这里开始.html">拾光　/　键盘小礼物</a><span>TWELVE KEYS　+　FOUR DIALS</span></nav><article><h1>拾光 12+4 · 把小键盘装进 Pico</h1>
+<p>适用 <strong>Raspberry Pi Pico 第一代，RP2040，Micro USB</strong>，默认面向 Windows。请勿把这里的 UF2 刷到链接中作者的 ATmega32U4、Pico 2 或其他主控。这个定制版采用 CircuitPython，支持 12 只按键、4 只可按旋钮和一个离线心意键。改键直接编辑配置文件，未实现 VIA、RGB 或 USB 扩展坞。</p>
+<h2>先看键位</h2>
+<p>从使用者一侧看，顶部为四只旋钮。按下时各触发一次，长按不会连续执行。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>从左到右</th>
+<th>逆时针</th>
+<th>顺时针</th>
+<th>按下</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 音量</td>
+<td>音量减</td>
+<td>音量加</td>
+<td>静音切换</td>
+</tr>
+<tr>
+<td>E2 滚动</td>
+<td>滚轮向上</td>
+<td>滚轮向下</td>
+<td>Home，浏览网页时通常回到页首</td>
+</tr>
+<tr>
+<td>E3 缩放</td>
+<td>Ctrl + -</td>
+<td>Ctrl + =</td>
+<td>Ctrl + 0，浏览器恢复默认缩放</td>
+</tr>
+<tr>
+<td>E4 标签</td>
+<td>Ctrl + Shift + Tab，上一页签</td>
+<td>Ctrl + Tab，下一页签</td>
+<td>Ctrl + T，新建页签</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>键区</th>
+<th>左一</th>
+<th>左二</th>
+<th>右二</th>
+<th>右一</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上排</td>
+<td>撤销 Ctrl + Z</td>
+<td>重做 Ctrl + Y</td>
+<td>复制 Ctrl + C</td>
+<td>粘贴 Ctrl + V</td>
+</tr>
+<tr>
+<td>中排</td>
+<td>保存 Ctrl + S</td>
+<td>查找 Ctrl + F</td>
+<td>截图 Win + Shift + S</td>
+<td>桌面 Win + D</td>
+</tr>
+<tr>
+<td>下排</td>
+<td>上一曲</td>
+<td>播放 / 暂停</td>
+<td>下一曲</td>
+<td>♥ 心意 Ctrl + Alt + J</td>
+</tr>
+</tbody>
+</table></div>
+<p>快捷键的效果由前台应用和键盘布局决定。桌面键会隐藏或恢复窗口，媒体键需要程序支持，重做在部分编辑器中用 Ctrl + Shift + Z。可对照<a href="https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows">微软的 Windows 快捷键说明</a>和<a href="https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge">Edge 快捷键说明</a>。</p>
+<h2>第一次上电</h2>
+<ol>
+<li><strong>先检查接线。</strong> 断电测量电源、地及相邻引脚间有无意外短路。核对二极管黑环与 Pico 朝向。旧板先备份原数据。使用能传数据的 USB 线。</li>
+<li><strong>装运行环境。</strong> 按住 Pico 板上的 BOOTSEL 再插 USB，看到 <code>RPI-RP2</code> 盘后松开。把<a href="%E5%AE%98%E6%96%B9%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83/adafruit-circuitpython-raspberry_pi_pico-en_US-11.0.1.uf2">官方运行环境中的 UF2</a>复制到该盘。写入后会自动重启并出现 <code>CIRCUITPY</code> 盘。这一步只安装了 CircuitPython。</li>
+<li><strong>装键盘程序。</strong> 把 <a href="CIRCUITPY/">CIRCUITPY</a> 目录里的 <code>config.py</code>、<code>shiguang.py</code> 先拷到同名盘的根目录，最后拷 <code>code.py</code>。不用复制外层文件夹，也不用另装库。若旧盘有自定义 <code>boot.py</code>，请先确认仍启用默认的键盘、鼠标和消费控制 HID。保存并等待自动重载，写入期间不要拔线。</li>
+<li><strong>先做无输出检查。</strong> 新焊的板子建议在第 3 步复制前把配置第一项 <code>DIAGNOSTIC</code> 改为 <code>True</code>，在串口终端打开 Pico 的 USB 串口，可选 115200 波特。逐个按压与转动，只打印事件，不发送键盘或鼠标动作。每个按键应有一次 DOWN 和一次 UP，慢转一格应见一个 ±1。完成后把盘上 <code>config.py</code> 的值改回 <code>False</code>。</li>
+<li><strong>测试实际输出。</strong> 等待程序启动约 1 秒，再在临时文档内测试复制、粘贴及撤销，在浏览器测试旋钮。最后测试媒体键和下方心意卡。开机阶段的动作会被丢弃，卡住的按键需松开再按。若长时间无响应，检查 <code>CIRCUITPY/boot_out.txt</code> 和串口报错、数据线、配置语法及焊点。</li>
+</ol>
+<h2>让右下角的 ♥ 打开一封信</h2>
+<p><a href="%E5%BF%83%E6%84%8F%E5%8D%A1/%E9%A2%84%E8%A7%88.png"><img src="%E5%BF%83%E6%84%8F%E5%8D%A1/%E9%A2%84%E8%A7%88.png" alt="心意卡预览" /></a></p>
+<ol>
+<li>双击 <a href="%E5%BF%83%E6%84%8F%E5%8D%A1/%E5%86%99%E4%B8%80%E5%BC%A0%E5%8D%A1.html">写一张卡.html</a>，改称呼、正文和落款，点击“另存为「给你的信」”。保存的副本是无脚本的静态网页，可离线打开。也可直接用<a href="%E5%BF%83%E6%84%8F%E5%8D%A1/%E7%BB%99%E4%BD%A0%E7%9A%84%E4%BF%A1.html">给你的信.html</a>。不需要姓名、网络或账号。</li>
+<li>将成品 HTML 放在收礼人电脑的固定位置，例如“文档”中的“拾光”文件夹。请先征得对方同意。若文件被移动，快捷方式需重建。</li>
+<li>在该文件上点右键，必要时选“显示更多选项”，然后选“发送到 → 桌面快捷方式”。右键桌面上的快捷方式，选“属性 → 快捷方式”，在“快捷键”框按下 <strong>Ctrl + Alt + J</strong>，点击“应用”。保留桌面快捷方式。可参考<a href="https://support.microsoft.com/zh-cn/windows/experience/personalization/customize-the-desktop-icons-in-windows">微软桌面快捷方式说明</a>。</li>
+<li>先在普通键盘按这个组合，确认能打开卡片，再按 ♥。若快捷键已被其他程序占用，可更换快捷方式的组合键，并同步修改 <code>config.py</code> 中 <code>PRESS</code> 的最后一项。想撤销绑定，可以将快捷键设为“无”。</li>
+</ol>
+<p>♥ 只发送一个组合键，不会打开命令行、输入文字或安装软件。装到另一台电脑需在当地重新绑定。未绑定时，前台程序可能响应这个组合键。想停用可将该项写成 <code>&quot;&quot;</code>。</p>
+<h2>接线和调校</h2>
+<p>把 Pico 的 Micro USB 口朝上、元件面朝自己看，<a href="https://datasheets.raspberrypi.com/pico/Pico-R3-A4-Pinout.pdf">官方针脚图</a>左上角是物理 1 脚。下表中的 GP 为逻辑 GPIO 编号，括号内为 Pico 物理针脚。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>矩阵</th>
+<th>C0 · GP0 (1)</th>
+<th>C1 · GP4 (6)</th>
+<th>C2 · GP8 (11)</th>
+<th>C3 · GP12 (16)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0 · GP13 (17)</td>
+<td>E1 按下</td>
+<td>E2 按下</td>
+<td>E3 按下</td>
+<td>E4 按下</td>
+</tr>
+<tr>
+<td>R1 · GP11 (15)</td>
+<td>撤销</td>
+<td>重做</td>
+<td>复制</td>
+<td>粘贴</td>
+</tr>
+<tr>
+<td>R2 · GP7 (10)</td>
+<td>保存</td>
+<td>查找</td>
+<td>截图</td>
+<td>桌面</td>
+</tr>
+<tr>
+<td>R3 · GP3 (5)</td>
+<td>上一曲</td>
+<td>播放 / 暂停</td>
+<td>下一曲</td>
+<td>心意</td>
+</tr>
+</tbody>
+</table></div>
+<p>按压回路为 <strong>列 → 开关 → 1N4148 阳极 → 阴极黑环 → 行</strong>，16 路各有一只二极管。内置 <a href="https://docs.circuitpython.org/en/latest/shared-bindings/keypad/index.html#keypad.KeyMatrix">KeyMatrix</a> 使用 <code>columns_to_anodes=True</code>，逐行拉低并读取上拉列。每约 3 ms 扫一次，消抖阈值为 3。旋钮的按压开关与旋转触点独立。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>旋钮</th>
+<th>A</th>
+<th>B</th>
+<th>公共端 C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>GP1 (2)</td>
+<td>GP2 (4)</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>GP5 (7)</td>
+<td>GP6 (9)</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>GP9 (12)</td>
+<td>GP10 (14)</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>GP14 (19)</td>
+<td>GP15 (20)</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pico 物理 3、8、13、18 脚都是 GND。A/B 使用内部上拉，公共端接地，不给触点接 5 V。Pico 的 GPIO 按 3.3 V 工作。按压脚需接入矩阵，不能拿公共端替代。</p>
+<ul>
+<li><strong>转向反了</strong>。打开 <a href="CIRCUITPY/config.py">config.py</a>，将 <code>DIRECTION</code> 中对应旋钮的 <code>1</code> 改为 <code>-1</code>。例如仅第二只反转时写 <code>(1, -1, 1, 1)</code>。</li>
+<li><strong>转两格才触发一次</strong>。将该旋钮的 <code>DIVISOR</code> 从 4 改为 2。每完整正交周期一格设 4，两格设 2，四格设 1。若格数不稳，检查触点和共地。机械型号不同，需逐只实测。程序按单轮读取每只最多 4 步处理，防止通信暂停后积压大量动作。</li>
+<li><strong>修改按键</strong>。<code>PRESS</code> 共 16 项，先列旋钮按压，再列三排键。<code>TURN</code> 四组分别是逆时针和顺时针。例子是将第二项 <code>&quot;HOME&quot;</code> 改为 <code>&quot;CTRL+HOME&quot;</code>，或将 <code>&quot;CTRL+Y&quot;</code> 改为 <code>&quot;CTRL+SHIFT+Z&quot;</code>。保留英文引号、逗号和括号，保存 UTF-8。所有动作名见 <a href="CIRCUITPY/shiguang.py">shiguang.py</a>。</li>
+<li><strong>额外的磁盘和串口</strong>。官方默认环境会保留 <code>CIRCUITPY</code> 盘和 USB 串口，方便改键和维修。请勿在该盘存放私密资料。</li>
+</ul>
+<h2>验证范围与来源</h2>
+<p>在本目录执行 <code>python -B 测试/test_pad.py</code> 可用桌面 Python 重跑 <a href="%E6%B5%8B%E8%AF%95/test-results.txt">10 项测试</a>，不连接真实 USB 设备。检查包含全部 16 个按压位置、8 个旋转方向、并发输入、启动时忽略残留输入及队列溢出处理、异常释放、调向、诊断模式、引脚分配、UF2 结构和本地散列。测试使用模拟输入与 HID 接收器，未验证实板焊接、Pico 实际启动、USB 枚举、旋钮触感或 Windows 全局快捷方式。卡片已用 Chrome 离线渲染，另存逻辑已检查正文转义及去除编辑脚本。</p>
+<p>Pico 的 <a href="https://github.com/adafruit/circuitpython/blob/11.0.1/ports/raspberrypi/common-hal/rotaryio/IncrementalEncoder.c">rotaryio 实现</a>要求 A/B 两个 GPIO 编号连续，物理针脚之间可能隔一个 GND。四只旋钮各占一个 PIO 状态机，Pico 共 8 个，这份程序未另启 PIO 外设。实际旋转由 <a href="https://docs.circuitpython.org/en/latest/shared-bindings/rotaryio/index.html">rotaryio</a> 读取。按键、滚轮和媒体控制走 <a href="https://docs.circuitpython.org/en/latest/shared-bindings/usb_hid/index.html">usb_hid</a> 的默认设备。</p>
+<p>随附运行环境来自 <a href="https://circuitpython.org/board/raspberry_pi_pico/">CircuitPython 官方 Pico 页面</a>，版本为 <a href="https://downloads.circuitpython.org/bin/raspberry_pi_pico/en_US/adafruit-circuitpython-raspberry_pi_pico-en_US-11.0.1.uf2">11.0.1 en_US 官方 UF2</a>，大小 1,828,864 字节，包含 3,572 个 UF2 块。可查看<a href="https://github.com/adafruit/circuitpython/releases/tag/11.0.1">发行说明</a>和<a href="%E5%AE%98%E6%96%B9%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83/LICENSE.txt">上游许可</a>。下方 SHA-256 是下载后本地计算值，供检查拷贝完整性。</p>
+<pre><code class="language-text">ce8943f41f8e04aee73f86dc36ffe707f2886f83a80959442b1c24a09fae2765
+</code></pre>
+</article><footer><a href="../../00-从这里开始.html">回到资料首页 ↑</a><span>个人学习与制作　/　SG12 Rev A</span></footer></main></html>

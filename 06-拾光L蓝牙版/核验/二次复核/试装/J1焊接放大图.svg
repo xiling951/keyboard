@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120">
+<title>J1 识别电阻与两只编码器的接地耳</title>
+<desc>板背观察，J1 朝上。左 R10 与 E2.MP1，右 R9 与 E1.MP2。最近间隔均为 0.160 mm。</desc>
+<rect x="0.000" y="0.000" width="1500.000" height="1120.000" rx="0.000" fill="#f5f7f6" stroke="none" stroke-width="1"/>
+<text x="52.000" y="49.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#086963" text-anchor="start">SHIGUANG    /    L12     •     USB-C     /     J1</text>
+<text x="1448.000" y="49.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="500" fill="#456265" text-anchor="end">C、S 共用焊盘位置     /     R5 · G4</text>
+<text x="50.000" y="111.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="41" font-weight="700" fill="#16393e" text-anchor="start">两处容易把 USB-C 识别脚焊到地的位置</text>
+<rect x="47.000" y="144.000" width="1406.000" height="520.000" rx="23.000" fill="#16393e" stroke="none" stroke-width="1"/>
+<text x="75.000" y="187.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="start">从焊接面看</text>
+<text x="75.000" y="222.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#c7e7e0" text-anchor="start">J1 在上沿，左右已翻转</text>
+<text x="1420.000" y="186.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#beded9" text-anchor="end">上沿 ↑</text>
+<line x1="470.000" y1="188.000" x2="1030.000" y2="188.000" stroke="#9bc3c0" stroke-width="2" stroke-linecap="round"/>
+<text x="750.000" y="246.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#f4faf8" text-anchor="middle">J1   /   上行 USB-C</text>
+<line x1="962.850" y1="442.100" x2="989.250" y2="415.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="989.250" y1="415.700" x2="989.250" y2="369.500" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="989.250" y1="369.500" x2="969.450" y2="349.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="969.450" y1="349.700" x2="834.150" y2="349.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="834.150" y1="349.700" x2="791.250" y2="392.600" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="791.250" y1="392.600" x2="791.250" y2="415.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="537.150" y1="442.100" x2="510.750" y2="415.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="510.750" y1="415.700" x2="510.750" y2="372.800" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="510.750" y1="372.800" x2="547.050" y2="336.500" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="547.050" y1="336.500" x2="646.050" y2="336.500" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="646.050" y1="336.500" x2="692.250" y2="382.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<line x1="692.250" y1="382.700" x2="692.250" y2="415.700" stroke="#b2975a" stroke-width="5.45" stroke-linecap="round"/>
+<rect x="499.530" y="463.055" width="71.940" height="146.190" rx="35.970" fill="#90dbca" stroke="none" stroke-width="1"/>
+<rect x="509.925" y="473.450" width="51.150" height="125.400" rx="25.575" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="522.135" y="428.405" width="31.350" height="29.370" rx="0.000" fill="#ffcf75" stroke="none" stroke-width="1"/>
+<rect x="522.135" y="373.625" width="31.350" height="29.370" rx="0.000" fill="#90dbca" stroke="none" stroke-width="1"/>
+<rect x="928.530" y="463.055" width="71.940" height="146.190" rx="35.970" fill="#90dbca" stroke="none" stroke-width="1"/>
+<rect x="938.925" y="473.450" width="51.150" height="125.400" rx="25.575" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="947.835" y="428.405" width="31.350" height="29.370" rx="0.000" fill="#ffcf75" stroke="none" stroke-width="1"/>
+<rect x="947.835" y="373.625" width="31.350" height="29.370" rx="0.000" fill="#90dbca" stroke="none" stroke-width="1"/>
+<rect x="845.700" y="395.570" width="19.800" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="819.300" y="395.570" width="19.800" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="802.800" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="786.300" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#ffcf75" stroke="none" stroke-width="1"/>
+<rect x="769.800" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="753.300" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="736.800" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="720.300" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="703.800" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="687.300" y="395.570" width="9.900" height="37.620" rx="0.000" fill="#ffcf75" stroke="none" stroke-width="1"/>
+<rect x="660.900" y="395.570" width="19.800" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="634.500" y="395.570" width="19.800" height="37.620" rx="0.000" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="872.265" y="358.115" width="40.920" height="74.910" rx="20.460" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="882.000" y="366.695" width="21.450" height="57.750" rx="10.725" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="872.265" y="225.125" width="40.920" height="65.010" rx="20.460" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="882.000" y="233.705" width="21.450" height="47.850" rx="10.725" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="586.815" y="358.115" width="40.920" height="74.910" rx="20.460" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="596.550" y="366.695" width="21.450" height="57.750" rx="10.725" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="586.815" y="225.125" width="40.920" height="65.010" rx="20.460" fill="#b9cdca" stroke="none" stroke-width="1"/>
+<rect x="596.550" y="233.705" width="21.450" height="47.850" rx="10.725" fill="#122d31" stroke="none" stroke-width="1"/>
+<line x1="791.250" y1="440.000" x2="791.250" y2="457.000" stroke="#ffcf75" stroke-width="2" stroke-linecap="round"/>
+<text x="791.250" y="481.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#ffcf75" text-anchor="middle">A5</text>
+<line x1="692.250" y1="440.000" x2="692.250" y2="457.000" stroke="#ffcf75" stroke-width="2" stroke-linecap="round"/>
+<text x="692.250" y="481.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#ffcf75" text-anchor="middle">B5</text>
+<circle cx="123.000" cy="310.000" r="23" fill="#a6e0d6" stroke="none" stroke-width="1"/>
+<text x="123.000" y="318.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#16393e" text-anchor="middle">A</text>
+<text x="162.000" y="319.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="start">R10   与   E2.MP1</text>
+<text x="162.000" y="395.310" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" fill="#a4e1d1" text-anchor="start">R10.2     地</text>
+<line x1="451.000" y1="388.310" x2="518.810" y2="388.310" stroke="#a4e1d1" stroke-width="1.6" stroke-linecap="round"/>
+<text x="162.000" y="450.090" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" fill="#ffcf75" text-anchor="start">R10.1     CCU2</text>
+<line x1="451.000" y1="443.090" x2="517.810" y2="443.090" stroke="#ffcf75" stroke-width="1.6" stroke-linecap="round"/>
+<text x="162.000" y="543.150" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" fill="#a4e1d1" text-anchor="start">E2.MP1     地</text>
+<line x1="451.000" y1="536.150" x2="492.500" y2="536.150" stroke="#a4e1d1" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="535.500" cy="460.415" r="25" fill="none" stroke="#ff9374" stroke-width="4"/>
+<text x="162.000" y="610.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="500" fill="white" text-anchor="start">远离电阻的一端进锡</text>
+<line x1="451.000" y1="601.000" x2="521.500" y2="594.000" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="521.500" cy="594.000" r="5" fill="#ffffff" stroke="none" stroke-width="1"/>
+<circle cx="1377.000" cy="310.000" r="23" fill="#a6e0d6" stroke="none" stroke-width="1"/>
+<text x="1377.000" y="318.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#16393e" text-anchor="middle">B</text>
+<text x="1338.000" y="319.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="end">R9   与   E1.MP2</text>
+<text x="1338.000" y="395.310" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" fill="#a4e1d1" text-anchor="end">R9.2     地</text>
+<line x1="1049.000" y1="388.310" x2="982.510" y2="388.310" stroke="#a4e1d1" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1338.000" y="450.090" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" fill="#ffcf75" text-anchor="end">R9.1     CCU1</text>
+<line x1="1049.000" y1="443.090" x2="983.510" y2="443.090" stroke="#ffcf75" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1338.000" y="543.150" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" fill="#a4e1d1" text-anchor="end">E1.MP2     地</text>
+<line x1="1049.000" y1="536.150" x2="1007.500" y2="536.150" stroke="#a4e1d1" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="964.500" cy="460.415" r="25" fill="none" stroke="#ff9374" stroke-width="4"/>
+<text x="1338.000" y="610.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="500" fill="white" text-anchor="end">远离电阻的一端进锡</text>
+<line x1="1049.000" y1="601.000" x2="978.500" y2="594.000" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<circle cx="978.500" cy="594.000" r="5" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="750.000" y="556.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#ffaf97" text-anchor="middle">红圈为待查间隔</text>
+<text x="750.000" y="596.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">两处各 0.160 mm</text>
+<text x="750.000" y="641.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="500" fill="#c4e0df" text-anchor="middle">参考 C 版的两根 CC 线。S 版走线不同，间隔相同。仅显示相关焊盘。</text>
+<text x="48.000" y="716.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#16393e" text-anchor="start">焊盘边缘放大</text>
+<text x="864.000" y="716.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="500" fill="#456265" text-anchor="end">毫米  /  非实尺</text>
+<rect x="48.000" y="740.000" width="398.000" height="306.000" rx="15.000" fill="#ffffff" stroke="#d1dfde" stroke-width="1"/>
+<text x="70.000" y="778.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#086963" text-anchor="start">A    R10.1  与  E2.MP1</text>
+<clipPath id="clip0"><rect x="62" y="796" width="367" height="232" rx="9"/></clipPath><g clip-path="url(#clip0)">
+<rect x="62.000" y="796.000" width="367.000" height="232.000" rx="9.000" fill="#16393e" stroke="none" stroke-width="1"/>
+<rect x="36.780" y="916.640" width="344.440" height="699.940" rx="172.220" fill="#90dbca" stroke="none" stroke-width="1"/>
+<rect x="86.550" y="966.410" width="244.900" height="600.400" rx="122.450" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="145.010" y="750.740" width="150.100" height="140.620" rx="0.000" fill="#ffcf75" stroke="none" stroke-width="1"/>
+</g>
+<line x1="209.000" y1="891.360" x2="402.000" y2="891.360" stroke="#ff8462" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="209.000" y1="916.640" x2="402.000" y2="916.640" stroke="#ff8462" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="368.000" y1="853.000" x2="368.000" y2="891.360" stroke="#ff8462" stroke-width="2" stroke-linecap="round"/>
+<line x1="368.000" y1="955.000" x2="368.000" y2="916.640" stroke="#ff8462" stroke-width="2" stroke-linecap="round"/>
+<path d="M368 891.36l-6 -11h12Z" fill="#ff8462"/>
+<path d="M368 916.64l-6 11h12Z" fill="#ff8462"/>
+<text x="368.000" y="839.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">0.160</text>
+<text x="209.000" y="856.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#142f31" text-anchor="middle">CCU2</text>
+<text x="209.000" y="954.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#142f31" text-anchor="middle">GND</text>
+<rect x="467.000" y="740.000" width="398.000" height="306.000" rx="15.000" fill="#ffffff" stroke="#d1dfde" stroke-width="1"/>
+<text x="489.000" y="778.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#086963" text-anchor="start">B    R9.1  与  E1.MP2</text>
+<clipPath id="clip1"><rect x="481" y="796" width="367" height="232" rx="9"/></clipPath><g clip-path="url(#clip1)">
+<rect x="481.000" y="796.000" width="367.000" height="232.000" rx="9.000" fill="#16393e" stroke="none" stroke-width="1"/>
+<rect x="455.780" y="916.640" width="344.440" height="699.940" rx="172.220" fill="#90dbca" stroke="none" stroke-width="1"/>
+<rect x="505.550" y="966.410" width="244.900" height="600.400" rx="122.450" fill="#122d31" stroke="none" stroke-width="1"/>
+<rect x="548.210" y="750.740" width="150.100" height="140.620" rx="0.000" fill="#ffcf75" stroke="none" stroke-width="1"/>
+</g>
+<line x1="628.000" y1="891.360" x2="821.000" y2="891.360" stroke="#ff8462" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="628.000" y1="916.640" x2="821.000" y2="916.640" stroke="#ff8462" stroke-width="2.1" stroke-linecap="round"/>
+<line x1="787.000" y1="853.000" x2="787.000" y2="891.360" stroke="#ff8462" stroke-width="2" stroke-linecap="round"/>
+<line x1="787.000" y1="955.000" x2="787.000" y2="916.640" stroke="#ff8462" stroke-width="2" stroke-linecap="round"/>
+<path d="M787 891.36l-6 -11h12Z" fill="#ff8462"/>
+<path d="M787 916.64l-6 11h12Z" fill="#ff8462"/>
+<text x="787.000" y="839.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">0.160</text>
+<text x="628.000" y="856.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#142f31" text-anchor="middle">CCU1</text>
+<text x="628.000" y="954.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" fill="#142f31" text-anchor="middle">GND</text>
+<text x="908.000" y="716.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#16393e" text-anchor="start">断电后分三步查</text>
+<circle cx="931.000" cy="777.000" r="20" fill="#086963" stroke="none" stroke-width="1"/>
+<text x="931.000" y="784.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="969.000" y="785.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#16393e" text-anchor="start">拔掉 J1 和全部外设</text>
+<text x="969.000" y="821.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#456265" text-anchor="start">先查两只编码器靠近电阻的一端有无连锡。</text>
+<circle cx="931.000" cy="886.000" r="20" fill="#086963" stroke="none" stroke-width="1"/>
+<text x="931.000" y="893.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="969.000" y="894.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#16393e" text-anchor="start">量 R10.1、R9.1 各自对地电阻</text>
+<text x="969.000" y="930.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#456265" text-anchor="start">两路均应约 5.1 kΩ。近零或开路时先排查。</text>
+<circle cx="931.000" cy="995.000" r="20" fill="#086963" stroke="none" stroke-width="1"/>
+<text x="931.000" y="1002.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="969.000" y="1003.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#16393e" text-anchor="start">排除短路后再试两种插向</text>
+<text x="969.000" y="1039.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#456265" text-anchor="start">用已知正常的数据线，插头翻面各测一次。</text>
+<text x="48.000" y="1090.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="500" fill="#456265" text-anchor="start">核验依据    /    GBL 铜焊盘、GBS 阻焊开窗、PTH 长槽、布局和网表</text>
+<text x="1450.000" y="1090.000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#b13b21" text-anchor="end">图示为设计值，实际油桥和焊点须查实物。</text>
+</svg>

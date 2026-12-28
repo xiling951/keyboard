@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1648" width="1520" height="1648" role="img" aria-label="拾光 L12 四层键位表">
+<title>拾光 L12 · VIA 出厂布局</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}</style>
+<rect x="0" y="0" width="1520" height="1648" rx="0" fill="#F1EFE6"/>
+<rect x="0" y="0" width="1520" height="190" rx="0" fill="#153E35"/>
+<text x="58" y="62" fill="#FFFDF7" text-anchor="start" font-size="41" font-weight="700">拾光 L12   /   VIA 出厂键位</text>
+<text x="58" y="108" fill="#C7EADD" text-anchor="start" font-size="24" font-weight="500">E2 + E3   按住 1.1 秒切层，L3 再切回 L0</text>
+<text x="58" y="147" fill="#C7EADD" text-anchor="start" font-size="24" font-weight="500">E1 + E4   按住 1.1 秒切换 USB 与蓝牙</text>
+<text x="790" y="58" fill="#FFFDF7" text-anchor="start" font-size="24" font-weight="600">面对键盘时的编号</text>
+<text x="790" y="100" fill="#C7EADD" text-anchor="start" font-size="21" font-weight="500">上排左 E1、右 E2</text>
+<text x="790" y="138" fill="#C7EADD" text-anchor="start" font-size="21" font-weight="500">中间大旋钮 E3，最下方 E4</text>
+<circle cx="1256" cy="43" r="20" fill="#C7EADD"/>
+<text x="1256" y="49" fill="#153E35" text-anchor="middle" font-size="17" font-weight="700">E1</text>
+<circle cx="1342" cy="43" r="20" fill="#C7EADD"/>
+<text x="1342" y="49" fill="#153E35" text-anchor="middle" font-size="17" font-weight="700">E2</text>
+<circle cx="1299" cy="101" r="26" fill="#C7EADD"/>
+<text x="1299" y="107" fill="#153E35" text-anchor="middle" font-size="17" font-weight="700">E3</text>
+<circle cx="1299" cy="159" r="25" fill="#F8B5A3"/>
+<text x="1299" y="165" fill="#153E35" text-anchor="middle" font-size="17" font-weight="700">E4</text>
+<rect x="35" y="208" width="1450" height="316" rx="20" fill="#FFFDF7"/>
+<rect x="58" y="226" width="65" height="40" rx="11" fill="#153E35"/>
+<text x="90" y="254" fill="#FFFDF7" text-anchor="middle" font-size="23" font-weight="700">L0</text>
+<text x="141" y="255" fill="#153E35" text-anchor="start" font-size="26" font-weight="700">阅读与编辑</text>
+<text x="383" y="253" fill="#41655B" text-anchor="start" font-size="18" font-weight="500">沿用公开槽位，宏动作重新设计</text>
+<rect x="58" y="280" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="137" y="310" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M0  复制</text>
+<text x="137" y="335" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+C</text>
+<rect x="226" y="280" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="305" y="310" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M1  全选</text>
+<text x="305" y="335" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+A</text>
+<rect x="394" y="280" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="473" y="310" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M2  查找</text>
+<text x="473" y="335" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+F</text>
+<rect x="562" y="280" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="641" y="310" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M3  下一处</text>
+<text x="641" y="335" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">F3</text>
+<rect x="58" y="358" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="137" y="388" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M4  前一词</text>
+<text x="137" y="413" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+←</text>
+<rect x="226" y="358" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="305" y="388" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M5  后一词</text>
+<text x="305" y="413" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+→</text>
+<rect x="394" y="358" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="473" y="388" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M6  行首</text>
+<text x="473" y="413" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Home</text>
+<rect x="562" y="358" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="641" y="388" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M7  行尾</text>
+<text x="641" y="413" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">End</text>
+<rect x="58" y="436" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="137" y="466" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M8  文首</text>
+<text x="137" y="491" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+Home</text>
+<rect x="226" y="436" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="305" y="466" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">M9  文末</text>
+<text x="305" y="491" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+End</text>
+<rect x="394" y="436" width="158" height="69" rx="11" fill="#C7EADD"/>
+<text x="473" y="466" fill="#153E35" text-anchor="middle" font-size="19" font-weight="650">M10  上一处</text>
+<text x="473" y="491" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Shift+F3</text>
+<rect x="562" y="436" width="158" height="69" rx="11" fill="#F8B5A3"/>
+<text x="641" y="466" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">回到 L0</text>
+<text x="641" y="491" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">TO(0)</text>
+<rect x="758" y="233" width="2" height="265" rx="0" fill="#DEE8DF"/>
+<text x="852" y="256" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">旋钮</text>
+<text x="1006" y="256" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">逆时针</text>
+<text x="1180" y="256" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">按下</text>
+<text x="1360" y="256" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">顺时针</text>
+<rect x="786" y="276" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="306" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E1</text>
+<text x="1006" y="306" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 −</text>
+<text x="1180" y="306" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">静音</text>
+<text x="1360" y="306" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 +</text>
+<text x="852" y="362" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E2</text>
+<text x="1006" y="362" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上一曲</text>
+<text x="1180" y="362" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">播放 / 暂停</text>
+<text x="1360" y="362" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下一曲</text>
+<rect x="786" y="388" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="418" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E3</text>
+<text x="1006" y="418" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">倒退</text>
+<text x="1180" y="418" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">媒体选择</text>
+<text x="1360" y="418" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">快进</text>
+<text x="852" y="474" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E4</text>
+<text x="1006" y="474" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上滚</text>
+<text x="1180" y="474" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Delete</text>
+<text x="1360" y="474" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下滚</text>
+<rect x="35" y="541" width="1450" height="316" rx="20" fill="#FFFDF7"/>
+<rect x="58" y="559" width="65" height="40" rx="11" fill="#153E35"/>
+<text x="90" y="587" fill="#FFFDF7" text-anchor="middle" font-size="23" font-weight="700">L1</text>
+<text x="141" y="588" fill="#153E35" text-anchor="start" font-size="26" font-weight="700">功能键</text>
+<text x="383" y="586" fill="#41655B" text-anchor="start" font-size="18" font-weight="500">按键帽编号排列</text>
+<rect x="58" y="613" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="657" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F9</text>
+<rect x="226" y="613" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="657" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F10</text>
+<rect x="394" y="613" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="657" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F11</text>
+<rect x="562" y="613" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="657" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F12</text>
+<rect x="58" y="691" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="735" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F5</text>
+<rect x="226" y="691" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="735" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F6</text>
+<rect x="394" y="691" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="735" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F7</text>
+<rect x="562" y="691" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="735" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F8</text>
+<rect x="58" y="769" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="813" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F1</text>
+<rect x="226" y="769" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="813" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F2</text>
+<rect x="394" y="769" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="813" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F3</text>
+<rect x="562" y="769" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="813" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">F4</text>
+<rect x="758" y="566" width="2" height="265" rx="0" fill="#DEE8DF"/>
+<text x="852" y="589" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">旋钮</text>
+<text x="1006" y="589" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">逆时针</text>
+<text x="1180" y="589" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">按下</text>
+<text x="1360" y="589" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">顺时针</text>
+<rect x="786" y="609" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="639" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E1</text>
+<text x="1006" y="639" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 −</text>
+<text x="1180" y="639" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">静音</text>
+<text x="1360" y="639" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 +</text>
+<text x="852" y="695" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E2</text>
+<text x="1006" y="695" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上一曲</text>
+<text x="1180" y="695" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">播放 / 暂停</text>
+<text x="1360" y="695" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下一曲</text>
+<rect x="786" y="721" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="751" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E3</text>
+<text x="1006" y="751" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">倒退</text>
+<text x="1180" y="751" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">媒体选择</text>
+<text x="1360" y="751" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">快进</text>
+<text x="852" y="807" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E4</text>
+<text x="1006" y="807" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上滚</text>
+<text x="1180" y="807" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Delete</text>
+<text x="1360" y="807" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下滚</text>
+<rect x="35" y="874" width="1450" height="316" rx="20" fill="#FFFDF7"/>
+<rect x="58" y="892" width="65" height="40" rx="11" fill="#153E35"/>
+<text x="90" y="920" fill="#FFFDF7" text-anchor="middle" font-size="23" font-weight="700">L2</text>
+<text x="141" y="921" fill="#153E35" text-anchor="start" font-size="26" font-weight="700">数字与退格</text>
+<text x="383" y="919" fill="#41655B" text-anchor="start" font-size="18" font-weight="500">使用主键区数字，无需 Num Lock</text>
+<rect x="58" y="946" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="990" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">7</text>
+<rect x="226" y="946" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="990" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">8</text>
+<rect x="394" y="946" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="990" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">9</text>
+<rect x="562" y="946" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="990" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">Delete</text>
+<rect x="58" y="1024" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="1068" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">4</text>
+<rect x="226" y="1024" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="1068" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">5</text>
+<rect x="394" y="1024" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="1068" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">6</text>
+<rect x="562" y="1024" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="1068" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">退格</text>
+<rect x="58" y="1102" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="1146" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">1</text>
+<rect x="226" y="1102" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="1146" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">2</text>
+<rect x="394" y="1102" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="1146" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">3</text>
+<rect x="562" y="1102" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="1146" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">0</text>
+<rect x="758" y="899" width="2" height="265" rx="0" fill="#DEE8DF"/>
+<text x="852" y="922" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">旋钮</text>
+<text x="1006" y="922" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">逆时针</text>
+<text x="1180" y="922" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">按下</text>
+<text x="1360" y="922" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">顺时针</text>
+<rect x="786" y="942" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="972" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E1</text>
+<text x="1006" y="972" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 −</text>
+<text x="1180" y="972" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">静音</text>
+<text x="1360" y="972" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 +</text>
+<text x="852" y="1028" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E2</text>
+<text x="1006" y="1028" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上一曲</text>
+<text x="1180" y="1028" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">播放 / 暂停</text>
+<text x="1360" y="1028" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下一曲</text>
+<rect x="786" y="1054" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="1084" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E3</text>
+<text x="1006" y="1084" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">倒退</text>
+<text x="1180" y="1084" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">小数点</text>
+<text x="1360" y="1084" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">快进</text>
+<text x="852" y="1140" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E4</text>
+<text x="1006" y="1140" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上滚</text>
+<text x="1180" y="1140" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Enter</text>
+<text x="1360" y="1140" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下滚</text>
+<rect x="35" y="1207" width="1450" height="316" rx="20" fill="#FFFDF7"/>
+<rect x="58" y="1225" width="65" height="40" rx="11" fill="#153E35"/>
+<text x="90" y="1253" fill="#FFFDF7" text-anchor="middle" font-size="23" font-weight="700">L3</text>
+<text x="141" y="1254" fill="#153E35" text-anchor="start" font-size="26" font-weight="700">Windows 常用</text>
+<text x="383" y="1252" fill="#41655B" text-anchor="start" font-size="18" font-weight="500">心形键只发组合键</text>
+<rect x="58" y="1279" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="1309" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">撤销</text>
+<text x="137" y="1334" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+Z</text>
+<rect x="226" y="1279" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="1309" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">重做</text>
+<text x="305" y="1334" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+Y</text>
+<rect x="394" y="1279" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="1309" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">复制</text>
+<text x="473" y="1334" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+C</text>
+<rect x="562" y="1279" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="1309" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">粘贴</text>
+<text x="641" y="1334" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+V</text>
+<rect x="58" y="1357" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="1387" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">保存</text>
+<text x="137" y="1412" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+S</text>
+<rect x="226" y="1357" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="1387" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">查找</text>
+<text x="305" y="1412" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+F</text>
+<rect x="394" y="1357" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="1387" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">区域截图</text>
+<text x="473" y="1412" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Win+Shift+S</text>
+<rect x="562" y="1357" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="641" y="1387" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">显示桌面</text>
+<text x="641" y="1412" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Win+D</text>
+<rect x="58" y="1435" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="137" y="1465" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">上一曲</text>
+<text x="137" y="1490" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">媒体</text>
+<rect x="226" y="1435" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="305" y="1465" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">播放 / 暂停</text>
+<text x="305" y="1490" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">媒体</text>
+<rect x="394" y="1435" width="158" height="69" rx="11" fill="#E1F0E9"/>
+<text x="473" y="1465" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">下一曲</text>
+<text x="473" y="1490" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">媒体</text>
+<rect x="562" y="1435" width="158" height="69" rx="11" fill="#F8B5A3"/>
+<text x="641" y="1465" fill="#153E35" text-anchor="middle" font-size="21" font-weight="650">心形键</text>
+<text x="641" y="1490" fill="#41655B" text-anchor="middle" font-size="16" font-weight="500">Ctrl+Alt+J</text>
+<rect x="758" y="1232" width="2" height="265" rx="0" fill="#DEE8DF"/>
+<text x="852" y="1255" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">旋钮</text>
+<text x="1006" y="1255" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">逆时针</text>
+<text x="1180" y="1255" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">按下</text>
+<text x="1360" y="1255" fill="#41655B" text-anchor="middle" font-size="19" font-weight="550">顺时针</text>
+<rect x="786" y="1275" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="1305" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E1</text>
+<text x="1006" y="1305" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 −</text>
+<text x="1180" y="1305" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">静音</text>
+<text x="1360" y="1305" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">音量 +</text>
+<text x="852" y="1361" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E2</text>
+<text x="1006" y="1361" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上滚</text>
+<text x="1180" y="1361" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Home</text>
+<text x="1360" y="1361" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下滚</text>
+<rect x="786" y="1387" width="670" height="46" rx="8" fill="#F0F5F0"/>
+<text x="852" y="1417" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E3</text>
+<text x="1006" y="1417" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Ctrl + −</text>
+<text x="1180" y="1417" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Ctrl + 0</text>
+<text x="1360" y="1417" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">Ctrl + =</text>
+<text x="852" y="1473" fill="#246A58" text-anchor="middle" font-size="20" font-weight="700">E4</text>
+<text x="1006" y="1473" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">上一标签</text>
+<text x="1180" y="1473" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">新标签</text>
+<text x="1360" y="1473" fill="#153E35" text-anchor="middle" font-size="20" font-weight="500">下一标签</text>
+<text x="59" y="1579" fill="#153E35" text-anchor="start" font-size="21" font-weight="600">两旋钮在 150 毫秒内同时按稳。切换连接时建议先触 E1，E4 单独按压可能发出 Delete。</text>
+<text x="59" y="1617" fill="#41655B" text-anchor="start" font-size="18" font-weight="500">此图由 Factory.layout.json 生成。宏 M11–M15 留空。L0 原宏内容未公开，其他层和物理动作分配均由本项目设计。</text>
+</svg>

@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>拾光 12L · 照片选件</title><style>
+:root{--bg:#f6f7f2;--ink:#193837;--deep:#176a60;--weak:#5a706d;--line:#d4ded8;--paper:#fffefa}
+*{box-sizing:border-box}html{scroll-padding-top:26px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 'Segoe UI','Microsoft YaHei UI',sans-serif}
+a{color:var(--deep);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a8bfb5}
+a:hover{color:#bb4d54;text-decoration-color:currentColor}
+main,.shell{width:min(1180px,93%);margin:auto}header{padding:24px 0 20px}.shell,.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:700;letter-spacing:.065em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand:before{content:"";background:var(--deep);width:29px;height:23px;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 66%,0 66%)}
+code{font:12px Consolas,monospace;color:var(--weak);letter-spacing:.035em}
+.hero{background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:.86fr 1.17fr;align-items:stretch;border-radius:24px;overflow:hidden;}
+.lead{padding:clamp(24px,3vw,43px)}.lead p{color:var(--weak);line-height:1.78;margin:12px 0 22px}.lead strong{color:var(--ink)}
+h1{margin:7px 0 11px;letter-spacing:.01em;font-size:clamp(28px,3vw,41px);font-weight:660;line-height:1.35}
+a.poster{display:flex;background:#ebe6e1}a.poster img{display:block;width:100%;object-fit:cover;object-position:center;height:100%;min-height:300px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.button{background:var(--deep);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;display:inline-block;font-size:14px}
+.button:hover{background:#20433e;color:#fff}.button.light{color:var(--ink);background:#edf1eb}.button.light:hover{background:#e4eae4}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0}
+.facts div{display:flex;gap:1px;flex-direction:column;border-left:2px solid #aecfc5;padding-left:16px}.facts small{font-size:13px;color:var(--weak)}.facts b{font-size:20px;letter-spacing:.015em}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;margin-top:6px}
+nav{position:sticky;top:28px;align-self:start}nav a{display:block;text-decoration:none;color:var(--ink);padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+nav code{display:block;padding-bottom:10px}article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px clamp(18px,3vw,35px) 32px}
+h2{font-size:24px;letter-spacing:.01em;font-weight:650;margin:38px 0 16px;padding-top:32px;border-top:1px solid var(--line);line-height:1.42}
+article h2:first-child{margin-top:0;border:0}h3{font-size:18px;color:var(--deep);margin:32px 0 8px}
+p{margin:14px 0}ul,ol{padding-left:23px}li{margin:9px 0;padding-left:5px}li::marker{font-weight:700;color:var(--deep)}strong{font-weight:650}
+.scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.63}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#e8f0eb;font-size:13px;color:#255a50}
+td:first-child{font-weight:550;min-width:118px}td:nth-child(2){min-width:94px}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#f7f8f4}
+.photos,.sheets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sheets{grid-template-columns:repeat(3,1fr);margin:0 0 25px}.sheet,.pic{display:flex;flex-flow:column;text-decoration:none;color:var(--ink);overflow:hidden;border-radius:10px;background:white;border:1px solid var(--line)}
+.pic img,.sheet img{width:100%;display:block;margin:auto}.pic span,.sheet span{padding:10px 14px;font-size:13px;font-weight:610}.sheet span{font-size:12px;line-height:1.55;padding:8px}
+.pic:hover,.sheet:hover{border-color:var(--deep)}.pic:last-child{grid-column:1/-1}
+footer{padding:42px 0;color:var(--weak);font-size:13px}footer a{float:right}
+@media(max-width:920px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px}nav code{display:none}.hero{grid-template-columns:1fr}.poster{order:-1}a.poster img{min-height:0;height:auto}.facts{gap:14px;grid-template-columns:1fr 1fr}.facts b{font-size:17px}}
+@media(max-width:640px){.shell code{display:none}.sheets{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:1fr}body{font-size:14px}.hero{border-radius:16px}nav a{font-size:12px}h2{font-size:20px}.layout{gap:20px}.facts b{font-size:16px}td,th{padding:9px;font-size:13px}}
+@media print{body{background:white;font-size:10pt}header,nav,.actions,.sheets,.photos,footer,.poster,.facts,#gallery{display:none!important}.layout,.hero,main{display:block;width:auto}.hero,article{border:0;padding:0}.lead{padding:0}h2,h3{break-after:avoid;font-size:14pt}h2{margin:10px 0 4px;padding-top:15px}.scroll{overflow:visible}table,th,td{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+ main{max-width:1050px}article{padding-top:28px;margin-bottom:32px} h1{font-size:30px} pre{overflow-x:auto;padding:1.05em;background:#f2f5f2;border:1px solid #dae4de;border-radius:12px;line-height:1.55}</style></head><body><main><header class="row"><a href="装配说明.html" class="brand">拾光 12L · 装配手册</a><a href="原图对照.html">原图对照</a></header><article><h1>看图选择外观 · 每个位置只装一个件</h1>
+<p><a href="原图对照.html">原图与模型并列</a> · <a href="../../01-原作资料/图片来源.html">原图出处</a> · <a href="照片选件/加工量与回读.csv">本套选件的尺寸及哈希</a> · <a href="照片选件/旋钮运动.csv">旋转及压下包络</a></p>
+<p>原作者的照片里至少出现了两种小钮、两种中间大钮和三套键帽。默认主机是一体板 C，按对应槽位替换下面的打印件即可。S 也可使用同样的旋钮、键帽、铭牌。额外选件和主机盘有重叠，请在切片软件里先删掉被换下的件，或者直接按单件 STL 凑齐一套。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>照片与位置</th>
+<th>键帽</th>
+<th>E1 / E2</th>
+<th>E3</th>
+<th>E4 与铭牌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00 / 01，中间青粉渐变小键盘</td>
+<td><a href="加工/薄荷数字区/12颗键帽.3mf">樱粉数字帽</a>，Del、方向、相向箭头、0 和 Ins</td>
+<td>标准 Ø15 两枚</td>
+<td><a href="照片选件/00-红环无窝/E3-red-ring.stl">红环平顶</a>，红色来自后涂</td>
+<td>标准菱纹钮，配<a href="加工/通用选件/badge-blank.stl">无字牌</a></td>
+</tr>
+<tr>
+<td>00 / 01 右侧、02 右侧，粉壳</td>
+<td><a href="加工/樱花粉F区/12颗键帽.3mf">F 区</a>，上排 F9～F12，中排 F5～F8，下排 F1～F4</td>
+<td>标准 Ø15 两枚</td>
+<td>标准偏心窝</td>
+<td>标准菱纹钮，青色花牌</td>
+</tr>
+<tr>
+<td>02 左侧，浅色数字版</td>
+<td><a href="照片选件/02-图案数字区/12颗图案件帽.3mf">浅色图案数字帽</a>，右列为冰淇淋、叶片、0</td>
+<td>标准 Ø15 两枚</td>
+<td>红环平顶</td>
+<td>标准菱纹钮，配无字牌</td>
+</tr>
+<tr>
+<td>03 裸定位板，粉白壳</td>
+<td>照片在装轴和键帽之前，成品任选一套</td>
+<td>标准 Ø15 两枚</td>
+<td>标准指窝，图中用薄荷绿</td>
+<td>奶粉色顶，青色花牌</td>
+</tr>
+<tr>
+<td>04 裸定位板，蓝绿壳</td>
+<td>同上</td>
+<td><a href="照片选件/04-小旋钮/两枚细钮.3mf">细钮两枚</a>，光面 Ø10</td>
+<td>标准指窝，图中用水蓝色</td>
+<td>蓝色顶，改用自绘的薄荷铭牌</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>功能边界</strong>　所有版本仍是 12 颗独立开关和 4 颗可按压编码器。四旋钮均支持顺逆旋转及中央按压。红环与指窝只是手感差异，颜色、键帽图案和装饰牌没有电气检测。换帽后不会自动改变键值。按键功能、层及宏见同一工程的固件说明，原作者未公开的个人宏不靠照片猜测。冰淇淋和叶片采用通用轮廓重新绘制，铭牌不复用他人标识。</p>
+<h2>旋钮怎样量</h2>
+<p>照片 03 和 04 均可看清 12 个轴孔，按键距 19.05 建立基准。对每张图拟合相机位姿、焦距、轴孔平面与钮顶高度，模拟投影圆再反算可见顶缘。径向倒角和握持纹路会使顶面小于最大外径。下表为照片估算与实体模型的对照，毫米。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>部位</th>
+<th style="text-align: right;">03 可见轮廓估计</th>
+<th style="text-align: right;">04 可见轮廓估计</th>
+<th>模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td style="text-align: right;">14.42</td>
+<td style="text-align: right;">9.43</td>
+<td>标准平面 Ø13.94、圆边 Ø14.72、直纹最大 Ø15。细钮顶 Ø9.40</td>
+</tr>
+<tr>
+<td>E2</td>
+<td style="text-align: right;">14.29</td>
+<td style="text-align: right;">9.28</td>
+<td>细钮握持处 Ø10，脚环 Ø11.8，标准同 E1</td>
+</tr>
+<tr>
+<td>E3</td>
+<td style="text-align: right;">31.60</td>
+<td style="text-align: right;">31.18</td>
+<td>顶平面 Ø30.46、倒角外轮廓 Ø31.72、直纹 Ø32</td>
+</tr>
+<tr>
+<td>E4</td>
+<td style="text-align: right;">32.59</td>
+<td style="text-align: right;">32.24</td>
+<td>顶 Ø32.58、菱纹 Ø34、下环 Ø37.4</td>
+</tr>
+<tr>
+<td>E3 指窝口径</td>
+<td style="text-align: right;">11.04</td>
+<td style="text-align: right;">11.66</td>
+<td>Ø11.48，球面深 2.01</td>
+</tr>
+<tr>
+<td>E3 指窝中心偏置</td>
+<td style="text-align: right;">9.44</td>
+<td style="text-align: right;">9.45</td>
+<td>9.32，图中指窝方位随旋转角度变化</td>
+</tr>
+</tbody>
+</table></div>
+<p>12 孔中心在 907 × 1209 标记坐标中的重投影均方根约为 0.72 / 0.44 像素。人工读数扰动造成的等效直径波动大约数十分之一毫米。镜头畸变、光泽、顶缘遮挡、实物轴高和倒角推断还有系统偏差，不能据此认定原件的加工公差。尤其是下环、钮体高度、侧面线槽、牌背卡舌等，从现有照片无法精确测量，均按本工程的可用空间重建。</p>
+<p><a href="核验/照片人工标点.csv">标点</a> · <a href="核验/照片钮径估计.csv">扰动范围</a> · <a href="核验/照片量测方法.txt">算法和局限</a></p>
+<h2>装配与成本差别</h2>
+<ul>
+<li>标准与照片选件共用 Ø6 扁位 D 轴配合，适合 20 mm 柄、10 mm 扁段。原作部分照片可见花轴，不能把实物花轴强压进这里的 D 孔。短扁位 7 mm 的备选文件只提供标准外形。</li>
+<li>红环版最大外径 32.64，握持段为菱纹，薄红圈为直纹。环带位于打印件底面以上约 9.9～12.1，按纹理分界遮盖后上色。细钮不需要分两件组装。两种选件均已进行扫掠及压下 0.8 的模型校核。</li>
+<li>细钮两枚实心总重约 1.89 g，换下的标准两枚约 5.24 g。红环版约 7.34 g，标准指窝约 7.81 g。实际费用还取决于最小起印、颜色和支撑。替换不增加按键、开关或编码器数量。</li>
+<li>图案版 12 颗全部独立建模，图符为凹刻，D 轴、十字孔与字槽的支撑务必清干净。键帽倒置风险、按压余量和试插顺序见<a href="装配说明.html">装配说明</a>。</li>
+</ul></article></main></body></html>

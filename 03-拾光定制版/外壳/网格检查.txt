@@ -1,0 +1,5 @@
+﻿A-底盒   [ 92.2 113.   12.8] mm   29.745 cm3   3652 faces | watertight | 1 body
+B-定位板含支脚   [87.2  81.45  5.  ] mm   5.825 cm3   3038 faces | watertight | 1 body
+C-可拆顶盖   [87.2  25.95  9.6 ] mm   4.970 cm3   1350 faces | watertight | 1 body
+T-试孔片   [47.  23.   1.5] mm   0.932 cm3   570 faces | watertight | 1 body
+Total A+B+C = 40.540 cm3. Gauge excluded. All lengths mm.

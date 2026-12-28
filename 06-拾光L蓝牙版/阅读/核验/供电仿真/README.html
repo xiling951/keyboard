@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 L12 C5 整板 · HSPICE 供电边界</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../../工程入口.html">工程入口</a><a href="../../../下单审查.html">下单审查</a><a href="../../../下单审查.pdf">四页审查单 PDF</a><a href="../../../核验/供电仿真/README.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>拾光 L12 C5 整板 · HSPICE 供电边界</h1>
+<p><strong>先测空载。J2 和 J3 合计 100 mA 只作为第一轮分级测试的上限。</strong> 主机已配置且允许供电、空载和更低负载均通过时，才建议逐步接近该值。请勿据此标称两口供电能力。某些假设下，50 mA 就会使 PORT5 跌出 U6 的工作区间。</p>
+<p>本机 HSPICE C-2009.09 32-BIT 实际完成 5 套电路的 65 个工况和 65 次减半最大步长复算，单个 HSPICE 进程的最高记录工作集约 22.8 MiB。电路取自 C 整板 C5 的电源网络，G4 与 R5 共用这组器件。下文的电压、电流和时间是<strong>行为模型输出</strong>。未使用厂商晶体管级模型，未连接实物，未验证 USB 合规。</p>
+<h2>首板怎么判断</h2>
+<ol>
+<li><strong>先定位两口会不会一起没电。</strong> 只经 J1 用受保护的 5 V 输入，J2、J3、J4 留空。上电前先量电阻、排除短接。空载电源正常后再换有保护的数据口。确认 H33、V33 和 V5 正常。上游完成配置后看 U2.25 的 PON_N、C19.1 的 PORT5、R4.2 的 RAW_OC_N、C34.1 的 OC_RC 和 U2.26 的 OC_N。若 RAW_OC_N 先被拉低、OC_RC 上升而 PORT5 始终没起来，先调查 U6 无电时的故障脚行为。</li>
+<li><strong>先辨别供电下陷，再追查丢设备。</strong> 使用低功耗、负载已知的外设，逐步试合计约 25、50、75、100 mA。先单口，后双口，同步看 C16.1 入口、C12.1 板内 V5、C19.1 PORT5、C13.1 无线端 V33 和入口电流。U6 已开启且工作时输入低于 4.5 V、U3 供电越出 3.0–3.6 V、持续限流、异常发热、重启或反复枚举时立即停止并断电排查。升压过程从 0 V 开始，工作下限用于进入正常供电后的判断。不能只看低带宽 USB 表的平均值。</li>
+<li><strong>分别测冷插、快重插、外设预插和 BLE 重连。</strong> 先不预插外设，再用低功耗设备复核。观察 C17.1、U4.4、V5 和 PORT5。若只在快插时复现，优先复查 U4 的延时复位。若只在预插时复现，先检查 U5 折返和负载的启动曲线。若只在无线发射与双口同时工作时掉线，先降低合计负载并评估供电分配。</li>
+</ol>
+<p><a href="https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=199">USB 2.0 第 7.2 节</a>的总线供电 Hub 在配置前按整机 100 mA 规划，获得主机许可后才按最高 500 mA 评估。上文 100 mA 仅指这块首板<strong>配置后两外接口的合计测试封顶</strong>。U4 的入口限流、U5 的下游共用限流、主机许可和单个 HID 描述符各有不同含义。固件延后约 1.7 秒打开灯光和无线，ESP32-C3 的 ROM、Flash 和应用已在此前启动。该延时无法证明配置前电流符合要求。</p>
+<h2>最值得先验证的负载组合</h2>
+<p><a href="../../../核验/供电仿真/E_bias.svg">采购偏压实算波形</a> · <a href="../../../核验/供电仿真/E_bias.csv">20 组结果</a> · <a href="../../../核验/供电仿真/E_bias.sp">HSPICE 输入</a></p>
+<p>E 组将四只村田 GRM32ER61A107ME20L 在指定偏压下的估算有效容值作为常数，另加 C21 的 0.1 µF。依据<a href="https://www.farnell.com/datasheets/3160767.pdf#page=3">村田资料第 3 页</a>与项目<a href="../../采购/直流偏压核算.html">采购核算</a>。5 V 一行按原表取 185.7 µF，以每只 46.4 µF 相乘则为 185.6 µF。E18 也计算了后一数值，和 E3 的最低 PORT5 相差约 0.14 mV。5.25 V 的 141.7 µF 已对典型读图值乘以 0.8，只用于敏感性分析。固定电容近似忽略了压降时容值回升、老化、温度与批次变化。</p>
+<p>除表内变化外，U4 设定 500 mA，输入串联 0.25 Ω，Hub 85 mA，U3 从 80 mA 升到 262 mA 并持续 2 ms。电压为模型窗口内最低值，端口负载为两口合计。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th style="text-align: right;">源端 V</th>
+<th style="text-align: right;">四只电容 µF</th>
+<th style="text-align: right;">外设 mA</th>
+<th style="text-align: right;">V5 低点 V</th>
+<th style="text-align: right;">PORT5 低点 V</th>
+<th style="text-align: right;">V33 低点 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">185.7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.867</td>
+<td style="text-align: right;">4.925</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E2</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">185.7</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">4.851</td>
+<td style="text-align: right;">4.848</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E3</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">185.7</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4.614</td>
+<td style="text-align: right;">4.608</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E4</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">185.7</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">3.382</td>
+<td style="text-align: right;">3.368</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E6</td>
+<td style="text-align: right;">5.25</td>
+<td style="text-align: right;">141.7</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4.792</td>
+<td style="text-align: right;">4.786</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E8</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">141.7</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4.533</td>
+<td style="text-align: right;">4.527</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E11，U4 假设 425 mA</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">141.7</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">4.179</td>
+<td style="text-align: right;">4.256</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E14，源阻 0.80 Ω</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">141.7</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4.149</td>
+<td style="text-align: right;">4.144</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+<tr>
+<td>E17</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">194.3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4.369</td>
+<td style="text-align: right;">4.364</td>
+<td style="text-align: right;">3.285</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>超出器件工作范围后的数字只表示模型越界。</strong> 例如 E4 的 3.368 V 已不足以支持 U6 在推荐范围内工作，真实设备可能提前断开、重启或改变取电。E8、E11、E14 把较低有效电容与 5 V 输入组合做交叉压力测试。E 组的源端值是线缆压降之前的假设，5.25 V 情形不能作为提高供电电压的建议。</p>
+<h2>四个子问题</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>可复查的模型结果</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A　快重插能否保持延时</td>
+<td>假设 Q1 参数为 1.8 V，首次从 VIN 越过 2.35 V 到使能约 9.78 ms。强制掉电 5、15 ms 后再插，残压约 3.49、2.12 V，基本无延时。掉电 20、50 ms 后约 0.77、8.08 ms。输入峰值包含在 U4 前的 C16 充电</td>
+<td><a href="../../../核验/供电仿真/A_replug.svg">波形</a> · <a href="../../../核验/供电仿真/A_replug.csv">8 组</a> · <a href="../../../核验/供电仿真/A_replug.sp">电路</a></td>
+</tr>
+<tr>
+<td>B　U5 能否给 PORT5 充电</td>
+<td>B1 空载至 4.5 V 约 10.28 ms。B3 采用 40% 短路比例，负载在 0.1 V 即取 100 mA，输出停在约 0.099 V。B4 改到 3.8 V 后才带载，约 12.84 ms 到 4.5 V。B5 的极端预接条件会在约 40.73 ms 触发报警标记</td>
+<td><a href="../../../核验/供电仿真/B_foldback.svg">波形</a> · <a href="../../../核验/供电仿真/B_foldback.csv">9 组</a> · <a href="../../../核验/供电仿真/B_foldback.sp">电路</a></td>
+</tr>
+<tr>
+<td>C　U6 无电时有无自锁条件</td>
+<td>假定 Q2 门极参数 1.8 V、R4 为 10 kΩ、120 ms 才放行。140 µA 假设能升压，160 µA 时模型出现自锁。160 µA 改为 15 ms 放行则能升压。C7 改用 4.7 kΩ 只作对照。C9 另设一条假想钳位支路</td>
+<td><a href="../../../核验/供电仿真/C_fault.svg">波形</a> · <a href="../../../核验/供电仿真/C_fault.csv">9 组</a> · <a href="../../../核验/供电仿真/C_fault.sp">电路</a></td>
+</tr>
+<tr>
+<td>D　加电容是否解决过载</td>
+<td>D3 外设 200 mA、发射 1 ms、PORT5 400.1 µF，最低 4.546 V。只把 V33 电容从 46.3 增至 146 µF，D10 约 4.547 V。D16 将 PORT5 改为 200 µF 后约 4.259 V，D17 再向 V5 加 100 µF 仍只有 4.449 V，首次充电负担还会上升</td>
+<td><a href="../../../核验/供电仿真/D_overlap.svg">波形</a> · <a href="../../../核验/供电仿真/D_overlap.csv">19 组</a> · <a href="../../../核验/供电仿真/D_overlap.sp">电路</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>改动顺序。</strong> 先验证 U6 无电状态并量真实负载。若确有故障钳位，优先让故障信号在掉电时隔离或采用经验证的上拉方案，保留真实过流上报。若无钳位且带载压降才是主因，先限制外设，再重新核算输入供电、上游许可、限流与端口分配。只有快重插失败才优先考虑可靠放电或复位控制。不要直接提高限流、屏蔽过流或依赖堆电容。</p>
+<h2>参数依据和不能推出的结论</h2>
+<ul>
+<li><a href="https://atta.szlcsc.com/upload/public/pdf/source/20260518/11202443994CC8E8AD111F5D5C5E697B.pdf">CH217A</a> 的 R11=120 kΩ、R13=249 kΩ 对应约 500 和 241 mA。手册给出典型导通电阻 70 mΩ、短路电流比例 40%–65% 与典型 54%。程序在线性导通和限流中取较小值，折返随输出电压线性插值，不允许反灌。425 mA 是特设压力值，不能视作该阻值的保证下限。未复现热保护、实际环路、每个启动细节与 USB 规范的计量时间窗。</li>
+<li>A 用 0.2 ms 线性电压沿、0.35 Ω 源阻、C16 10 µF、R12 47 kΩ、R32 470 kΩ、C17 470 nF 和 R31 47 kΩ。U4 后按名义总电荷折算为 62.744 µF，71.43 Ω 模拟放电和负载。强制拉回零伏比拔掉插头悬空更利于 C17 放电。只用上升欠压门限典型值 2.35 V，忽略下降滞回。任何接近零的延时都应读成无有效延时。</li>
+<li>B 将故障消隐假设为 4 或 11 ms，以 U5 压降超过约 25 mV 代表持续限流。R33 和 C34 形成延时，Q2 与 R34 以 335 Ω 等效放电，参考 <a href="https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf">SN74LVC1G14</a> 取若干门限。只记录正向越阈，没有反馈关断，也没有重建迟滞、反复过载或端口状态机。低压就拉满的外设是保守假设。</li>
+<li>C 单独研究联锁。按 <a href="https://www.ti.com/lit/ds/symlink/tps25821.pdf">TPS25821 第 7.3.3 节</a>，FAULT 建议经 100 kΩ 接 IN。本图 U6.5 和 U5.3 共用 R4 接 H33。以 3.3 V 和 1.8 V 估算，门极交界电流约为 (3.3−1.8)/10 kΩ=150 µA。<strong>没有证据表明实际无电漏电达到该值。</strong> 测试中的漏电随 PORT5 升压减小，假定报警会阻止使能，未模拟 <a href="https://www.wch.cn/downloads/CH334DS1_PDF.html">CH334U</a> 的真实主机时序。不能直接照搬 C7 的阻值。</li>
+<li>D、E 的 262 mA 来自<a href="https://github.com/espressif/esp-idf/blob/master/examples/bluetooth/nimble/power_save/README.md#typical-current-consumption-with-management-enabled">乐鑫 NimBLE 另一测试环境</a>。基线 80 mA、脉宽和负载重合均为假设。U1 与上拉取 44.07 mA，Hub 取 21 或 85 mA 参考，灯光按当前 USB 加 BLE 限幅折算 13.55 mA，辅助项暂留 10 mA。U7 用 0.6 A 上限、0.42 Ω 压差斜率和 0.05 Ω 稳压段简化，不含带宽、热阻、ESR、ESL 或真实纹波。PORT5 电容独立放电时可暂高于 V5。外设以恒流近似，低压时渐降。V33 仍然正常不代表下游供电正常。<a href="https://documentation.espressif.com/esp32-c3-wroom-02_datasheet_en.pdf">C3 模组要求</a>的独立供电能力仍需单独评估。</li>
+</ul>
+<h2>本地复算</h2>
+<p>在本目录下用 Python 3.10 以上运行。默认读取已安装并已授权的 HSPICE，命令行不更改授权设置。</p>
+<pre><code class="language-powershell">python -X utf8 -B .\run.py --hspice 'F:\Hspice\BIN\hspice.exe'
+</code></pre>
+<p><a href="../../../核验/供电仿真/run.py">run.py</a> 顺序运行五套输入，再按每套的最大步长减半各复算一次。每套使用独立子目录，默认在工作区的 _work/sgl/firmware/power-sim 内创建临时目录，可用 --work 指定其他个人目录。主结果表、压缩采样、日志和 SVG 会重新生成。单独执行 <a href="../../../核验/供电仿真/plot.py">plot.py</a> 只根据留存采样重绘，不调用求解器。</p>
+<p><a href="../../../核验/供电仿真/run_log.txt">运行日志</a> · <a href="../../../核验/供电仿真/measures.json">全部测量数值及参数</a> · <a href="../../../核验/供电仿真/convergence.csv">步长差值</a>。减半最大步长后，A 的峰值电流变化最大约 0.94 mA，B 的报警越阈标记一致，D、E 的最低 PORT5 变化均小于 0.02 mV。这里只检验数值步长敏感性。A 首次 VIN 交点和 B 的过阈时间由输出采样线性插值，波形采样周期为 A/B 20 µs、C 25 µs、D/E 2 µs。结果精度受模型和取样限制。</p>
+<p>正时间点波形按组保存为压缩 CSV，列 time 为秒，im 数值为安培，其余模拟电压为伏，0…1 标记表示归一化控制量。为避开旧版求解器 UIC 的第零行节点次序问题，所有组均跳过 t=0。页面波形只选部分工况绘制。原始正时间输出可下载后解压查看。</p>
+<p><a href="../../../核验/供电仿真/A_replug.csv.gz">A 波形数据</a> · <a href="../../../核验/供电仿真/B_foldback.csv.gz">B 波形数据</a> · <a href="../../../核验/供电仿真/C_fault.csv.gz">C 波形数据</a> · <a href="../../../核验/供电仿真/D_overlap.csv.gz">D 波形数据</a> · <a href="../../../核验/供电仿真/E_bias.csv.gz">E 波形数据</a></p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

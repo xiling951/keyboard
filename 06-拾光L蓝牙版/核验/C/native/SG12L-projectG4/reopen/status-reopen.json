@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "project": "SG12L-projectG4",
+  "mcp": "JLCEDA Pro 4.1.128.eafc08c8",
+  "mode": "HALF_OFFLINE",
+  "validated": {
+    "SG12L-G4.epcb2": 6922,
+    "01-Controller.esch2": 1118,
+    "02-Host-Hub.esch2": 1342,
+    "03-Power.esch2": 785,
+    "04-Expansion.esch2": 1064,
+    "05-Bluetooth.esch2": 786,
+    "06-Key-Matrix.esch2": 509,
+    "07-Dials.esch2": 567,
+    "08-Lighting.esch2": 1264,
+    "SG12L-SYS.ecfg": 2
+  },
+  "layers": [
+    1,
+    2,
+    15,
+    16
+  ],
+  "counts": {
+    "count": 159,
+    "padCount": 548,
+    "lineCount": 2366,
+    "viaCount": 181
+  },
+  "routes": {
+    "fully_covered_segments": [
+      [
+        "GND",
+        1,
+        0.195,
+        [
+          79.3,
+          31.0
+        ],
+        [
+          80.1,
+          31.0
+        ]
+      ]
+    ],
+    "via_diameter_resolution_mil": 0.1,
+    "planned_lines": 2327,
+    "native_lines": 2366,
+    "width_groups": 180,
+    "max_centerline_error_mm": 1.9e-06,
+    "coalesced": [
+      {
+        "net": "GND",
+        "side": 0,
+        "width_mm": 0.195,
+        "split_delta_mm": 0.2474874,
+        "copper_xor_mm2": 0.000487
+      }
+    ],
+    "unequal_groups": 0,
+    "missing_groups": [],
+    "via_count": 181
+  },
+  "checked_pads": 548,
+  "nets": 109,
+  "max_xy_error_mm": 0.001768,
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "checkedAt": 1798438628994
+  },
+  "by_type": {},
+  "ratlines": 0,
+  "has_more": false,
+  "drc_pass": true,
+  "pages": 8,
+  "placed": 159,
+  "strict": true,
+  "issues": 0,
+  "schematic_check": {
+    "ok": true,
+    "pages": 8,
+    "components": 159,
+    "logical_pins": 540,
+    "all_ids_checked": 159,
+    "missing": [],
+    "unexpected": [],
+    "errors": []
+  },
+  "export": "{'ok': True, 'files': {'Gerber.zip': {'size': 339513, 'mime': 'application/zip', 'sha256': 'caed",
+  "bundle": "{'ok': True, 'files': {'Editable.epro2': {'size': 386142, 'mime': 'zip', 'sha256': 'bd8c02ce5306"
+}

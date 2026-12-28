@@ -1,0 +1,372 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 L12 蓝牙版固件</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../工程入口.html">工程入口</a><a href="../../下单审查.html">下单审查</a><a href="../../下单审查.pdf">四页审查单 PDF</a><a href="../../固件/README.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>拾光 L12 蓝牙版固件</h1>
+<p>适用 SG12L C5 的 C 整板和 S 备用版，R5 双层 PCB 与 G4 四层 PCB 共用固件。两种 PCB 都有 L0–L3 四层键位。U1 是 STM32F072CBT6，运行 QMK 0.29.0 和 VIA。U3 是 ESP32-C3-WROOM-02-N4，负责蓝牙。两端均已编译，尚未连接实板。<strong>这是首板验证用固件。</strong> 接口枚举、ROM 下载、蓝牙兼容性、挂起电流和外设供电都要依照文末验收表实测。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>手头的任务</th>
+<th>使用的文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空板首次刷 U1</td>
+<td><a href="../../固件/bin/SG12L-U1-0x08000000.bin">SG12L-U1-0x08000000.bin</a>，写入 STM32 地址 <code>0x08000000</code></td>
+</tr>
+<tr>
+<td>空板首次刷 U3</td>
+<td><a href="../../固件/bin/SG12L-U3-full-0x000000.bin">SG12L-U3-full-0x000000.bin</a>，写入 ESP32-C3 地址 <code>0x0</code></td>
+</tr>
+<tr>
+<td>更新已经装好本项目分区的 U3</td>
+<td><a href="../../固件/bin/SG12L-U3-app-0x010000.bin">SG12L-U3-app-0x010000.bin</a>，只写到 <code>0x10000</code></td>
+</tr>
+<tr>
+<td>VIA 识别键盘</td>
+<td><a href="../../固件/Shiguang-L12-VIA-V3.json">Shiguang-L12-VIA-V3.json</a>，导入 Design</td>
+</tr>
+<tr>
+<td>查看四层按键和旋钮</td>
+<td><a href="../../固件/VIA/四层键位.png">键位图</a> · <a href="../../固件/VIA/四层键位.svg">矢量图</a> · <a href="../../固件/VIA/四层键位.csv">逐键明细</a></td>
+</tr>
+<tr>
+<td>VIA 恢复初始键位或换用其他宏</td>
+<td><a href="../../固件/VIA/Factory.layout.json">初始布局</a> · <a href="../../固件/VIA/Empty.layout.json">空宏布局</a> · <a href="../../固件/VIA/F13-F23.layout.json">F13–F23 布局</a>，导入 Configure → Save + Load</td>
+</tr>
+<tr>
+<td>编译、校验、追查问题</td>
+<td><a href="复现与测试.html">复现步骤</a> · <a href="../../固件/tests/验证日志.txt">测试日志</a> · <a href="独立电气复核.html">独立电气复核</a> · <a href="../../固件/SHA256SUMS.txt">文件摘要</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>两块芯片各用自己的文件。首次刷 U3 只写 full 即可。full 包含引导程序、分区表、NVS 区域、启动选择和应用，<strong>会覆盖原有配对记录</strong>。app 仅适用于相同分区布局。固件没有配网、互联网服务、远程刷写或开机执行宏。</p>
+<h2>装好后怎么用</h2>
+<p>J1 是键盘顶边的上行 USB-C，电脑和移动电源都从 J1 接入。J2、J3 在右侧，接低功耗外设。蓝牙需要外部 5 V 供电，板上没有电池。移动电源要能在小电流时保持供电。蓝牙仅传本机键盘和旋钮产生的 HID 报告，USB Hub 无法把下游设备转成蓝牙。</p>
+<p>供电要分两个阶段核对。
+- <strong>主机配置前，J1 整机按 100 mA 规划。</strong> J2、J3、J4 留空。U1 描述符中的 100 mA 只对应键盘逻辑设备，整机启动电流须另测。
+- <strong>主机配置成功、允许供电且空载稳定后，首轮 J2 和 J3 合计最多试到 100 mA。</strong> 先单口、后双口，逐级加载并记录两口合计电流。每档先看 V5、PORT5、V33 和温升。低于上限也可能失稳。U6 正常工作期间 PORT5 低于 4.5 V、U3 近端 V33 越出 3.0–3.6 V、持续限流、反复重启或异常发热时，立即断电排查。</p>
+<p>100 mA 合计是首轮测试封顶，不能保证可用电流。不要用作充电口。U4 整机标称限流约 500 mA，U5 下游共用标称限流约 241 mA，当前设计无法保证蓝牙模块独享手册建议的 500 mA 供电能力。详见<a href="独立电气复核.html">供电复核</a>。</p>
+<p><strong>上电时先等约 1.7 秒。</strong> 新固件在这段时间关灯并延后启动蓝牙无线电，记住 BLE 时也一样，避免把按键临时发给 USB 主机。初次枚举成功且选择有线时，键盘可以先于灯光工作。这段等待从 U1 初始化串口起算。U3 的 ROM 和应用在此之前已开始启动。它不能代替过流保护，也无法保证慢速枚举或预插外设时的峰值。</p>
+<p>旋钮按位置编号。右侧最上面一排从左到右是 E1、E2，中间大旋钮是 E3，最下面是 E4。按压和转动分开改键。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同时按住 E2 和 E3，满 1.1 秒后松开</td>
+<td>L0 → L1 → L2 → L3 循环，记住上电层。四个提示灯中第 1–4 颗依次对应 L0–L3</td>
+</tr>
+<tr>
+<td>同时按住 E1 和 E4，满 1.1 秒后松开</td>
+<td>在 USB 与 BLE 间切换并记住偏好。绿为 USB，蓝为 BLE，橙红为警告。没有可用 USB 主机时切回有线会被拒绝</td>
+</tr>
+<tr>
+<td>正常接入 USB，且没有手动选择 BLE</td>
+<td>用 USB。上电后约 1.7 秒内没有枚举过 USB 则自动尝试蓝牙，之后 USB 枚举成功会转回有线</td>
+</tr>
+<tr>
+<td>已枚举的电脑进入 USB 挂起</td>
+<td>关闭灯光与无线输出，停止扫描，等待主机唤醒。此时不自动把输入发给别的设备。若希望只用手机，断电后改由移动电源供电</td>
+</tr>
+<tr>
+<td>无配对记录时进入 BLE</td>
+<td>开放约 120 秒配对。电脑或手机打开蓝牙，选择 <strong>Shiguang L12</strong></td>
+</tr>
+<tr>
+<td>已有配对记录，需要接入新主机</td>
+<td>先断开旧主机蓝牙，再断开 J1。按稳四只旋钮再接 J1，从键盘开始扫描算起保持至少 6 秒，出现紫色提示后全部松开，在约 120 秒内配对。若关闭灯效，按时长判断</td>
+</tr>
+<tr>
+<td>已配对设备重新连接</td>
+<td>选择 BLE 后等待旧主机重连。一次只连接一台，配置最高 3 条绑定记录。若手机长期保持连接，先断开旧主机</td>
+</tr>
+</tbody>
+</table></div>
+<p>组合键须在约 150 毫秒内先后按稳，期间不要按第三键。两键已识别但提前松手时不发送原键。单击在松开后补发，单独长按约 150 毫秒后按正常按住处理。第一键已生效时会抑制过晚按下的配对键，直到两键都松开。<strong>出厂 L0、L1 单按 E4 会发 Delete</strong>，L2 是 Enter，L3 是 Ctrl+T，VIA 可改。切换建议先触 E1 随即按 E4。若先单独长按 E4，已发出的 Delete 无法撤回。</p>
+<p>切换、恢复或重新连接后把所有按键松开至少 40 毫秒再试。设备配对采用无数字确认的 Just Works 方式，请只在可信环境开放配对。已有绑定无法重连时，先在主机忘记设备，再按住四钮冷启动配对。若旧绑定冲突仍在，经备份确认后可以重刷 U3 的 full 文件清空配对。</p>
+<p><strong>蓝牙显示 0% 电量时</strong>，请先确认 J1 的 5 V 供电。本机没有电池，按<a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/BAS_v1.1/out/en/index-en.html">蓝牙电量服务规范</a>给出无电池的零值。主机若显示 0%，该数字不代表外接移动电源的剩余电量。主机可能只启用键盘报告，另请单独试滚轮、系统键和媒体键。</p>
+<h2>先选要用的层</h2>
+<p>下面按面对键盘的顺序书写，每一格对应一行四个实体键。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>上排</th>
+<th>中排</th>
+<th>下排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 原作画面</td>
+<td>宏 0、1、2、3</td>
+<td>宏 4、5、6、7</td>
+<td>宏 8、9、10、TO(0)</td>
+</tr>
+<tr>
+<td>L1 F 键</td>
+<td>F9、F10、F11、F12</td>
+<td>F5、F6、F7、F8</td>
+<td>F1、F2、F3、F4</td>
+</tr>
+<tr>
+<td>L2 数字</td>
+<td>7、8、9、Delete</td>
+<td>4、5、6、退格</td>
+<td>1、2、3、0</td>
+</tr>
+<tr>
+<td>L3 Windows 常用</td>
+<td>撤销、重做、复制、粘贴</td>
+<td>保存、查找、区域截图、显示桌面</td>
+<td>上一曲、播放暂停、下一曲、Ctrl+Alt+J</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一次试用时，在文本编辑器中打开一篇副本，按左上第三键 M2 查找。</strong> E2＋E3 长按一次到 L1，再按三次回 L0。右下角 TO(0) 是<a href="../../../01-原作资料/VIA配置截图.png">原作 VIA 截图</a>里可见的键码，在 L0 自身没有可见变化。其他层的右下角各有用途，任何一层都能用 E2＋E3 继续循环。数字层使用主键区数字，不受 Num Lock 状态影响，将键帽 <code>&gt;&lt;</code> 解释为退格。L3 心形键只发 Ctrl+Alt+J，需已有对应快捷方式才能触发本地功能。固件不会替电脑设置快捷方式。</p>
+<h3>L0 出厂宏</h3>
+<p>可核对的原作资料只显示宏槽位及旋钮功能组，没有作者的 HEX、源码或宏内容。<strong>本项目保留 M0–M10 的位置，以下动作均为重新设计。</strong> L1、L2 参考原作键帽排布，L3 按 Windows 常用快捷键安排。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>行与列</th>
+<th>宏槽</th>
+<th>快捷键</th>
+<th>常见编辑器中的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上排 1</td>
+<td>M0</td>
+<td>Ctrl+C</td>
+<td>复制选中内容</td>
+</tr>
+<tr>
+<td>上排 2</td>
+<td>M1</td>
+<td>Ctrl+A</td>
+<td>全选</td>
+</tr>
+<tr>
+<td>上排 3</td>
+<td>M2</td>
+<td>Ctrl+F</td>
+<td>打开查找</td>
+</tr>
+<tr>
+<td>上排 4</td>
+<td>M3</td>
+<td>F3</td>
+<td>下一个匹配项</td>
+</tr>
+<tr>
+<td>中排 1</td>
+<td>M4</td>
+<td>Ctrl+←</td>
+<td>向前移动一个单词</td>
+</tr>
+<tr>
+<td>中排 2</td>
+<td>M5</td>
+<td>Ctrl+→</td>
+<td>向后移动一个单词</td>
+</tr>
+<tr>
+<td>中排 3</td>
+<td>M6</td>
+<td>Home</td>
+<td>移到行首</td>
+</tr>
+<tr>
+<td>中排 4</td>
+<td>M7</td>
+<td>End</td>
+<td>移到行尾</td>
+</tr>
+<tr>
+<td>下排 1</td>
+<td>M8</td>
+<td>Ctrl+Home</td>
+<td>移到文首</td>
+</tr>
+<tr>
+<td>下排 2</td>
+<td>M9</td>
+<td>Ctrl+End</td>
+<td>移到文末</td>
+</tr>
+<tr>
+<td>下排 3</td>
+<td>M10</td>
+<td>Shift+F3</td>
+<td>上一个匹配项</td>
+</tr>
+</tbody>
+</table></div>
+<p>M11–M15 留空。上述动作面向 Windows 和 Linux 常见文本编辑器、浏览器。查找与跳词行为由应用、语言及输入法决定。先在普通编辑器测试，终端里的 Ctrl+C 可能中断进程。macOS 通常用 Command+C、Command+A、Command+F、Command+G、Command+Shift+G 和 Option+方向键等，可以在 VIA 更改宏或直接重映射键位。固件不会自动识别主机系统。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>旋钮</th>
+<th>L0 / L1 逆时针、按下、顺时针</th>
+<th>L2 差异</th>
+<th>L3 逆时针、按下、顺时针</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>音量减、静音、音量加</td>
+<td>同左</td>
+<td>音量减、静音、音量加</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>上一曲、播放暂停、下一曲</td>
+<td>同左</td>
+<td>上滚、Home、下滚</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>倒退、媒体选择、快进</td>
+<td>按下为小数点</td>
+<td>Ctrl+减号、Ctrl+0、Ctrl+等号</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>上滚、Delete、下滚</td>
+<td>按下为 Enter</td>
+<td>Ctrl+Shift+Tab、Ctrl+T、Ctrl+Tab</td>
+</tr>
+</tbody>
+</table></div>
+<p>原作截图的 E1 显示顺序是音量减、音量加、静音，截图不足以证明三者和机械动作的对应关系。这里按上表将按压定义为静音。E3 的“选择”采用 QMK 媒体选择键 KC_MSEL。媒体选择、倒退和快进是否生效取决于播放器和操作系统。旋向跟期望相反时，直接在 VIA 的“拾光 → 旋钮”勾选相应的反向选项。</p>
+<h2>VIA 改键与灯效</h2>
+<ol>
+<li>用<strong>数据线</strong>把 J1 接到电脑。打开 <a href="https://usevia.app/">VIA</a>，选择支持 WebHID 的桌面版 Chrome 或 Edge。若没有 Design 页，在 Settings 打开 Show Design tab。</li>
+<li>进入 Design，关闭旧版 V2 定义选项，导入本目录的 <code>Shiguang-L12-VIA-V3.json</code>。授权连接 Shiguang L12。此定义未提交 VIA 官方仓库，浏览器更换或清掉站点数据后可能需要重新导入。</li>
+<li>在 Configure 里选 Layer 0–3，点击实体键或旋钮的按压、左转、右转区域，再选功能。旋钮组合手势在矩阵扫描阶段处理，重映射单击后依然可切换层及连接模式。VIA 改键直接写入 U1。切到 BLE 后使用同一份配置。手机通过蓝牙输入，手机端没有远程改键服务。</li>
+<li>先在 Save + Load 备份个人布局。进入 Macros，选 M0，填入 <code>{KC_F13}</code> 并保存。回到 L0 按左上角键，系统应收到一次 F13。可用本地键盘事件查看器观察，文本框通常不会显示 F13。也可用 Load Saved Layout 载入 <code>VIA/F13-F23.layout.json</code>，M0…M10 依次为 F13…F23。载入 <code>Factory.layout.json</code> 恢复上表，<code>Empty.layout.json</code> 清空 16 个槽。<strong>三个布局都会覆盖全部四层键位、旋转映射和宏。</strong> 自定义灯色和连接偏好请单独记录。</li>
+<li>16 个槽共用 1735 字节，支持普通 ASCII、按下、松开、点击和延时。使用 VIA 认可的按键表达式，本次 VIA 编辑器的单个延时最多 9999 毫秒，固件解码上限为 65535 毫秒。中文输入法和非美式键盘布局可能改变文本结果。按下其他物理键或写入键表会中断正在播放的宏并清理按住的键。仅导入自己检查过的布局，避免在宏中保存私人信息。</li>
+<li>灯效页提供关闭、常亮、呼吸、全板变色、横向流动、彩虹旋转、雨滴、单键响应、按键涟漪。选择“使用逐灯配色”时，24 颗灯改用各自颜色与相对亮度，仍受总开关和总亮度限制。切回动态效果前关闭逐灯模式。连接、层提示只在灯光开启且亮度非零时显示约 0.94 秒。BLE 等待输入就绪时 L21 闪蓝。</li>
+<li>J4 按板上 1、2、3 脚依次为 V5、数据输出、GND，断电接线，先核对标记。扩展灯数默认 0，允许 0–8 颗同协议灯，依次镜像 L13–L20。灯越多每颗上限越低。没有实测电源余量之前请保持 0 并留空 J4。设置后等待几秒再断电检查保存情况。</li>
+</ol>
+<h2>首次烧录与恢复</h2>
+<p>先检查电源与地之间没有焊桥，确认 U1、U3 方向及接插件端子。第一步只用有保护的 5 V 电源从 J1 空载上电，J2、J3、J4 留空。核对 V5、H33、V33 和温升正常后断电，再换有过流保护的主机数据口。首次烧录依次写 U1、U3，分别校验。J1 是唯一供电入口。不要从外设口、SWD 或 USB 转串口模块向 V33、5 V 供电。不要同时短接两颗芯片的启动跳线。所有细小测试焊盘按<strong>板上 1 脚标记</strong>认脚，背面位置不要照顶视图左右套用。推荐断电提前接好带绝缘的临时开关或测试夹。</p>
+<h3>先离线核验烧录文件</h3>
+<p>在完整工程的 <code>06-拾光L蓝牙版/固件</code> 目录打开 PowerShell。以下步骤检查 U1、U3 文件、分区与两版引脚，不接板，不打开串口。原工作区已单独安装 <a href="https://pypi.org/project/esptool/4.11.0/">esptool 4.11.0</a>。新解压的副本第一次运行请加 <code>-Prepare</code>，需要本机已有 uv 和联网安装环境。它将工具装在工程的 <code>_work/sgl/flashpy</code>，不需要修改系统 Python 或启用激活脚本。以后直接运行检查。</p>
+<pre><code class="language-powershell">$check = '..\..\07-嘉立创Agent\check-images.ps1'
+$flash = '..\..\_work\sgl\flashpy\Scripts\python.exe'
+if (-not (Test-Path -LiteralPath $flash)) { &amp; $check -Prepare } else { &amp; $check }
+</code></pre>
+<p>确认输出以 <code>PASS - Offline images only</code> 结尾，再做后续操作。若更换 PowerShell 窗口，重新执行上面三行，保留变量 <code>$flash</code>。也可以按<a href="https://docs.espressif.com/projects/esptool/en/release-v4/esp32c3/installation.html">乐鑫的独立环境说明</a>在上述路径手动建立 Python 3.11 虚拟环境，用同一解释器安装 <code>esptool==4.11.0</code> 并运行 <a href="../../../07-嘉立创Agent/check-images.ps1">本项目检查程序</a>。<code>image_info</code> 对合并包只解析开头的引导镜像，其余分区和应用由 <a href="../../固件/tests/check_firmware.py">固件结构检查</a> 和全文件 SHA-256 复核。</p>
+<h3>U1 用板上 USB DFU</h3>
+<ol>
+<li>断开 J1。只把 TP2 上的 BOOT 与本板 V33 相连，确认没有碰到邻近焊盘。保持 C3 正常启动，旋钮和键盘不要按。</li>
+<li>接 J1 至电脑，默认 nBOOT1=1 时由 STM32 系统 ROM 进入 DFU。打开 <a href="https://www.st.com/en/development-tools/stm32cubeprog.html">STM32CubeProgrammer</a>，选择 USB，刷新并连接 STM32 Bootloader。确认识别的是 STM32F072、128 KB Flash，不要误选 C3 的 COM 口。</li>
+<li>载入 <code>bin/SG12L-U1-0x08000000.bin</code>，起址 <code>0x08000000</code>，只擦写所需页并勾选写后校验。<strong>升级前请备份 VIA 布局。</strong> 不要改选项字节或做全片擦除，最后 4 KiB 是配置区。QMK 会依据编译日期判断 VIA 配置是否有效。即使保留配置页，跨日期升级也可能恢复初始布局和出厂宏。配置有效时，平时重启会保留用户主动清空的宏。</li>
+<li>校验完成后断开 J1，拆掉 TP2 跳线，再上电。TP2 是把 BOOT 拉高的专用跳线，<strong>切勿将 V33 短到地</strong>。</li>
+<li>如果 DFU 可枚举但写入失败，可更换上游电脑或 USB 控制器再验证，见<a href="独立电气复核.html">ROM 限制</a>。如果没看到 DFU，先检查线材、Hub、U1 的 PA11/PA12、BOOT 和复位电平。移除所有串口外接线，排除 ROM 错选串口。若 USB 路径损坏，用 ST-LINK 经 TP1 救援。按 1–5 为 V33 参考、SWDIO、SWCLK、NRST、GND，V33 只连确认是电压参考输入的 VTref。由 J1 供电，低速 SWD、Connect under reset，写同一裸文件并校验。廉价探头的 3.3 V 输出不可接入。</li>
+</ol>
+<h3>U3 用板上 USB Serial/JTAG</h3>
+<p>U3 经 R29 / R30 和 Hub 第二路下载，正常情况下不需要 USB 转串口。TP4 的 1–6 为 <strong>GND、RX0、TX0、C3_EN、C3_BOOT/IO9、V33</strong>。第 6 脚只量测，尤其不要跨接相邻的 5、6 脚。R6 使 IO8 在启动时为高，R8 将 IO2 拉高。</p>
+<ol>
+<li>断开 J1，拆除 TP2 跳线。断电时接妥两只常开绝缘开关，分别跨接 TP4 的 <strong>1 和 5</strong>、<strong>1 和 4</strong>。两开关都松开后，从 J1 接电脑。先闭合 <strong>1 和 5</strong> 拉低 IO9，保持住，再闭合 <strong>1 和 4</strong> 约 0.2 秒使 EN 复位。</li>
+<li><strong>先放开 1 和 4</strong>，至少等 0.5 秒，再放开 1 和 5。即使应用已禁用 USB，EN 复位仍先执行 ROM。观察 Windows 设备管理器出现的 Espressif USB JTAG/serial debug unit 的 COM 号。</li>
+<li>保持在刚才通过离线检查的 PowerShell 中。<strong>COM7 是示例，必须换为刚识别的板载端口</strong>。先辨认板子和端口，首次只执行 full 命令，写后核对校验结果。full 会覆盖配置和配对数据。</li>
+</ol>
+<pre><code class="language-powershell">&amp; $flash -I -B -m esptool --chip esp32c3 --port COM7 --baud 115200 --before no_reset --after no_reset write_flash 0x0 bin/SG12L-U3-full-0x000000.bin
+</code></pre>
+<p>已运行过相同分区且保留配对时，改用下面一条。</p>
+<pre><code class="language-powershell">&amp; $flash -I -B -m esptool --chip esp32c3 --port COM7 --baud 115200 --before no_reset --after no_reset write_flash 0x10000 bin/SG12L-U3-app-0x010000.bin
+</code></pre>
+<ol start="4">
+<li>写后校验通过，确认第 5 脚已经松开。断开 J1 后拆除临时线，再由 J1 上电。若保留调试开关，可先闭合 1 和 4 约 0.2 秒并松开复位，拆线前务必断电。应用在早期构造函数和 setup 中释放 IO18/19，正常工作期间编程串口应消失。ROM 和二级引导程序先于应用执行，冷启动、复位或深睡唤醒可能出现短暂枚举或系统提示音。<strong>不改 eFuse</strong>。若后期拆掉成对的 R29、R30，板载 USB 下载也会随之断开，恢复下载需重新焊接或走 TP4。</li>
+<li>若没有 COM 口，检查 J1 数据线、R29/R30、IO8 高和 IO9 低的复位顺序。救援时使用明确为 3.3 V 逻辑的 USB-UART，断电下将模块 GND → TP4.1、TXD → TP4.2、RXD → TP4.3，模块 VCC、3V3、5V、DTR、RTS 一律不接。仍由 J1 供电，避免单独从串口信号向掉电板反灌。重复上述启动手势，只在转接板对应 COM 口运行同一条 esptool 命令。不要同时操作两条串口。</li>
+</ol>
+<h2>首板验收表</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>操作和判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有线</td>
+<td>先空载测 VBUS、V5、V33 和上电浪涌。确认 Hub 下有键盘、VIA 及共享 HID，C3 应用就绪后无常驻编程串口。USB 100 mA 是键盘描述符请求值，不代表整板或实际耗电</td>
+</tr>
+<tr>
+<td>矩阵和旋钮</td>
+<td>切 L1 逐一检查 12 键与 4 个按压。每只旋钮慢转 30 个定位点，左右各应得到 30 个事件。测试快转、回弹和按住旋转。单按 E4 请在空白测试页进行</td>
+</tr>
+<tr>
+<td>改键</td>
+<td>备份后把两个宏分别设为不同按键，改变一只旋钮及一个单灯，重新上电检查保存结果。在 BLE 上重复触发。切换和配对时不应带出 Delete 或残留修饰键</td>
+</tr>
+<tr>
+<td>无线</td>
+<td>用移动电源冷启动，检查首次配对、离开范围、重连、长按断链和手机熄屏唤醒。按顺序与三台主机分别绑定，每次断开其他两台。给键盘断电再供电，逐台验证能否免重配恢复按键、滚轮、媒体与系统键。再次配对第四台可能淘汰旧绑定。失联时不得在新连接上重放积压输入。输入超过链路能力时允许丢弃并清空，需实测可用速度</td>
+</tr>
+<tr>
+<td>挂起与恢复</td>
+<td>已枚举的主机挂起后确认 PB8/PB9 低、PA0–3 无行驱动、PA7 低，C3 进入深睡。记录挂起稳态电流与达到时间。挂起期间转动旋钮，再由主机恢复，首个有效转动前不应出现事件。重复至少 20 次</td>
+</tr>
+<tr>
+<td>外设与灯</td>
+<td>主机已配置后，测 J1 与 J2 正反插组合及 J3，先用低功耗鼠标。首轮 J2 和 J3 合计最多试到 100 mA，逐级确认供电。确认拔出后 J2 VBUS 释放，过载保护和解除后恢复需用受控负载。检查 24 灯顺序、连续白光时 5 V / 3.3 V 最低电压，监测 BLE 发射、USB 枚举及重插时是否复位</td>
+</tr>
+</tbody>
+</table></div>
+<p>USB 标识 <code>5347:5C12</code> 是本项目临时选择，未取得 USB-IF 正式分配，仅限本机 DIY 验证。量产前需取得合法标识，并同步更新两端固件、VIA 定义和布局。电气、EMC、射频、USB、蓝牙认证及实机测试均未完成。</p>
+<p>硬件启动依据见 <a href="https://www.st.com/resource/en/application_note/an2606-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf">ST AN2606 的 F071/F072 章节</a>、<a href="https://docs.espressif.com/projects/esptool/en/latest/esp32c3/advanced-topics/boot-mode-selection.html">乐鑫启动脚说明</a>和 <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-guides/usb-serial-jtag-console.html">C3 USB Serial/JTAG 指南</a>。</p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

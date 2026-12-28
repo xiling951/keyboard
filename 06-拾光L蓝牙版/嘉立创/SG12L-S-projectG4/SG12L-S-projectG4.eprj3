@@ -1,0 +1,131 @@
+{
+  "name": "SG12L-S-projectG4",
+  "owner_uuid": "",
+  "creator_uuid": "",
+  "created_at": "2026-12-27 22:17:57",
+  "updated_at": "2026-12-27 22:17:57",
+  "modifier_uuid": "",
+  "content": "SG12L | LOCAL ENGINEERING REVIEW | NO ORDER",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "e99fbae5fe94b45c": {
+        "uuid": "e99fbae5fe94b45c",
+        "title": "SG12L-S",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "666c58a7923c5553": {
+        "uuid": "666c58a7923c5553",
+        "name": "SG12L-S-SYS",
+        "board": "",
+        "source": "",
+        "version": "1798438742987",
+        "updateTime": 1798438742987
+      }
+    },
+    "sheets": {
+      "4fd76e0e28e47a2f": {
+        "uuid": "4fd76e0e28e47a2f",
+        "title": "01-Controller",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "68bc1d0b2a52e9b6": {
+        "uuid": "68bc1d0b2a52e9b6",
+        "title": "02-Host-Hub",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "0356c58bfee14a2e": {
+        "uuid": "0356c58bfee14a2e",
+        "title": "03-Power",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "361eca41c88955c6": {
+        "uuid": "361eca41c88955c6",
+        "title": "04-Expansion",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "81f09f3bd98e177c": {
+        "uuid": "81f09f3bd98e177c",
+        "title": "05-Bluetooth",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "14e256846913dfd7": {
+        "uuid": "14e256846913dfd7",
+        "title": "06-Key-Matrix",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "26048efe9067e9a5": {
+        "uuid": "26048efe9067e9a5",
+        "title": "07-Dials",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      },
+      "6b4f759f564ed26f": {
+        "uuid": "6b4f759f564ed26f",
+        "title": "08-Lighting",
+        "schematic_uuid": "666c58a7923c5553",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798438674346",
+        "updateTime": 1798438674346
+      }
+    },
+    "pcbs": {
+      "02bf78ca7d3635be": {
+        "uuid": "02bf78ca7d3635be",
+        "title": "SG12L-S-G4",
+        "board": "e99fbae5fe94b45c",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798438770287",
+        "updateTime": 1798438770287
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": ""
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

@@ -1,0 +1,19 @@
+SG12L-S C5 · 可选钢网，离线回读通过
+来源 核验/S/native/SG12L-S-projectR5/reopen/export/Gerber.zip
+板图 SHA-256 b6f4ab2912e01d5a5c938172c1d54d3135a2a2ed8478f3e173d50ac0071286cc
+原 ZIP SHA-256 d316caf4839cff36f458d2e15c0806f6ce3e06e1b0204a74c05af4caad6f831c
+原 GTP SHA-256 72362913f0a862fc8980404a1bdea149859d3026956a30c13f498560ad61673f
+原 GBP SHA-256 393075b2f880c77d8ede4aed32fb307fce4f25ce9042095d8b21111aa2df98f9
+原 GKO SHA-256 ff74394b68f78d7ae8bfa7d9d25d188fe13a40dbd7c4a5ba669903a69a6f080c
+
+GTP 源 143 个开口，完全保留 139，去除 3，替换 1 → 2。回读 141，原样保留区域对称差 0.000000000000 mm²。
+GTP 回读最小净距 0.2000 mm，按 0.125 mm 厚度估算最低面积比 0.6667（U6.1）。剔除区无开口重叠。
+U6.13 双窗 0.950 × 1.170 mm，间隙 0.200 mm，8 个真圆弧均 R0.050 mm，理论开口总面积 2.218708 mm²，覆盖率 83.72%。
+GBP 源 353 个开口，完全保留 313，去除 40，替换 0 → 0。回读 313，原样保留区域对称差 0.000000000000 mm²。
+GBP 回读最小净距 0.2000 mm，按 0.125 mm 厚度估算最低面积比 0.9438（U1.31）。剔除区无开口重叠。
+GKO 106 个图元，边界与内部槽均逐字节相同，几何对称差 0 mm²。
+
+钢网 GTP SHA-256 3d0dfdb54665b26fa55199d720bae6a1c5984b1dd529be7ef76fa9758617789b
+钢网 GBP SHA-256 31423080c69aa394751a6f0876ff70f0193508356958dcaa8cc208a2b14ec672
+钢网 GKO SHA-256 ff74394b68f78d7ae8bfa7d9d25d188fe13a40dbd7c4a5ba669903a69a6f080c
+钢网 ZIP SHA-256 b6cc503251dc17406a7be22c29def2e2103e24a5ca2bf9b3c44a00a3db93b7e2

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>拾光 L12 · 交互查板</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1ef;font:14px/1.55 "Microsoft YaHei UI","Segoe UI",sans-serif;color:#173337}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #d6dfdc;background:#fff;border-radius:9px;padding:7px 12px;white-space:nowrap}button:hover,select:hover,button:focus-visible{background:#e7f4ee;border-color:#419585}button.on{background:#125c58;color:white;border-color:#125c58}a{color:#146558}h1,h2,h3,p{margin:0}header{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:#103d40;color:white;gap:20px}h1{font-size:18px;letter-spacing:.3px}header span{font:13px Consolas,monospace;color:#dfedd6}header a{color:white;text-decoration:none}#stamp{flex:1}.view{height:calc(100dvh - 52px);display:grid;grid-template-columns:minmax(200px,244px) minmax(0,1fr) minmax(236px,290px);gap:12px;padding:12px;min-height:550px}
+aside,main{overflow:hidden;border-radius:14px;background:white;border:1px solid #d7e1dd;display:flex;flex-direction:column;position:relative}aside{padding:15px}aside h2{font-size:16px}#filter{width:100%;padding:9px;margin:12px 0 6px;border-radius:9px;border:1px solid #c9d7d1}#matches{font-size:12px;color:#5e7877;margin-bottom:8px}.scroll{overflow:auto;scrollbar-width:thin}.scroll button{display:flex;gap:5px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #ebf0ee;border-radius:4px;padding:8px 6px;font:13px "Segoe UI",sans-serif}.scroll button b{min-width:39px;font:700 14px Consolas,monospace}.scroll button span{font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis}.scroll small{opacity:.65;font-size:11px}#details{gap:10px;overflow:auto}.bar{padding:12px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:9px}.bar>div{display:flex;gap:5px;align-items:center}.bar button{padding:6px 11px}.stage{position:relative;min-height:310px;flex:1;isolation:isolate;background-color:#e8efec;background-image:radial-gradient(#bed0ca 1px,transparent 1px);background-size:20px 20px}canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:crosshair}canvas:active{cursor:grabbing}.legend{position:absolute;bottom:10px;left:12px;background:#fffffff0;padding:6px 10px;border-radius:6px;pointer-events:none;font-size:11px;box-shadow:0 1px 4px #28484012}.foot{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#486662}.foot select{max-width:100%;min-width:148px}#coordinate{font-family:Consolas,monospace}.chip{background:#e6f2ed;color:#0c5a51;border-radius:6px;padding:4px 9px;font-weight:600;width:max-content}
+#value{font-size:17px;overflow-wrap:anywhere;line-height:1.45}#pins{display:grid;gap:2px}#pins button{display:grid;grid-template-columns:50px auto;gap:3px;border:0;border-bottom:1px solid #edf1ef;text-align:left;padding:7px 6px;border-radius:4px;font:13px Consolas,monospace}#pins button strong{font-weight:600}.notes{padding:10px;background:#f5f6ed;border-left:3px solid #d29c3f;font-size:13px}#meta{font-size:12px;color:#4a6768;line-height:1.7}#refName{font:700 19px Consolas,monospace;color:#085e56}h3{font-size:13px}.quick{display:flex;flex-wrap:wrap;gap:5px}.quick button{padding:5px 8px;font-size:12px}img{max-width:100%}code{font:12px Consolas,monospace;word-break:break-all}#focus{position:absolute;top:10px;left:12px;pointer-events:none;display:none;color:white;background:#0e4144e6;font:13px Consolas,monospace;padding:5px 9px;border-radius:6px}
+@media(max-width:1150px){.view{grid-template-columns:196px minmax(0,1fr) 222px;gap:6px;padding:6px}aside{padding:11px}.bar{padding:9px}.bar button{font-size:13px;padding:5px 7px}}
+@media(max-width:850px){header{padding:11px 14px}header span{display:none}h1{font-size:16px}.view{height:auto;grid-template-columns:1fr 1.08fr}.view main{grid-column:1/3;grid-row:1;height:64dvh;min-height:490px}.view aside{height:55dvh}.legend{font-size:10px;left:6px}.foot{padding:8px}#coordinate{display:none}.bar>div{gap:3px}.bar select{font-size:12px}.scroll button b{min-width:33px}.scroll button small{display:none}.scroll button{padding:8px 3px}#details{font-size:12px}#value{font-size:15px}.quick button{font-size:11px}}
+</style></head>
+<body>
+<header><h1>拾光 L12　/　交互查板</h1><span id="stamp"></span><a href="../../工程入口.html">返回工程</a></header>
+<div class="view">
+<aside><h2>按位号定位</h2><input id="filter" type="search" placeholder="位号、料号、网络" aria-label="筛选器件"><div id="matches"></div><div id="parts" class="scroll"></div></aside>
+<main>
+<div class="bar">
+<div><button id="top" class="on">正面</button><button id="bottom">背面</button>
+<select id="mode" aria-label="图层"><option value="assembly">贴装图</option><option value="real">裸板与丝印</option><option value="metal">铜层</option><option value="paste">原始锡膏层</option></select></div>
+<div><button id="minus" title="缩小">−</button><button id="plus" title="放大">＋</button><button id="fit">全板</button><button id="clear">清除选择</button></div>
+</div>
+<div class="stage"><canvas id="board" tabindex="0" aria-label="电路板，支持滚轮缩放、拖动、双击定位"></canvas><div class="legend" id="legend"></div><div id="focus"></div></div>
+<div class="foot"><select id="net" aria-label="高亮网络"></select><span id="coordinate"></span><span id="zoomInfo"></span></div>
+</main>
+<aside id="details"></aside>
+</div>
+<script>
+'use strict';
+const d=__RECORD__;
+const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d'),refs=Object.values(d.parts);
+const lineNames=[...new Set(refs.flatMap(p=>p.pin.map(q=>q.net)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+const art=d.drawing,stage=canvas.parentNode,paths=new Map();
+const atom=s=>{if(!paths.has(s))paths.set(s,new Path2D(s));return paths.get(s)};
+let side=0,ref='',net='',ratio=1,zoom=1,dx=0,dy=0,W=0,H=0,scale=0,pointer=null,dragging=false,lastTick=0;
+const center=d.x0+d.w/2,flip=x=>side?2*center-x:x;
+const mm=(t)=>Number(t).toFixed(2);
+$('stamp').textContent=d.id+'　·　'+d.ncopper+' 层　·　'+d.w+' × '+d.h+' mm　·　'+lineNames.length+' nets';
+const opt=(value,text)=>{const c=document.createElement('option');c.value=value;c.textContent=text;return c};
+if(d.ncopper===4)$('mode').append(opt('inner','相邻内地层'));
+$('net').append(opt('','全部网络'));for(const n of lineNames)$('net').append(opt(n,n));
+function setSize(){
+ const r=stage.getBoundingClientRect();W=r.width;H=r.height;ratio=Math.min(2.5,window.devicePixelRatio||1);canvas.width=Math.floor(W*ratio);canvas.height=Math.floor(H*ratio);draw();
+}
+function baseScale(){return Math.min((W-46)/d.w,(H-68)/d.h)}
+function draw(){
+ scale=Math.max(.05,baseScale()*zoom);const c=ctx,m=$('mode').value;
+ c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,W,H);
+ c.save();c.translate(W/2+dx,H/2+dy-4);c.scale((side?-1:1)*scale,scale);c.translate(-center,-d.h/2);
+ const L=art.layers[side];
+ function fill(path,color,line='',width=.1){
+   c.fillStyle=color;c.fill(atom(path),'evenodd');
+   if(line){c.strokeStyle=line;c.lineWidth=width;c.stroke(atom(path))}
+ }
+ c.lineJoin='round';c.lineCap='round';
+ c.shadowColor='#244c4224';c.shadowBlur=12;c.shadowOffsetY=4;
+ fill(art.surface,m==='metal'?'#103943':m==='paste'?'#274953':'#fffefa','#628282',.13);
+ c.shadowColor='transparent';
+ if(m==='metal'){fill(L.metal,'#80b8b4');fill(art.vias,'#112c32')}
+ if(m==='real'){if(d.green)fill(art.surface,'#1c5045');fill(L.metal,d.green?'#246c57':'#eaefef');fill(art.vias,d.green?'#154c42':'#bfd1d0')}
+ if(m==='inner'){fill(art.surface,'#173640');fill(art.internal[side],'#8bd1bc');fill(art.vias,'#143846')}
+ if(m==='paste')fill(L.paste,'#f1d493');else if(m!=='inner')fill(L.gold,'#e1af56','#b57a26',.044);
+ if(m==='real')fill(L.silk,d.green?'#fbfffa':'#183c40');
+ if(m==='assembly'){
+   if(!side)for(const p of refs)if(p.ref.startsWith('K')){
+     c.save();c.lineWidth=.11;c.strokeStyle='#639896';c.setLineDash([1,.6]);c.strokeRect(p.x-7,p.y-7,14,14);
+     c.fillStyle='#497b7a';c.font='bold 1.28px Consolas,monospace';c.textAlign='center';c.fillText(p.ref,p.x,p.y-3.35);c.restore()
+   }
+   for(const p of refs)if(p.side===side&&!p.ref.startsWith('H')){
+     const hit=p.ref===ref,flag=p.pin.some(t=>net&&t.net===net);
+     fill(p.shape,hit?'#ffca73a8':flag?'#7ddfcdac':'#dbecebb8',hit?'#ba6021':flag?'#007d60':'#4a807d',hit ? .24 : .091);
+   }
+ }
+ for(const [x,y,u,v] of d.rf){
+  c.save();c.fillStyle='#f7744920';c.strokeStyle='#ba673a';c.setLineDash([.75,.47]);c.lineWidth=.14;c.fillRect(x,y,u-x,v-y);c.strokeRect(x,y,u-x,v-y);c.restore()
+ }
+ if(net){
+   c.save();c.lineCap='round';
+   for(const z of [1-side,side])for(const [n,l,w,x,y,a,b] of d.tracks){
+    if(n!==net||l!==z)continue;
+    c.lineWidth=w+(l===side ? .14 : .09);c.strokeStyle=l===side?'#db4935':'#6347b6a8';c.setLineDash(l===side?[]:[.57,.22]);
+    c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke();
+   }
+   c.setLineDash([]);
+   for(const [n,x,y,o,h] of d.vias)if(n===net){
+     c.beginPath();c.arc(x,y,o/2+.07,0,Math.PI*2);c.fillStyle='#47267c';c.fill();
+     c.beginPath();c.arc(x,y,h/2,0,Math.PI*2);c.fillStyle='white';c.fill()
+   }
+   for(const p of refs)for(const t of p.pin)if(t.net===net&&(t.z===side||t.z===2))fill(t.land,'#ff644070','#c43207',.128);
+   c.restore();
+ }
+ if(m==='assembly'){
+   for(const p of refs)if(p.side===side){
+     if(p.first){
+       c.beginPath();c.arc(...p.first,.195,0,Math.PI*2);c.fillStyle='#ce3927';c.fill();c.strokeStyle='#fff';c.lineWidth=.06;c.stroke();
+     }
+     let [x,y,fs,angle]=p.pos;c.save();c.translate(x,y);c.scale(side?-1:1,1);c.rotate(Math.PI*angle/180);
+     c.textAlign='center';c.textBaseline='middle';c.font='bold '+fs+'px Consolas,monospace';
+     c.strokeStyle='#f7ffff';c.lineWidth=.15;c.strokeText(p.ref,0,0);c.fillStyle=p.ref===ref?'#af3306':'#0c3741';c.fillText(p.ref,0,0);c.restore()
+   }
+ }
+ if(ref){
+  const p=d.parts[ref],[x,y,a,b]=p.bounds;c.save();c.lineWidth=Math.max(.08,1.7/scale);c.strokeStyle='#e24625';c.setLineDash(p.side===side?[]:[.62,.3]);c.strokeRect(x-.5,y-.5,a-x+1,b-y+1);c.restore();
+  if(m!=='assembly'&&p.first&&p.side===side){c.beginPath();c.arc(...p.first,.47,0,Math.PI*2);c.strokeStyle='#f14918';c.lineWidth=.12;c.stroke()}
+ }
+ c.restore();
+ $('top').classList.toggle('on',side===0);$('bottom').classList.toggle('on',side===1);
+ $('focus').style.display=ref||net?'block':'none';$('focus').textContent=[ref,net].filter(Boolean).join('  /  ');
+ $('legend').textContent=m==='inner'?('内地 '+(side+1)+' · 浅绿含信号孔环，网络高亮是外层走线投影'):net?'红实线为当前面，紫虚线为另一面。地网仅高亮显式走线。':m==='assembly'?'红点为首脚　·　正面虚框为轴体　·　橙框为天线净空':m==='paste'?'板厂原始锡膏层，手焊版请见独立钢网包。':m==='metal'?'浅青为铜，金色为开窗，橙框为天线净空。':d.green?'绿油白字与沉金示意，含实际丝印。':'白油黑字与沉金示意，含实际丝印。';
+ $('zoomInfo').textContent=Math.round(zoom*100)+'%  ·  '+(side?'背面镜像':'正面俯视');
+}
+
+function focusAt(x,y,z){
+  zoom=Math.max(1,Math.min(14,z));const f=baseScale()*zoom;dx=(center-flip(x))*f;dy=(d.h/2-y)*f;draw();
+}
+function fit(){dx=0;dy=0;zoom=1;draw()}
+function zoomBy(m,x=W/2,y=H/2-4){
+ const next=Math.max(1,Math.min(16,zoom*m)),f=next/zoom;if(next===1){fit();return}
+ dx=(dx+W/2-x)*f+x-W/2;dy=(dy+H/2-4-y)*f+y-H/2+4;zoom=next;draw()
+}
+function toPage(x,y){return [flip(center+(x-W/2-dx)/scale),d.h/2+(y-H/2-dy+4)/scale]}
+function newside(z){if(z!==side){side=z;dx=-dx}draw()}
+function mark(r,look=true){
+ ref=r;const t=d.parts[r];
+ if(t){side=t.side;net='';$('net').value='';
+   if(look)focusAt((t.bounds[0]+t.bounds[2])/2,(t.bounds[1]+t.bounds[3])/2,Math.min(7,Math.max(2.25,48/Math.max(t.bounds[2]-t.bounds[0],t.bounds[3]-t.bounds[1]))))}
+ draw();list();detail()
+}
+function selectNet(n){net=n||'';$('net').value=net;draw();detail()}
+function list(){
+ const term=$('filter').value.toUpperCase().trim();let hit=0;const box=$('parts');box.textContent='';
+ for(const t of refs){
+   if(term&&![t.ref,t.value,t.pkg,t.buy,...t.pin.map(q=>q.net)].some(k=>String(k).toUpperCase().includes(term)))continue;
+   const b=document.createElement('button');b.className=t.ref===ref?'on':'';b.title=t.ref+'　'+t.value+'　'+t.buy;
+   for(const [el,text]of [['b',t.ref],['span',t.value],['small',t.side?'背':'正']]){const s=document.createElement(el);s.textContent=text;b.append(s)}
+   b.onclick=()=>mark(t.ref);box.append(b);hit++;
+ }
+ $('matches').textContent=hit+' / '+refs.length+' 个位号，含孔和测试点'
+}
+function detail(){
+ const box=$('details');box.textContent='';
+ function el(tag,text,cls=''){const o=document.createElement(tag);o.textContent=text;o.className=cls;box.append(o);return o}
+ const t=d.parts[ref];
+ if(t){
+    const label=el('h2',t.ref+'  ·  '+(t.side?'背面':'正面'));label.id='refName';
+    el('h3',t.value).id='value';el('p',t.pkg+'　/　'+t.rot+'°').id='meta';
+    el('code','X '+mm(t.x)+'　Y '+mm(t.y)+' mm');
+    if(t.buy)el('p',t.buy);
+    el('div',t.flag,'notes');
+    if(t.pin.length){
+      el('h3','引脚　/　点网络可高亮');
+      const pinbox=el('div','');pinbox.id='pins';
+      for(const a of t.pin){
+        const bt=document.createElement('button');bt.title='X '+mm(a.x)+'，Y '+mm(a.y)+' mm';
+        for(const [tag,text]of [['b',a.pin],['strong',a.net||'NC']]){const j=document.createElement(tag);j.textContent=text;bt.append(j)}
+        if(!a.net)bt.disabled=true;else{bt.onclick=()=>selectNet(net===a.net?'':a.net);bt.className=net===a.net?'on':''}
+        pinbox.append(bt)
+      }
+    }
+ }else{
+   el('span',d.v==='C'?'C · 整板':'S · 左列手焊','chip');
+   el('h2','找到你要焊的那一脚');
+   el('p','先选位号或在板上点选。滚轮缩放，按住拖动，双击放大，Esc 回到全板。');
+   el('p','正面从按键侧观察。背面沿竖轴翻转，所有坐标仍以正面基准表示。角度为工程设计角，不作贴片机程序。','notes');
+   const quick=el('div','','quick');
+   for(const r of ['J1','J2','J3','U1','U2','U3','TP1','TP2','TP4','J4','J5','J6'])if(d.parts[r]){
+      const b=document.createElement('button');b.textContent=r;b.onclick=()=>mark(r);quick.append(b)
+   }
+   if(d.v==='S')el('p','K1、K5、K9 和 L1、L5、L9 位于左列支架，请查结构目录内的接线图。');
+ }
+ if(net){
+    const found=refs.filter(x=>x.pin.some(b=>b.net===net)),via=d.vias.filter(t=>t[0]===net).length;
+    el('h3',net+' · '+found.length+' 个器件 · '+via+' 个过孔');
+    const row=el('div','','quick');for(const b of found){
+     const bt=document.createElement('button');bt.textContent=b.ref;bt.onclick=()=>{const k=net;mark(b.ref);selectNet(k)};row.append(bt)
+    }
+ }
+ if(!t){el('p','铜层、开窗、丝印与过孔按重开工程后导出的光绘还原。定位高亮采用经逐网复核的布线路径。');el('h3','Gerber · SHA-256');el('code',d.sha256)}
+}
+function clearAll(){ref='';net='';$('net').value='';$('filter').value='';fit();list();detail()}
+$('filter').oninput=list;$('filter').onkeydown=e=>{if(e.key==='Enter'){const needle=e.target.value.trim().toUpperCase();if(d.parts[needle])mark(needle);else if(lineNames.includes(needle))selectNet(needle);else $('parts').firstChild?.click()}};
+$('mode').onchange=draw;$('top').onclick=()=>newside(0);$('bottom').onclick=()=>newside(1);$('net').onchange=e=>selectNet(e.target.value);
+$('fit').onclick=fit;$('clear').onclick=clearAll;$('plus').onclick=()=>zoomBy(1.55);$('minus').onclick=()=>zoomBy(1/1.55);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-e.deltaY*.0017),e.offsetX,e.offsetY)},{passive:false});
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointer=[e.pointerId,e.offsetX,e.offsetY,dx,dy];dragging=false});
+canvas.addEventListener('pointermove',e=>{
+ const [x,y]=toPage(e.offsetX,e.offsetY);$('coordinate').textContent='X '+mm(x)+'  Y '+mm(y)+' mm';
+ if(!pointer||e.pointerId!==pointer[0])return;
+ const sx=e.offsetX-pointer[1],sy=e.offsetY-pointer[2];dragging=dragging||Math.hypot(sx,sy)>3;
+ if(dragging){dx=pointer[3]+sx;dy=pointer[4]+sy;draw()}
+});
+canvas.addEventListener('pointercancel',()=>{pointer=null});
+canvas.addEventListener('pointerup',e=>{
+ if(!pointer||e.pointerId!==pointer[0])return;pointer=null;if(dragging)return;
+ const [x,y]=toPage(e.offsetX,e.offsetY),tol=Math.min(.8,3.8/scale),hits=[];
+ for(const t of refs){
+  const [u,v,a,b]=t.bounds,ext=Math.max(u-x,x-a,v-y,y-b,0);
+  let pd=Infinity,wanted='';
+  for(const r of t.pin)if(r.z===2||r.z===side){
+    const distance=Math.hypot(r.x-x,r.y-y);
+    if(distance<pd){pd=distance;wanted=r.net}
+  }
+  if((ext<=tol&&(t.side===side||(!side&&t.ref.startsWith('K'))))||pd<.6)hits.push([Math.min(pd,Math.hypot(x-t.x,y-t.y))+.03*((a-u)+(b-v)),t,wanted,pd]);
+ }
+ if(hits.length){
+  const [,t,w,pd]=hits.sort((a,b)=>a[0]-b[0])[0];ref=t.ref;
+  net=pd<.48?w:'';$('net').value=net;draw();list();detail();
+  const active=$('parts').querySelector('.on');if(active)$('parts').scrollTop=active.offsetTop-$('parts').offsetTop-42
+ }
+});
+canvas.addEventListener('dblclick',e=>zoomBy(2,e.offsetX,e.offsetY));window.addEventListener('keydown',e=>{if(e.key==='Escape')clearAll()});
+function start(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ if([...$('mode').options].some(o=>o.value===p.get('mode')))$('mode').value=p.get('mode');
+ side=p.get('side')==='back'?1:0;
+ clearAll();
+ const target=(p.get('ref')||'').trim().toUpperCase();
+ if(Object.hasOwn(d.parts,target))mark(target);
+ if(lineNames.includes(p.get('net')))selectNet(p.get('net'));
+}
+new ResizeObserver(setSize).observe(stage);list();detail();setSize();start();
+window.addEventListener('hashchange',start);
+</script></body></html>

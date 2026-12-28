@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "input": {
+    "kind": "file",
+    "bytes": 188778,
+    "records": 567,
+    "bom": false,
+    "crlf": false,
+    "path": "F:\\键盘小礼物\\_work\\sgl\\native\\SG12L-projectR5\\sch\\SG12L-SYS\\07-Dials.esch2"
+  },
+  "docs": [
+    {
+      "index": 0,
+      "uuid": "63b4dfa1b5262906",
+      "docType": "FOOTPRINT",
+      "records": 32,
+      "atoms": 31,
+      "deleted": false,
+      "startLine": 1
+    },
+    {
+      "index": 1,
+      "uuid": "3d2025437f8d2114",
+      "docType": "SYMBOL",
+      "records": 49,
+      "atoms": 48,
+      "deleted": false,
+      "startLine": 33
+    },
+    {
+      "index": 2,
+      "uuid": "966e5d5223b72a14",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 82
+    },
+    {
+      "index": 3,
+      "uuid": "ce0d4ce40e163e55",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 84
+    },
+    {
+      "index": 4,
+      "uuid": "2fbe41f76e747b7e",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 111
+    },
+    {
+      "index": 5,
+      "uuid": "b1a51082c993cf35",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 129
+    },
+    {
+      "index": 6,
+      "uuid": "7d5fa1b32977afcf",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 131
+    },
+    {
+      "index": 7,
+      "uuid": "b242c95c9b1019c8",
+      "docType": "SYMBOL",
+      "records": 15,
+      "atoms": 14,
+      "deleted": false,
+      "startLine": 158
+    },
+    {
+      "index": 8,
+      "uuid": "980931cbc15b2c25",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 173
+    },
+    {
+      "index": 9,
+      "uuid": "e03558afab52bd52",
+      "docType": "SCH_PAGE",
+      "records": 393,
+      "atoms": 392,
+      "deleted": false,
+      "startLine": 175
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.schematic=\"547a4e4960d9a38b\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "schematic",
+      "value": "547a4e4960d9a38b",
+      "docIndex": 9,
+      "docUuid": "e03558afab52bd52",
+      "docType": "SCH_PAGE",
+      "recordIndex": 176,
+      "fileLine": 177,
+      "offset": 56259,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

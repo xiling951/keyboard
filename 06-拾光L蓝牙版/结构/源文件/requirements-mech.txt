@@ -1,0 +1,17 @@
+# SG12L CPython 3.11 x64, primary environment. See README.md for a separate bpy environment.
+numpy==2.2.6
+scipy==1.15.2
+shapely==2.1.2
+matplotlib==3.10.1
+Pillow==11.1.0
+manifold3d==4.0.0
+mapbox-earcut==2.1.0
+trimesh==5.2.6
+lxml==6.1.0
+networkx==3.5
+Markdown==3.8.2
+ezdxf==1.4.2
+cadquery-ocp-novtk==7.8.1.1.post1
+moderngl==5.12.0
+glcontext==3.0.0
+psutil==7.2.2

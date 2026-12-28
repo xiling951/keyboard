@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 12L · 原图与样机对照</title>
+<style>
+:root{--ink:#173b38;--teal:#0d6c61;--line:#d7dfda;--shade:#f2f4ef;--muted:#627572;--paper:#fffefa;--soft:#e3f1e9}*{box-sizing:border-box}body{margin:0;background:var(--shade);color:var(--ink);font:15px/1.75 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main{width:min(1240px,94%);margin:auto;padding:20px 0 46px}a{color:var(--teal);text-underline-offset:4px;text-decoration-color:#99beb3}a:hover{color:#a95841}.row,header,.actions,.switcher{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid var(--line)}.logo{font-size:17px;font-weight:720;display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}.logo:before{content:"";width:28px;height:22px;background:var(--teal);border-radius:5px;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 66%,0 66%)}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3vw,38px);font-weight:650;line-height:1.35}h2{font-size:23px;font-weight:650}h3{font-size:19px}p{color:var(--muted);margin:7px 0 14px}small,.metric{font:12px/1.5 Consolas,monospace;color:var(--muted)}.metric{letter-spacing:.06em;display:block;margin-bottom:6px}.head{padding:23px 0 16px}
+button{font:inherit;font-size:14px;line-height:1.4;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--paper);padding:8px 13px;color:var(--ink)}button:hover{border-color:var(--teal)}button.on,button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.switcher{justify-content:flex-start;gap:7px}
+#choice{display:grid;grid-template-columns:repeat(11,1fr);gap:7px;margin:0 0 15px}#choice button{display:flex;gap:5px;flex-direction:column;padding:5px;align-items:center;font-size:12px}#choice img{width:100%;aspect-ratio:1.9;object-fit:cover;border-radius:6px}
+.card{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:0 0 18px}.stages{display:grid;grid-template-columns:1fr 1fr;gap:13px;position:relative;margin-top:15px}
+figure{position:relative;min-width:0;border-radius:12px;background:#e9ece6;overflow:hidden}
+figure img{display:block;width:100%;height:clamp(310px,34vw,535px);object-fit:contain}
+.stages.tall figure img{height:clamp(455px,62vh,735px)}
+figcaption{position:absolute;top:12px;left:12px;font-size:13px;background:rgba(255,254,248,.92);color:var(--ink);border-radius:7px;padding:4px 10px;pointer-events:none}
+.stages.over{display:block}.stages.over figure:last-child{position:absolute;inset:0;pointer-events:none;background:transparent}.stages.over figure:last-child figcaption{display:none}
+input{accent-color:var(--teal)}#fade{width:min(190px,43vw)}#caption{margin:15px 0 3px;color:var(--ink)}
+.actions{margin-top:10px;font-size:14px}.scroller{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:14px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}th,td{padding:9px 13px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:620}td:first-child{font-weight:620}tr:last-child td{border-bottom:none}td small{display:block}.cols{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px}.cols .scroller{margin-top:0}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.key{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center;background:#f7e3e2;border-radius:10px;box-shadow:inset 0 -3px 0 #e4c6c7;min-height:68px;padding:8px 4px}.key b{font-weight:620;font-size:14px}
+#layerButtons{margin:12px 0 18px}.fine{font-size:13px;color:var(--muted);margin:15px 0 1px}footer{color:var(--muted);font-size:13px}.warning{background:#fff0e4;padding:9px 14px;border-radius:8px;color:#704935;margin:14px 0 0}
+@media(max-width:850px){main{width:94%}.card{padding:15px}.cols{display:block}.keys{margin-bottom:15px}#choice{display:flex;overflow-x:auto;padding-bottom:7px}#choice button{min-width:76px}.stages:not(.over){grid-template-columns:1fr}.stages figure img{height:auto;max-height:49vh}.stages.tall figure img{height:54vh}.head{padding:16px 2px}figcaption{top:6px;left:6px;font-size:11px}h2{font-size:20px}table,th,td{font-size:13px}th,td{padding:7px 9px}header{font-size:13px}.key b{font-size:12px}}
+@media print{button,#choice,input,.actions{display:none!important}.card{break-inside:avoid}figure img{max-height:105mm}}
+</style></head><body><main>
+<header><a href="装配说明.html" class="logo">拾光 12L</a><div class="switcher"><a href="装配透视.html">三维拆解</a><a href="装配说明.html">加工手册</a><a href="照片选件/选件说明.html">选件目录</a><a href="铭牌与描字纸.html">描字纸</a></div></header>
+<div class="head"><span class="metric">REFERENCE STUDY　 / 　11 PHOTOGRAPHS</span><h1>原图与数字样机</h1><p>用原作实拍核对键位、旋钮与外壳轮廓。选择 03、04 可叠看拟合视角。右图为按本项目加工几何生成的模型渲染。</p></div>
+<nav id="choice" aria-label="原图序号"></nav>
+<section class="card">
+<div class="row"><h2 id="title"></h2><div class="switcher"><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button>
+<button id="overlay" aria-pressed="false">叠看轮廓</button><input id="fade" aria-label="样机透明度" type="range" min="0" max="100" value="50" hidden></div></div>
+<div class="stages" id="stage"><figure><a id="origLink" target="_blank" rel="noopener"><img id="orig" alt="原作照片"></a><figcaption id="leftLabel"></figcaption></figure>
+<figure id="right"><a id="renderLink" target="_blank" rel="noopener"><img id="render" alt="本项目渲染"></a><figcaption>拾光 12L · 模型</figcaption></figure></div>
+<p id="caption" aria-live="polite"></p><div class="actions"><a id="part"></a><span><a href="../../01-原作资料/图片来源.html">原图来源</a>　·　点击画面看原尺寸</span></div>
+</section>
+<section class="card"><div class="row"><h2>小钮有两种尺寸</h2><a href="核验/照片钮径估计.csv">量图数据 ↗</a></div>
+<p>以 12 个轴孔和 19.05 mm 节距拟合相机，将钮顶的可见边缘换算为等效尺寸。顶面的倒角会缩小可见平面，选型应同时看握持段最大外径。</p>
+<div class="scroller"><table><thead><tr><th>位置</th><th>照片 03 / mm</th><th>照片 04 / mm</th><th>本套模型 / mm</th></tr></thead><tbody>SIZE_TABLE</tbody></table></div>
+<p class="fine">灰色区间为 90 次标点扰动后的第 5 至第 95 百分位。两张图在 907 × 1209 坐标中的轴孔重投影均方根误差约 0.72 / 0.44 像素。镜头畸变、轴高、透视和倒角仍有系统误差。<a href="核验/照片量测方法.txt">测量方式</a> · <a href="核验/照片人工标点.csv">人工标点</a></p></section>
+<section class="card"><div class="row"><h2>帽面字符与实际功能</h2><a href="../固件/VIA/四层键位.csv">固件键表 ↗</a></div>
+<p>从左上 K1 起逐行排列。E1、E2 为上排左、右两钮，E3 为中钮，E4 为下钮。切换查看本项目的出厂设置，按帽面选择 L1 或 L2。</p>
+<div id="layerButtons" class="switcher"></div><div class="cols"><div class="keys" id="keys"></div><div class="scroller"><table><thead><tr><th>旋钮</th><th>逆时针</th><th>按下</th><th>顺时针</th></tr></thead><tbody id="dials"></tbody></table></div></div>
+<p class="fine">实体机同时按住 E2、E3 满 1.1 秒后松开，按 L0 → L1 → L2 → L3 循环。数字层采用主键区数字，图案版的冰淇淋、叶片分别落在 Delete、退格。换帽不会改键值，改过 VIA 后以实际配置为准。<a href="../固件/README.md">查看固件说明</a></p>
+<p class="warning">原作截图可核对 L0 的宏槽与旋钮功能组。具体宏内容和其他层由本工程重建。此页只显示键表，不连接设备。</p>
+</section>
+<footer>原图引用本地保存的 <a href="https://oshwhub.com/sy12/12-jian4-xuan-niu-jian-pan">sy12 原作页面</a> 配图。结构为照片和板图重建，铭牌使用自绘图形。原始 CAD、材质和着色工艺未知，尚无本设计的实物照片。</footer>
+</main><script>
+const pages=PHOTO_DATA,layouts=DIAL_DATA,by=id=>document.getElementById(id),choices=[],switches=[];
+let current=0,over=false;
+pages.forEach((p,i)=>{const b=document.createElement("button"),img=document.createElement("img");img.src=p.source;img.alt="";b.title=p.title;b.append(img,String(i).padStart(2,"0"));b.onclick=()=>show(i);by("choice").append(b);choices.push(b)});
+function show(i){
+ current=(i+pages.length)%pages.length;const p=pages[current];
+ choices.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===current)));
+ by("title").textContent=String(current).padStart(2,"0")+"　"+p.title;
+ by("orig").src=by("origLink").href=p.source;
+ by("render").src=by("renderLink").href=p.dest;
+ by("leftLabel").textContent="原图 "+p.where;by("caption").textContent=p.caption;by("part").href=p.link;by("part").textContent=p.label+" ↗";
+ const fit=current===3||current===4;
+ by("stage").classList.toggle("tall",fit);by("overlay").hidden=!fit;toggle(false);
+ if(current<5)layer(current===1||current===3?1:2);
+ if(window.innerWidth<850)by("choice").scrollLeft=choices[current].offsetLeft-by("choice").offsetLeft-60;
+}
+function toggle(on){
+ over=on;by("stage").classList.toggle("over",on);by("fade").hidden=!on;by("right").style.opacity=on?by("fade").value/100:1;by("overlay").setAttribute("aria-pressed",String(on));by("overlay").textContent=on?"并排查看":"叠看轮廓";
+}
+["L0　宏","L1　F 区","L2　数字","L3　快捷"].forEach((x,i)=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>layer(i);by("layerButtons").append(b);switches.push(b)});
+function layer(i){switches.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));by("keys").innerHTML=layouts[i][0];by("dials").innerHTML=layouts[i][1]}
+by("prev").onclick=()=>show(current-1);by("next").onclick=()=>show(current+1);by("overlay").onclick=()=>toggle(!over);
+by("fade").oninput=()=>toggle(true);
+document.addEventListener("keydown",e=>{if(e.target===by("fade"))return;if(e.key==="ArrowRight")show(current+1);if(e.key==="ArrowLeft")show(current-1)});
+show(0);
+</script></body></html>

@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "project": "SG12L-S-projectR5",
+  "variant": "S",
+  "eda": "JLCEDA Pro 4.1.128.eafc08c8",
+  "saved_atoms": 14462,
+  "schema_failures": 0,
+  "folder_files": 11,
+  "bundle_counts": {
+    "FOOTPRINT": 29,
+    "SYMBOL": 34,
+    "DEVICE": 51,
+    "BOARD": 1,
+    "SCH": 1,
+    "SCH_PAGE": 8,
+    "PCB": 1
+  },
+  "readback": {
+    "VIA": 190,
+    "LINE": 2387
+  },
+  "schematic_pins": 530,
+  "components": 153,
+  "exports": {
+    "Gerber.zip": "d316caf4839cff36f458d2e15c0806f6ce3e06e1b0204a74c05af4caad6f831c",
+    "IPC-D-356A.ipc": "1f759434762f5757ae3b7fd48b9366e0f4fcc99409de306619ad7d21a87bf991",
+    "Netlist.net": "22cec540ba24f2ed19581974636f5fb6b8cf55e62e8adc9b7ad2f762b826b863",
+    "Placement.tsv": "42c63b78fea393d4d4bf94fbe6b98d3dbfc6467a2f94872bae7913b2d223c1ee",
+    "BOM.tsv": "24b5e24dca10cd8e2e28ce8e91fd9fdaac82a535f38672407cd465624c310d46",
+    "PcbInfo.txt": "9d5ba431baa1768c696a854793924993d5e84aa62303e654f3bbb025996b6c19",
+    "Schematic.zip": "ceaae0f7c8fab547107c61ab6a5c6e4032bc209db3ad652eee3ed68f680c8b63",
+    "Editable.epro2": "a9fd0026e415fa95aa0a3bb3101475311df1b79e80402da983a357337fb183b1"
+  },
+  "layout_sha256": "b6f4ab2912e01d5a5c938172c1d54d3135a2a2ed8478f3e173d50ac0071286cc"
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小键盘 · 打样预算</title>
+<style>
+:root{font:15px/1.6 "Segoe UI","Microsoft Yahei",sans-serif;color:#193533;background:#f3f6f3;font-variant-numeric:tabular-nums;--accent:#146755}
+*{box-sizing:border-box}body{margin:0}main{width:min(1080px,95%);margin:32px auto 60px}
+h1{margin:0;font-size:clamp(26px,4vw,36px);font-weight:680;letter-spacing:-.02em}
+p{margin:6px 0;color:#4b645d}nav,footer,.choices{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:15px}
+button,input{border:1px solid #b6ccc5;border-radius:7px;font:inherit;color:inherit;background:#fff;padding:.41em .8em}
+button{cursor:pointer}button[aria-pressed=true],button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:hover{box-shadow:inset 0 0 0 1px #1a836f}a{color:var(--accent)}
+input{width:84px;text-align:right;padding:6px 8px}input:focus,button:focus-visible{outline:3px solid #df985b;outline-offset:2px}
+input:invalid{border-color:#a74528;background:#fff1e9}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 16px;border:1px solid #d3e0d9;background:white;border-radius:13px;overflow:hidden}
+.summary div{padding:18px 22px}.summary div:last-child{background:#124d44;color:white}
+strong{display:block;font-size:clamp(20px,3.3vw,29px);font-weight:620}
+.notice{padding:12px 16px;border-left:4px solid #dcac6e;background:#fffaec;color:#64471f;margin:14px 0}
+.choices{gap:12px 22px;margin:18px 0}label{display:flex;align-items:center;gap:10px}
+small{font-size:13px;color:#556964}td small{display:block;max-width:410px}
+.scroll{overflow:auto;border-radius:10px;border:1px solid #d6e1db}
+table{width:100%;min-width:730px;border-collapse:collapse;text-align:right;background:white}
+thead{background:#e1ece5;color:#285b4e;font-size:14px}
+th,td{padding:12px 14px;vertical-align:middle;border-bottom:1px solid #e3ebe6}
+th:first-child,td:first-child{text-align:left;width:45%}td:not(:first-child){white-space:nowrap}
+tbody tr:hover{background:#f4faf7}tbody tr.less{background:#fff5e2}
+td:last-child{font-weight:620}tfoot{background:#e1ece5;font-weight:650}
+footer{margin:16px 0;justify-content:space-between}#alert{color:#914a17;font-weight:600}
+@media(max-width:700px){main{margin-top:18px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.summary div{padding:10px 12px}th,td{padding:9px}input{width:78px}}
+@media print{nav,button,footer{display:none}.scroll{overflow:visible}table{min-width:0}body,small{font-size:10pt}th,td{padding:3px 6px}tr{break-inside:avoid}.summary div:last-child{color:#193533}}
+</style>
+<main>
+<header><h1>小键盘 · 打样预算</h1><nav aria-label="选择方案"><button id="custom">定制版</button><button id="original">原作 12 键</button><button id="compare">网页 16 轴位</button></nav></header>
+<p>按做一把计算，单位为人民币元。可修改单价、购买量与运费，再导出结果。刷新页面会还原初始数字。</p>
+<section class="summary" aria-live="polite">
+<div>单套用料<strong id="used"></strong></div>
+<div>首购材料<strong id="bought"></strong></div>
+<div>运费及另购工具<strong id="extra"></strong></div>
+<div>首次支出<strong id="all"></strong></div>
+</section>
+<div class="notice" id="caution"></div>
+<div class="choices"><label>合计运费 <input type="number" id="freight" min="0" step=".01"></label><label>另购工具或服务 <input type="number" id="tools" min="0" step=".01"></label><button id="reset">重置当前方案</button></div>
+<p>PCB 按单片填价。若工厂报 5 片共 40 元，就填 8 元并购买 5 片。已有零件可将购买量调低，橙色行表示需动用库存。</p>
+<p id="alert" role="status"></p>
+<div class="scroll"><table>
+<thead><tr><th>材料及规格</th><th>用量</th><th>单价</th><th>购买量</th><th>余量</th><th>购入金额</th></tr></thead><tbody id="rows"></tbody>
+<tfoot><tr><td colspan="5">首购材料合计</td><td id="subtotal"></td></tr></tfoot>
+</table></div>
+<footer><small>单套用料按实际消耗计价。首次支出包含备料余量、运费及另购工具或服务。</small>
+<div><button id="print">打印</button> <button class="main" id="export">导出当前 CSV</button></div></footer>
+<p><small>价格为预算参考，不能替代工厂审单与商家报价。详细来源及封装差异请查看同目录《复刻评估与采购说明》。所有计算都在本机完成。</small></p>
+</main>
+<script>
+"use strict";
+const seed=[{"label":"定制版","file":"定制版-采购估算","note":"定制版采用初代 Pico，保留 12 键和 4 个带按压旋钮，无集线器和外接 RGB。装配前请核对实际尺寸。","rows":[["Pico 主控板","Raspberry Pi Pico 初代 RP2040，Micro-USB 裸板，无排针","块",1,1,28.28,"定制方案","pico","核对插口方向、BOOTSEL 键位置和板长。"],["排针","2.54 mm 单排 1×40 直针，分成两根 1×20","条",1,2,0.2,"定制方案","header","两板之间只放一层 2.54 mm 塑胶隔块，不加排母。装盖前修短多余针脚。"],["键盘 PCB","87.2 × 108 mm，双层 FR-4，1.6 mm","片",1,5,8,"定制方案","pcb","40 元/批为估算。单边超过 100 mm，常规免费券不计入。"],["矩阵二极管","1N4148W，SOD-123","只",16,20,0.12,"定制方案","diode","12 键和 4 个旋钮按压各一颗。先核阴极条带方向。"],["热插拔轴座","凯华 MX 标准轴热插拔轴座","只",12,15,0.5,"定制方案","socket","核对 PCB 正反面、插脚孔位与焊盘。首次插轴时用手托住下方轴座。"],["机械轴","常规高度 MX 机械轴，优先 3 脚","颗",12,15,1.5,"定制方案","mx","先试 1 颗，再买同批次。避开矮轴、光轴和磁轴。"],["键帽","1U 十字口，建议同高度 XDA 或 DSA","颗",12,12,1.5,"定制方案","cap","普通无刻帽预算，不含单独定制图案。"],["旋转编码器","立式 EC11 带按压，建议 6 mm D 轴","只",4,5,2.5,"定制方案","encoder","核对脚距、定位耳、柄长、每圈定位数和脉冲数。"],["旋钮帽","建议外径 15 mm，孔形匹配旋钮轴","个",4,5,1,"定制方案","knob","D 轴还要核扁位尺寸，装好后按到底也不能磨壳。"],["外壳及定位结构","底壳、上板及 Pico 盖，按 1 套估算","套",1,1,20,"定制方案","shell","先检查定位板厚度、按键孔、USB 口和旋钮让位，再整套打印。"],["上板螺钉","M2 × 16 mm","颗",4,10,0.15,"定制方案","","穿过壳底紧固。按实际叠层复核螺杆长度。"],["Pico 盖螺钉","M2 × 20 mm","颗",2,10,0.15,"定制方案","","试装核对螺丝头及螺母突出量。"],["螺母","M2","颗",6,10,0.1,"定制方案","","检查与铜箔、电路及桌面间隙。"],["防滑脚垫","自粘，厚度 4 mm","枚",4,8,0.25,"定制方案","","压实后仍高于所有底部紧固件。"],["USB 数据线","Micro-USB 数据线，支持传输","条",1,1,5,"定制方案","cable","检查电脑端插头与壳体开口。"],["耗材","焊锡、助焊剂和清洁用品的用量","份",1,1,3,"预算假设","","自备工具。首次买整卷耗材的额外开支另算。"]],"ship":24,"tools":0},{"label":"原作12键","file":"原作12键-参照实图估算","rows":[["主控 U1","ATmega32U4，按 QFN 候选 MU 估价","片",1,1,35.13,"照片外观推测","mu","仅用于计价。核实焊盘尺寸、引导程序和供货后缀。AU 与 MU 不可直接换焊。"],["集线器 U3","SL2.1A，SOP-16","片",1,1,1.36,"原图推算待核","hub","按有扩展功能估价。无扩展版本需核实跳线和省焊位。"],["ESD 防护 U2","PRTR5V0U2X，SOT-143","片",1,1,5,"原图推算待核","","核对引脚和 USB 信号路径。"],["保险丝 F1","JK-NSMD150L-12V，1206","只",1,2,0.6,"原图推算待核","","按原表名暂估，不据此推断扩展口或主机可供电流。"],["晶体 X1","16 MHz，3225 四脚","颗",1,2,1,"原图推算待核","","核负载电容、引脚和实际焊盘。"],["晶体 X2","12 MHz，3225 四脚","颗",1,2,1,"原图推算待核","","集线器时钟选项按实板版本核查。"],["USB-A 插座","USB-A/S_C1 参照","个",1,1,1.5,"按扩展口描述估算","","两版待核。外壳开孔和固定脚须匹配。"],["Type-C 插座","16P，主机侧与扩展侧各预留一只","个",2,2,1.5,"原图推算待核","","需另查 CC 配置、两面插入及供电方向。"],["矩阵二极管","1N4148WS，SOD-323","只",16,20,0.12,"原图推算待核","diode","每个按键或旋钮按压开关各一只。12 键版待复核。"],["热插拔轴座","凯华轴座，灯珠分开计价","个",12,15,0.5,"照片或预览可见","socket","检查脚孔朝向、焊盘和定位板卡扣。"],["轴灯","3528 反贴灯，随轴座数量估算","颗",12,15,0.6,"照片及按键数推算","","网页轴座名称含 3528 反贴灯。若所购已包含灯珠，请扣除此项。"],["其他灯光","底灯及旋钮灯先按合计 12 颗预留","颗",12,15,0.6,"原图推算待核","","12 键实板数量未核实。需先比对灯珠方向、封装、DIN/DOUT 和固件灯数。"],["编码器","EC11 带按压，原表 EC11-B1","只",4,5,2.5,"照片或预览可见","encoder","核对定位脚尺寸、柄长及定位数与脉冲数的关系。"],["去耦电容","100 nF，0603","颗",32,50,0.03,"原图推算待核","","12 键版暂按每灯 1 颗及 8 颗外围预留。"],["其他电容","470 nF × 1、22 pF × 8、1 µF × 1、10 µF × 3，0603","组",1,2,1,"原图推算待核","","数量按网页合并估算。额定电压、介质及有效容值需核查。"],["电阻","按图中 10 kΩ × 10、22 Ω × 2、0 Ω × 2、5.1 kΩ × 4 暂估","组",1,2,0.6,"另一版图纸推算","","两版都未坐实 12 键实物电阻值。核实 USB 跳线和 CC 端口方向。"],["复位及扩展针位","P1 双针与 RGB 三针各一组","组",1,1,0.5,"原图推算待核","","预留预算。照片中有空焊位，需确认是否装针。"],["主 PCB","单独打样，暂按 40 元一批","片",1,5,8,"预算假设","pcb","板厚、实际轮廓和工艺未核。"],["定位板","按独立 FR-4 板打样预估，暂按 40 元一批","片",1,5,8,"预算假设","pcb","需先核轴扣厚度及开槽要求。若改成整合式结构要扣除此项。"],["机械轴","MX 类常规高度机械轴","颗",12,15,1.5,"预算假设","mx","轴座及定位板要同时匹配。"],["键帽","1U 十字口同高度帽","颗",12,12,1.5,"预算假设","cap","普通散装，无专属图案。"],["小旋钮帽","两只小尺寸，按实物柄径核对","个",2,2,1,"成品图推算","knob","实物配色和材质可能加价。"],["大旋钮帽","两只大尺寸，按实物柄径核对","个",2,2,6,"成品图推算","","外径、内孔、压入深度及按压余量待核。"],["打印外壳","外壳及装饰件，按 1 套预留","套",1,1,25,"预算假设","shell","未核模型重量，喷漆、多色、改字等另计。"],["紧固件及脚垫","螺丝、螺母或铜柱、防滑脚垫","组",1,1,5,"预算假设","","待外壳和装配图确认数量和规格。"],["数据线","电脑到键盘的 USB 数据线","条",1,1,5,"预算假设","","核对上行口和电脑端接口。"],["耗材","焊锡、助焊剂及清洁用品的用量","份",1,1,4,"预算假设","","首次购整卷耗材另算。"]],"note":"12 键加扩展口方案按 PCB 预览和照片估算。焊接版本、端口、电阻和灯数有待核实，请勿直接下单。","ship":30,"tools":0},{"label":"网页16轴位","file":"网页16轴位-仅作差异对照","rows":[["主控 U1","ATmega32U4-AU 名称与 VQFN-44 封装冲突","片",1,1,42.07,"冲突未解","mcu","仅用于计价。核实焊盘尺寸、引导程序和供货后缀。AU 与 MU 不可直接换焊。"],["集线器 U3","SL2.1A，SOP-16","片",1,1,1.36,"网页 BOM 数量","hub","按有扩展功能估价。无扩展版本需核实跳线和省焊位。"],["ESD 防护 U2","PRTR5V0U2X，SOT-143","片",1,1,5,"网页 BOM 数量","","核对引脚和 USB 信号路径。"],["保险丝 F1","JK-NSMD150L-12V，1206","只",1,2,0.6,"网页 BOM 数量","","按原表名暂估，不据此推断扩展口或主机可供电流。"],["晶体 X1","16 MHz，3225 四脚","颗",1,2,1,"网页 BOM 数量","","核负载电容、引脚和实际焊盘。"],["晶体 X2","12 MHz，3225 四脚","颗",1,2,1,"网页 BOM 数量","","集线器时钟选项按实板版本核查。"],["USB-A 插座","USB-A/S_C1 参照","个",2,2,1.5,"网页 BOM 数量","","两版待核。外壳开孔和固定脚须匹配。"],["Type-C 插座","16P，主机侧与扩展侧各预留一只","个",2,2,1.5,"网页 BOM 数量","","需另查 CC 配置、两面插入及供电方向。"],["矩阵二极管","1N4148WS，SOD-323","只",20,25,0.12,"网页 BOM 数量","diode","每个按键或旋钮按压开关各一只。12 键版待复核。"],["热插拔轴座","凯华轴座，灯珠分开计价","个",16,20,0.5,"网页 BOM 数量","socket","检查脚孔朝向、焊盘和定位板卡扣。"],["轴灯","3528 反贴灯，随轴座数量估算","颗",16,20,0.6,"按组合封装推算","","网页轴座名称含 3528 反贴灯。若所购已包含灯珠，请扣除此项。"],["其他灯光","LED1–8 及 LED9–24，WS2812B","颗",24,30,0.6,"网页 BOM 数量","","12 键实板数量未核实。需先比对灯珠方向、封装、DIN/DOUT 和固件灯数。"],["编码器","EC11 带按压，原表 EC11-B1","只",4,5,2.5,"网页 BOM 数量","encoder","核对定位脚尺寸、柄长及定位数与脉冲数的关系。"],["去耦电容","100 nF，0603","颗",48,50,0.03,"网页 BOM 数量","","12 键版暂按每灯 1 颗及 8 颗外围预留。"],["其他电容","470 nF × 1、22 pF × 8、1 µF × 1、10 µF × 3，0603","组",1,2,1,"网页 BOM 数量","","数量按网页合并估算。额定电压、介质及有效容值需核查。"],["电阻","网页 1 kΩ × 18，与图冲突，禁直接配单","组",1,2,0.6,"冲突未解","","两版都未坐实 12 键实物电阻值。核实 USB 跳线和 CC 端口方向。"],["复位及扩展针位","P1 双针与 RGB 三针各一组","组",1,1,0.5,"网页 BOM 数量","","预留预算。照片中有空焊位，需确认是否装针。"],["主 PCB","单独打样，暂按 40 元一批","片",1,5,8,"预算假设","pcb","板厚、实际轮廓和工艺未核。"],["定位板","按独立 FR-4 板打样预估，暂按 40 元一批","片",1,5,8,"预算假设","pcb","需先核轴扣厚度及开槽要求。若改成整合式结构要扣除此项。"],["机械轴","MX 类常规高度机械轴","颗",16,20,1.5,"预算假设","mx","轴座及定位板要同时匹配。"],["键帽","1U 十字口同高度帽","颗",16,16,1.5,"预算假设","cap","普通散装，无专属图案。"],["小旋钮帽","两只小尺寸，按实物柄径核对","个",2,2,1,"成品图推算","knob","实物配色和材质可能加价。"],["大旋钮帽","两只大尺寸，按实物柄径核对","个",2,2,6,"成品图推算","","外径、内孔、压入深度及按压余量待核。"],["打印外壳","外壳及装饰件，按 1 套预留","套",1,1,25,"预算假设","shell","未核模型重量，喷漆、多色、改字等另计。"],["紧固件及脚垫","螺丝、螺母或铜柱、防滑脚垫","组",1,1,5,"预算假设","","待外壳和装配图确认数量和规格。"],["数据线","电脑到键盘的 USB 数据线","条",1,1,5,"预算假设","","核对上行口和电脑端接口。"],["耗材","焊锡、助焊剂及清洁用品的用量","份",1,1,4,"预算假设","","首次购整卷耗材另算。"]],"ship":30,"tools":0,"note":"网页 BOM 以 16 轴位列数，另补结构和配件估价。型号和阻值有冲突。此列仅用于比较，不代表可制作的 12 键版本。"}], state=JSON.parse(JSON.stringify(seed));
+const el=id=>document.getElementById(id);
+const fmt=n=>(n/100).toFixed(2), money=n=>'¥'+fmt(n), cents=v=>Math.round(Number(v)*100);
+let mode=0;
+function render(){
+ const cur=state[mode];
+ el('custom').setAttribute('aria-pressed',String(mode===0));el('original').setAttribute('aria-pressed',String(mode===1));el('compare').setAttribute('aria-pressed',String(mode===2));
+ el('freight').value=cur.ship;el('tools').value=cur.tools;el('caution').textContent=cur.note;
+ el('rows').innerHTML=cur.rows.map(([name,spec,unit,n,q,p],i)=>
+ '<tr><td><b>'+name+'</b><small>'+spec+'</small></td><td>'+n+' '+unit+'</td>'+
+ '<td><input aria-label="'+name+'单价" id="p'+i+'" type="number" step=".01" min="0" required value="'+p.toFixed(2)+'"></td>'+
+ '<td><input aria-label="'+name+'购买量" id="q'+i+'" type="number" step="1" min="0" required value="'+q+'"></td>'+
+ '<td id="r'+i+'"></td><td id="v'+i+'"></td></tr>').join('');
+ update();
+}
+function update(){
+ let a=0,b=0,short=0,valid=true;
+ const cur=state[mode];
+ function read(id){
+  const node=el(id);
+  if(node.value===''||!node.validity.valid){valid=false;return 0}
+  return Number(node.value)
+ }
+ cur.ship=read('freight');cur.tools=read('tools');
+ const c=cents(cur.ship)+cents(cur.tools);
+ cur.rows.forEach((r,i)=>{
+  const n=r[3],p=read('p'+i),q=read('q'+i);
+  r[4]=q;r[5]=p;
+  const v=cents(p)*q;
+  a+=n*cents(p);b+=v;
+  el('r'+i).textContent=q-n;el('v'+i).textContent=fmt(v);
+  el('r'+i).parentNode.classList.toggle('less',q<n);if(q<n)short++;
+ });
+ el('alert').textContent=!valid?'请检查红框。单价可保留两位小数，购买量需为非负整数。':short?'有 '+short+' 项需用已有库存补足，购买前请确认数量。':'';
+ el('export').disabled=!valid;
+ for(const [id,val] of Object.entries({used:a,bought:b,extra:c,all:b+c,subtotal:b}))el(id).textContent=valid?money(val):'—';
+ return [a,b,c,b+c];
+}
+function save(){
+ const [a,b,c,total]=update();if(el('export').disabled)return;
+ const cur=state[mode];
+ const list=[['材料','规格','单位','单套用量','购买量','余量','单价(元)','单套耗用(元)','购入金额(元)','依据','注意事项'],
+ ...cur.rows.map(([name,spec,unit,n,q,p,status,source,info])=>[name,spec,unit,n,q,q-n,fmt(cents(p)),fmt(n*cents(p)),fmt(q*cents(p)),status,info]),
+ ['单套用料',fmt(a)],['首购材料',fmt(b)],['合计运费',cur.ship],['工具或服务',cur.tools],['首次支出',fmt(total)],[cur.note]];
+ const csv=list.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const aTag=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+ aTag.download=cur.label+'-调整预算.csv';aTag.href=url;aTag.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+el('custom').onclick=()=>{mode=0;render()};el('original').onclick=()=>{mode=1;render()};
+el('compare').onclick=()=>{mode=2;render()};el('reset').onclick=()=>{state[mode]=JSON.parse(JSON.stringify(seed[mode]));render()};
+el('export').onclick=save;el('print').onclick=()=>window.print();
+document.addEventListener('input',update);render();
+</script>
+</html>

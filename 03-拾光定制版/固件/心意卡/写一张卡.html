@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>拾光 · 给你的信</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#103f37;--paper:#fffaf0;--mint:#b1d8c3;--coral:#ed766f;--line:#d1d9c9}
+body{margin:0;padding:clamp(16px,4vw,56px);min-height:100vh;display:grid;align-content:center;justify-items:center;gap:24px;background-color:#daebde;background-image:radial-gradient(#97bca34d 0.9px,transparent 1px);background-size:17px 17px;color:var(--ink);font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(100%,800px);min-width:0;background:var(--paper);padding:clamp(23px,5vw,60px);position:relative;box-shadow:0 20px 50px #305f4821,0 2px 6px #305f4815;border-radius:5px}
+main:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:5px 5px 0 0;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--paper) 14px 27px,var(--coral) 27px 41px,var(--paper) 41px 54px)}
+header,footer,.label{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:19px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:650;letter-spacing:.18em}
+.small{font:600 11px/1.5 "Consolas",monospace;letter-spacing:.12em}
+.letter{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:6%;align-items:center;padding:clamp(25px,5vw,52px) 0}
+p,h1{margin:0;overflow-wrap:anywhere}
+h1{font:600 clamp(28px,3.2vw,43px)/1.55 "STKaiti","KaiTi","Noto Serif SC",serif;letter-spacing:.04em}
+#message{margin-top:15px;font:400 clamp(16px,1.6vw,19px)/2 "Microsoft YaHei UI","PingFang SC",sans-serif;white-space:pre-wrap}
+figure{margin:0;width:100%;transform:rotate(5deg)}
+figure svg{display:block;width:100%;height:auto}
+footer{border-top:1px dashed #b3c6b5;padding-top:20px;color:#356255}
+footer p{text-align:right;font:500 clamp(16px,1.8vw,21px)/1.5 "STKaiti","KaiTi","Noto Serif SC",serif}
+.mark{fill:var(--coral)}
+.editor{width:min(100%,800px);min-width:0;padding:0 3px}
+summary{cursor:pointer;font-weight:650}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:14px}
+.fields label{display:grid;gap:3px}
+.fields label:last-child{grid-column:1/-1}
+input,textarea{font:inherit;color:inherit;border:1px solid #95b29e;background:#fffcf6;border-radius:6px;width:100%;min-width:0;padding:8px 10px}
+textarea{resize:vertical}
+button{font:inherit;font-size:15px;cursor:pointer;padding:11px 20px;border:0;border-radius:6px;color:#fff;background:var(--ink)}
+button:hover{background:#1a6658}
+.label{margin-top:12px;flex-wrap:wrap;font-size:13px;color:#345c51}
+@media(max-width:610px){
+body{padding:15px}
+header{font-size:14px}
+.small{font-size:10px;letter-spacing:.06em}
+.letter{grid-template-columns:1fr;gap:24px}
+figure{margin:auto;width:104px}
+.fields{grid-template-columns:1fr}
+}
+@media print{
+body{background:white;padding:0}
+main{box-shadow:none;print-color-adjust:exact}
+.editor{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span>拾光 <span class="small">12 + 4</span></span>
+    <span class="small">A LETTER FOR YOU</span>
+  </header>
+  <div class="letter">
+    <div>
+      <h1 id="recipient">给忙碌的你</h1>
+      <p id="message">有一颗键，我特意留空了。&#10;想了好久，最后在上面放了颗小小的心。&#10;&#10;按到这里，就陪我偷一分钟的懒吧。&#10;伸个懒腰，喝口水，再看看窗外的天。</p>
+    </div>
+    <figure aria-label="四只旋钮与十二颗按键，右下角是一颗珊瑚粉的心">
+    <svg viewBox="0 0 175 177" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="拾光小键盘">
+      <defs>
+        <g id="dial">
+          <circle cx="0" cy="2" r="12" fill="#092d27"/>
+          <circle cx="0" cy="0" r="12" fill="#d7ecd9"/>
+          <circle cx="0" cy="0" r="9" fill="#afd3bc"/>
+          <path d="M0 -9 V-4" stroke="#17483b" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="key"><rect y="2" width="28" height="28" rx="5" fill="#cec5ad"/><rect width="28" height="27" rx="5" fill="#fff8e7"/><rect x="4" y="3.5" width="20" height="18" rx="4" fill="#f1ead8"/></g>
+        <g id="mint"><rect y="2" width="28" height="28" rx="5" fill="#74a599"/><rect width="28" height="27" rx="5" fill="#b2dcc7"/><path d="M10 8 L20 13.5 10 19Z" fill="#245542"/></g>
+        <g id="love"><rect y="2" width="28" height="28" rx="5" fill="#af5157"/><rect width="28" height="27" rx="5" fill="#ed766f"/><path d="M14 21 C12 19 5 15 5 10 A5 5 0 0 1 14 8 A5 5 0 0 1 23 10 C23 15 16 19 14 21" fill="#fff6e8"/></g>
+      </defs>
+      <rect x="13" y="10" width="151" height="159" rx="15" fill="#d8dcc7"/>
+      <rect x="11" y="6" width="151" height="159" rx="15" fill="#0c322d"/>
+      <rect x="11" y="3" width="151" height="156" rx="14" fill="#185143"/>
+      <use href="#dial" x="38" y="30" transform="rotate(-42 38 30)"/>
+      <use href="#dial" x="71" y="30" transform="rotate(22 71 30)"/>
+      <use href="#dial" x="104" y="30" transform="rotate(-20 104 30)"/>
+      <use href="#dial" x="137" y="30" transform="rotate(46 137 30)"/>
+      <use href="#key" x="24" y="53"/>
+      <use href="#key" x="57" y="53"/>
+      <use href="#key" x="90" y="53"/>
+      <use href="#key" x="123" y="53"/>
+      <use href="#key" x="24" y="86"/>
+      <use href="#key" x="57" y="86"/>
+      <use href="#key" x="90" y="86"/>
+      <use href="#key" x="123" y="86"/>
+      <use href="#key" x="24" y="119"/>
+      <use href="#mint" x="57" y="119"/>
+      <use href="#key" x="90" y="119"/>
+      <use href="#love" x="123" y="119"/>
+    </svg>
+    </figure>
+  </div>
+  <footer>
+    <svg viewBox="0 0 60 20" width="60" height="20" aria-hidden="true">
+      <path d="M0 10 H18 M42 10 H60" stroke="#92ad96"/>
+      <path class="mark" d="M30 17 C27 14 22 11 22 7 A4.5 4.5 0 0 1 30 5 A4.5 4.5 0 0 1 38 7 C38 11 33 14 30 17"/>
+    </svg>
+    <p id="signature">做这把小键盘的人</p>
+  </footer>
+</main>
+<details class="editor" open>
+  <summary>写下想说的话</summary>
+  <div class="fields">
+    <label>称呼<input id="r" maxlength="24"></label>
+    <label>落款<input id="s" maxlength="32"></label>
+    <label>正文<textarea id="m" rows="4" maxlength="600"></textarea></label>
+  </div>
+  <div class="label">
+    <span>文字只留在本页。另存的卡片可离线打开，不含编辑区和脚本。</span>
+    <button id="save" type="button">另存为「给你的信」</button>
+  </div>
+</details>
+<script>
+const connect = (inputId, targetId) => {
+  const input = document.getElementById(inputId);
+  const target = document.getElementById(targetId);
+  input.value = target.textContent;
+  input.addEventListener('input', () => { target.textContent = input.value; });
+};
+connect('r','recipient');
+connect('s','signature');
+connect('m','message');
+document.getElementById('save').addEventListener('click', () => {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelector('.editor').remove();
+  copy.querySelector('script').remove();
+  const file = new Blob(['<!doctype html>\n',copy.outerHTML], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(file);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = '给你的信.html';
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+</script>
+</body>
+</html>

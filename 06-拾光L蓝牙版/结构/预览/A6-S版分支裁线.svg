@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="Microsoft YaHei UI,Microsoft YaHei,SimSun,sans-serif">
+<rect width="210" height="297" fill="white"/>
+<text x="12" y="12" font-size="2.68" fill="#007766" text-anchor="start" font-weight="700">SG12L    /    ASSEMBLY     ·     A6</text>
+<text x="198" y="12" font-size="3.05" fill="#153f40" text-anchor="end" font-weight="700">拾光   /   L 蓝牙版</text>
+<text x="12" y="22" font-size="6.1" fill="#153f40" text-anchor="start" font-weight="700">S 版分支裁线  /  每脚一根线</text>
+<text x="12" y="29" font-size="2.92" fill="#476767" text-anchor="start" font-weight="400">配合 A3 核对背面位置。以下按网络画连接关系，位置不按比例。空心圆框指端子，实心点指载架背后的并线点。</text>
+<line x1="12" y1="33" x2="198" y2="33" stroke="#b2c6be" stroke-width="0.25"/>
+<text x="12" y="41" font-size="3.8" fill="#007766" text-anchor="start" font-weight="700">三条共线</text>
+<text x="198" y="41" font-size="2.85" fill="#476767" text-anchor="end" font-weight="400">数字为建议初裁长度，单位 mm。短尾留长，焊后修剪。</text>
+<rect x="12" y="46" width="186" height="31" rx="2.1" fill="#f2f6f4" stroke="none" stroke-width="0.25"/>
+<text x="16" y="57.45" font-size="3.6" fill="#dc3930" text-anchor="start" font-weight="700">V5</text>
+<text x="16" y="66.6" font-size="2.73" fill="#476767" text-anchor="start" font-weight="400">灯电源</text>
+<line x1="47" y1="56" x2="179" y2="56" stroke="#dc3930" stroke-width="0.77"/>
+<text x="69" y="54.15" font-size="3.1" fill="#dc3930" text-anchor="middle" font-weight="700">24</text>
+<rect x="37" y="52.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#dc3930" stroke-width="0.25"/>
+<text x="47" y="57.12" font-size="3.15" fill="#dc3930" text-anchor="middle" font-weight="700">J6.2</text>
+<text x="113" y="54.15" font-size="3.1" fill="#dc3930" text-anchor="middle" font-weight="700">29</text>
+<circle cx="91" cy="56" r="1.28" fill="#dc3930"/>
+<text x="91" y="51.7" font-size="2.8" fill="#dc3930" text-anchor="middle" font-weight="700">T-L9.4</text>
+<line x1="91" y1="56" x2="91" y2="67" stroke="#dc3930" stroke-width="0.77"/>
+<text x="94" y="62.3" font-size="2.8" fill="#dc3930" text-anchor="start" font-weight="700">20</text>
+<rect x="81" y="65.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#dc3930" stroke-width="0.25"/>
+<text x="91" y="70.12" font-size="3.15" fill="#dc3930" text-anchor="middle" font-weight="700">L9.4</text>
+<text x="157" y="54.15" font-size="3.1" fill="#dc3930" text-anchor="middle" font-weight="700">33</text>
+<circle cx="135" cy="56" r="1.28" fill="#dc3930"/>
+<text x="135" y="51.7" font-size="2.8" fill="#dc3930" text-anchor="middle" font-weight="700">T-L5.4</text>
+<line x1="135" y1="56" x2="135" y2="67" stroke="#dc3930" stroke-width="0.77"/>
+<text x="138" y="62.3" font-size="2.8" fill="#dc3930" text-anchor="start" font-weight="700">20</text>
+<rect x="125" y="65.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#dc3930" stroke-width="0.25"/>
+<text x="135" y="70.12" font-size="3.15" fill="#dc3930" text-anchor="middle" font-weight="700">L5.4</text>
+<rect x="169" y="52.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#dc3930" stroke-width="0.25"/>
+<text x="179" y="57.12" font-size="3.15" fill="#dc3930" text-anchor="middle" font-weight="700">L1.4</text>
+<rect x="12" y="80" width="186" height="31" rx="2.1" fill="#f2f6f4" stroke="none" stroke-width="0.25"/>
+<text x="16" y="91.45" font-size="3.6" fill="#163036" text-anchor="start" font-weight="700">GND</text>
+<text x="16" y="100.6" font-size="2.73" fill="#476767" text-anchor="start" font-weight="400">灯地线</text>
+<line x1="47" y1="90" x2="179" y2="90" stroke="#163036" stroke-width="0.77"/>
+<text x="69" y="88.15" font-size="3.1" fill="#163036" text-anchor="middle" font-weight="700">22</text>
+<rect x="37" y="86.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#163036" stroke-width="0.25"/>
+<text x="47" y="91.12" font-size="3.15" fill="#163036" text-anchor="middle" font-weight="700">J6.1</text>
+<text x="113" y="88.15" font-size="3.1" fill="#163036" text-anchor="middle" font-weight="700">30</text>
+<circle cx="91" cy="90" r="1.28" fill="#163036"/>
+<text x="91" y="85.7" font-size="2.8" fill="#163036" text-anchor="middle" font-weight="700">T-L9.2</text>
+<line x1="91" y1="90" x2="91" y2="101" stroke="#163036" stroke-width="0.77"/>
+<text x="94" y="96.3" font-size="2.8" fill="#163036" text-anchor="start" font-weight="700">20</text>
+<rect x="81" y="99.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#163036" stroke-width="0.25"/>
+<text x="91" y="104.12" font-size="3.15" fill="#163036" text-anchor="middle" font-weight="700">L9.2</text>
+<text x="157" y="88.15" font-size="3.1" fill="#163036" text-anchor="middle" font-weight="700">35</text>
+<circle cx="135" cy="90" r="1.28" fill="#163036"/>
+<text x="135" y="85.7" font-size="2.8" fill="#163036" text-anchor="middle" font-weight="700">T-L5.2</text>
+<line x1="135" y1="90" x2="135" y2="101" stroke="#163036" stroke-width="0.77"/>
+<text x="138" y="96.3" font-size="2.8" fill="#163036" text-anchor="start" font-weight="700">20</text>
+<rect x="125" y="99.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#163036" stroke-width="0.25"/>
+<text x="135" y="104.12" font-size="3.15" fill="#163036" text-anchor="middle" font-weight="700">L5.2</text>
+<rect x="169" y="86.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#163036" stroke-width="0.25"/>
+<text x="179" y="91.12" font-size="3.15" fill="#163036" text-anchor="middle" font-weight="700">L1.2</text>
+<rect x="12" y="114" width="186" height="31" rx="2.1" fill="#f2f6f4" stroke="none" stroke-width="0.25"/>
+<text x="16" y="125.45" font-size="3.6" fill="#2157a0" text-anchor="start" font-weight="700">COL0</text>
+<text x="16" y="134.6" font-size="2.73" fill="#476767" text-anchor="start" font-weight="400">按键列线</text>
+<line x1="47" y1="124" x2="179" y2="124" stroke="#2157a0" stroke-width="0.77"/>
+<text x="69" y="122.15" font-size="3.1" fill="#2157a0" text-anchor="middle" font-weight="700">33</text>
+<rect x="37" y="120.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#2157a0" stroke-width="0.25"/>
+<text x="47" y="125.12" font-size="3.15" fill="#2157a0" text-anchor="middle" font-weight="700">K1.1</text>
+<text x="113" y="122.15" font-size="3.1" fill="#2157a0" text-anchor="middle" font-weight="700">29</text>
+<circle cx="91" cy="124" r="1.28" fill="#2157a0"/>
+<text x="91" y="119.7" font-size="2.8" fill="#2157a0" text-anchor="middle" font-weight="700">T-K5.1</text>
+<line x1="91" y1="124" x2="91" y2="135" stroke="#2157a0" stroke-width="0.77"/>
+<text x="94" y="130.3" font-size="2.8" fill="#2157a0" text-anchor="start" font-weight="700">20</text>
+<rect x="81" y="133.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#2157a0" stroke-width="0.25"/>
+<text x="91" y="138.12" font-size="3.15" fill="#2157a0" text-anchor="middle" font-weight="700">K5.1</text>
+<text x="157" y="122.15" font-size="3.1" fill="#2157a0" text-anchor="middle" font-weight="700">37</text>
+<circle cx="135" cy="124" r="1.28" fill="#2157a0"/>
+<text x="135" y="119.7" font-size="2.8" fill="#2157a0" text-anchor="middle" font-weight="700">T-K9.1</text>
+<line x1="135" y1="124" x2="135" y2="135" stroke="#2157a0" stroke-width="0.77"/>
+<text x="138" y="130.3" font-size="2.8" fill="#2157a0" text-anchor="start" font-weight="700">20</text>
+<rect x="125" y="133.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#2157a0" stroke-width="0.25"/>
+<text x="135" y="138.12" font-size="3.15" fill="#2157a0" text-anchor="middle" font-weight="700">K9.1</text>
+<rect x="169" y="120.4" width="20" height="7.2" rx="3.6" fill="white" stroke="#2157a0" stroke-width="0.25"/>
+<text x="179" y="125.12" font-size="3.15" fill="#2157a0" text-anchor="middle" font-weight="700">J5.4</text>
+<text x="12" y="158" font-size="3.8" fill="#007766" text-anchor="start" font-weight="700">七条独立线</text>
+<text x="198" y="158" font-size="2.85" fill="#476767" text-anchor="end" font-weight="400">按键两端导通即可。灯的数据方向按箭头核对。</text>
+<rect x="12" y="163" width="90" height="8" rx="1" fill="#e3efeb" stroke="none" stroke-width="0.25"/>
+<text x="16" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">网络</text>
+<text x="39" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">起点</text>
+<text x="66" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">终点</text>
+<text x="87" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">初裁</text>
+<rect x="16" y="174.42" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#955118" stroke-width="0.25"/>
+<text x="21.3" y="177.7" font-size="3.05" fill="#955118" text-anchor="start" font-weight="700">SW1</text>
+<text x="39" y="177.7" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">K1.2</text>
+<text x="56" y="177.7" font-size="3.2" fill="#955118" text-anchor="start" font-weight="700">↔</text>
+<text x="66" y="177.7" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">J5.1</text>
+<text x="90.5" y="177.7" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">45</text>
+<line x1="12" y1="180.04999999999998" x2="102" y2="180.04999999999998" stroke="#b2c6be" stroke-width="0.25"/>
+<rect x="16" y="183.61999999999998" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#b47520" stroke-width="0.25"/>
+<text x="21.3" y="186.89999999999998" font-size="3.05" fill="#b47520" text-anchor="start" font-weight="700">SW5</text>
+<text x="39" y="186.89999999999998" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">K5.2</text>
+<text x="56" y="186.89999999999998" font-size="3.2" fill="#b47520" text-anchor="start" font-weight="700">↔</text>
+<text x="66" y="186.89999999999998" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">J5.2</text>
+<text x="90.5" y="186.89999999999998" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">43</text>
+<line x1="12" y1="189.24999999999997" x2="102" y2="189.24999999999997" stroke="#b2c6be" stroke-width="0.25"/>
+<rect x="16" y="192.82" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#9a4369" stroke-width="0.25"/>
+<text x="21.3" y="196.1" font-size="3.05" fill="#9a4369" text-anchor="start" font-weight="700">SW9</text>
+<text x="39" y="196.1" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">K9.2</text>
+<text x="56" y="196.1" font-size="3.2" fill="#9a4369" text-anchor="start" font-weight="700">↔</text>
+<text x="66" y="196.1" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">J5.3</text>
+<text x="90.5" y="196.1" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">65</text>
+<line x1="12" y1="198.45" x2="102" y2="198.45" stroke="#b2c6be" stroke-width="0.25"/>
+<text x="15" y="205.2" font-size="2.85" fill="#476767" text-anchor="start" font-weight="400">三条共线共 15 段，加 7 条独立线，共 22 段。</text>
+<rect x="108" y="163" width="90" height="8" rx="1" fill="#e3efeb" stroke="none" stroke-width="0.25"/>
+<text x="112" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">网络</text>
+<text x="135" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">起点</text>
+<text x="162" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">终点</text>
+<text x="183" y="168.4" font-size="2.93" fill="#007766" text-anchor="start" font-weight="700">初裁</text>
+<rect x="112" y="174.42" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#019280" stroke-width="0.25"/>
+<text x="117.3" y="177.7" font-size="3.05" fill="#019280" text-anchor="start" font-weight="700">DI9</text>
+<text x="135" y="177.7" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">J6.3</text>
+<text x="152" y="177.7" font-size="3.2" fill="#019280" text-anchor="start" font-weight="700">→</text>
+<text x="162" y="177.7" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">L9.3</text>
+<text x="186.5" y="177.7" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">41</text>
+<line x1="108" y1="180.04999999999998" x2="198" y2="180.04999999999998" stroke="#b2c6be" stroke-width="0.25"/>
+<rect x="112" y="183.61999999999998" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#019280" stroke-width="0.25"/>
+<text x="117.3" y="186.89999999999998" font-size="3.05" fill="#019280" text-anchor="start" font-weight="700">DI5</text>
+<text x="135" y="186.89999999999998" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">L9.1</text>
+<text x="152" y="186.89999999999998" font-size="3.2" fill="#019280" text-anchor="start" font-weight="700">→</text>
+<text x="162" y="186.89999999999998" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">L5.3</text>
+<text x="186.5" y="186.89999999999998" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">47</text>
+<line x1="108" y1="189.24999999999997" x2="198" y2="189.24999999999997" stroke="#b2c6be" stroke-width="0.25"/>
+<rect x="112" y="192.82" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#019280" stroke-width="0.25"/>
+<text x="117.3" y="196.1" font-size="3.05" fill="#019280" text-anchor="start" font-weight="700">DI1</text>
+<text x="135" y="196.1" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">L5.1</text>
+<text x="152" y="196.1" font-size="3.2" fill="#019280" text-anchor="start" font-weight="700">→</text>
+<text x="162" y="196.1" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">L1.3</text>
+<text x="186.5" y="196.1" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">47</text>
+<line x1="108" y1="198.45" x2="198" y2="198.45" stroke="#b2c6be" stroke-width="0.25"/>
+<rect x="112" y="202.01999999999998" width="3.25" height="3.25" rx="0.5" fill="white" stroke="#77399b" stroke-width="0.25"/>
+<text x="117.3" y="205.29999999999998" font-size="3.05" fill="#77399b" text-anchor="start" font-weight="700">DI13</text>
+<text x="135" y="205.29999999999998" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">L1.1</text>
+<text x="152" y="205.29999999999998" font-size="3.2" fill="#77399b" text-anchor="start" font-weight="700">→</text>
+<text x="162" y="205.29999999999998" font-size="3.1" fill="#153f40" text-anchor="start" font-weight="400">J6.4</text>
+<text x="186.5" y="205.29999999999998" font-size="3.1" fill="#153f40" text-anchor="middle" font-weight="700">74</text>
+<line x1="108" y1="207.64999999999998" x2="198" y2="207.64999999999998" stroke="#b2c6be" stroke-width="0.25"/>
+<rect x="12" y="214" width="186" height="11.2" rx="1.6" fill="#e3efeb" stroke="none" stroke-width="0.25"/>
+<text x="16" y="221.3" font-size="3.44" fill="#007766" text-anchor="start" font-weight="700">初裁共 754 mm   /   建议备 1 m</text>
+<text x="194" y="221.1" font-size="2.84" fill="#153f40" text-anchor="end" font-weight="400">只按 A6 裁 22 段，A3 用于核对接点。</text>
+<text x="12" y="235.0" font-size="2.97" fill="#007766" text-anchor="start" font-weight="700">01</text>
+<text x="20" y="235.0" font-size="2.83" fill="#153f40" text-anchor="start" font-weight="400">三灯先在载架外焊线。每脚单独穿 1 根外径不超过 0.54 的细线，相邻焊点保留绝缘。短尾先留 20 便于夹持。</text>
+<text x="12" y="242.62" font-size="2.97" fill="#007766" text-anchor="start" font-weight="700">02</text>
+<text x="20" y="242.62" font-size="2.83" fill="#153f40" text-anchor="start" font-weight="400">把灯和轴座放稳，再将短尾接入同色主线。T 点仅是接线位置。不同网络即使交叉也不能焊在一起。</text>
+<text x="12" y="250.24" font-size="2.97" fill="#007766" text-anchor="start" font-weight="700">03</text>
+<text x="20" y="250.24" font-size="2.83" fill="#153f40" text-anchor="start" font-weight="400">短尾直线净长约 3.9～4.8。弯折、去皮和焊接需另留余量，接线处避开柱顶。热源和助焊残液远离打印件。</text>
+<text x="12" y="257.86" font-size="2.97" fill="#007766" text-anchor="start" font-weight="700">04</text>
+<text x="20" y="257.86" font-size="2.83" fill="#153f40" text-anchor="start" font-weight="400">接头按含绝缘 Ø0.90 的球估算，最近异网线距约 0.33。接头太长或包覆后偏粗时，移位并试盖确认。</text>
+<text x="12" y="265.48" font-size="2.97" fill="#007766" text-anchor="start" font-weight="700">05</text>
+<text x="20" y="265.48" font-size="2.83" fill="#153f40" text-anchor="start" font-weight="400">断电逐根核对导通。检查 V5 与 GND 无短接，复查 L9、L5、L1 方向。通电测试三键、三灯和后续灯链。</text>
+<line x1="12" y1="279" x2="198" y2="279" stroke="#b2c6be" stroke-width="0.25"/>
+<text x="12" y="285" font-size="2.62" fill="#476767" text-anchor="start" font-weight="400">正视坐标及间距见核验目录的 S 版分支裁线和余量表。</text>
+<line x1="148" y1="285" x2="198" y2="285" stroke="#153f40" stroke-width="0.28"/>
+<line x1="148" y1="283.9" x2="148" y2="286.1" stroke="#153f40" stroke-width="0.22"/>
+<line x1="158" y1="283.9" x2="158" y2="286.1" stroke="#153f40" stroke-width="0.22"/>
+<line x1="168" y1="283.9" x2="168" y2="286.1" stroke="#153f40" stroke-width="0.22"/>
+<line x1="178" y1="283.9" x2="178" y2="286.1" stroke="#153f40" stroke-width="0.22"/>
+<line x1="188" y1="283.9" x2="188" y2="286.1" stroke="#153f40" stroke-width="0.22"/>
+<line x1="198" y1="283.9" x2="198" y2="286.1" stroke="#153f40" stroke-width="0.22"/>
+<text x="173" y="282.98" font-size="2.22" fill="#476767" text-anchor="middle" font-weight="400">50 mm</text>
+</svg>

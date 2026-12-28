@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>拾光 12 + 4 · 键位体验</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#143f36;--secondary:#4f6b60;--pine:#154f42;--coral:#d95f54;--cream:#fff9eb;--rule:#c8d3c4;
+  font:16px/1.65 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);
+  background:#f8f6ef; color-scheme:light;
+}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse 62% 89% at 18% 55%,#dce7d6 0%,#e8ede2 46%,transparent 87%),linear-gradient(122deg,#f7f7ed,#f9f6ef 66%,#f6f3e9);display:flex;flex-direction:column}
+button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation;cursor:pointer}
+button{border:0;background:none;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ce5a41;outline-offset:4px}
+button:disabled{opacity:.48;cursor:default}
+a{text-decoration:none}
+svg{display:block;flex-shrink:0}
+.icon{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,p,figure{margin:0}
+.mono{font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.12em}
+header,footer{width:min(90%,1260px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:clamp(72px,10.8vh,108px);border-bottom:1px solid #1c493925;position:relative;z-index:2}
+.brand,.tools,.brand-logo,.meta,.kbd,.shortcut{display:flex;align-items:center}
+.brand{gap:21px}.brand-logo{gap:10px}
+.brand-logo b{font:600 29px/1.2 "STKaiti","KaiTi","Songti SC",serif;letter-spacing:.08em}
+.brand-logo svg{width:39px}.brand .mono{font-size:14px;letter-spacing:.09em;color:#457166;padding-left:20px;border-left:1px solid #7c998257}
+.tools{gap:19px}.tools button{font-size:14px;font-weight:550}
+.tools button:hover{color:#267c66}
+.tools .edit{border:1px solid #9fb5a5;background:#fffcf648;border-radius:24px;padding:8px 17px}
+.tools .edit:hover{background:#fffdf8}
+main{flex:1;width:min(88%,1080px);margin:0 auto;display:grid;grid-template-columns:1.07fr 1fr;gap:clamp(45px,7vw,123px);justify-content:center;align-items:center;padding:clamp(33px,6vh,75px) 0 clamp(32px,4.7vh,60px)}
+.instrument{position:relative;display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.device{width:min(100%,clamp(343px,53vh,467px));aspect-ratio:87.2/108;position:relative;container-type:inline-size}
+.cable{position:absolute;top:-8%;left:-57%;width:65%;height:32%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to left,#000 0 54%,transparent 96%)}
+.case{
+  position:absolute;inset:0;border-radius:5.4cqw;
+  background:linear-gradient(143deg,#356a56 0%,#1d5446 42%,#13453c 100%);
+  box-shadow:inset 0 .38cqw .48cqw #d6f6cb63,inset .3cqw 0 .33cqw #70a08887,inset -.56cqw -.65cqw 1.2cqw #061e18a1,
+    0 1.45cqw 0 #0a332c,0 2.2cqw 0 #092d28,0 2.7cqw .5cqw #0d302757,0 5.5cqw 5.7cqw -2.1cqw #192f22a6,3.5cqw 8cqw 10.5cqw -3.2cqw #284b3545;
+  user-select:none;
+}
+.case:before{content:"";position:absolute;pointer-events:none;inset:1px;border-radius:inherit;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='136'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h136v136H0z' filter='url(%23n)' opacity='.94'/%3E%3C/svg%3E")}
+.faceplate{position:absolute;left:.5%;width:99%;top:.45%;height:22.7%;border-radius:5cqw 5cqw 1.8cqw 1.8cqw;overflow:hidden;background:linear-gradient(105deg,#2b6151,#1b5346 71%,#1b5043);box-shadow:inset 0 .27cqw .32cqw #c4e1c44f,0 .43cqw .36cqw #062f299e,0 .64cqw 0 #62917a83;color:#fff1cd;display:block;text-align:left}
+.land{width:51%;position:absolute;right:0;bottom:0;opacity:.94}
+.engraving{display:flex;position:absolute;left:8.5%;height:100%;width:55%;top:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.9cqw}
+#name{font:500 5.7cqw/1.3 "STKaiti","KaiTi","Songti SC","SimSun",serif;letter-spacing:.06em;text-shadow:0 -.27cqw .1cqw #072f22;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.small-brand{font:600 2.06cqw/1.3 Consolas,monospace;letter-spacing:.24em;color:#cee0bd}
+.screw{position:absolute;top:16%;width:1.9cqw;height:1.9cqw;border-radius:50%;background:linear-gradient(140deg,#b9bfa5 0%,#4d6c55 44%,#244439 46% 54%,#859578 58%,#737e65);box-shadow:0 .18cqw .12cqw #b6d6ad65,0 -.23cqw .2cqw #0b2923}
+.screw.l{left:63%;top:16%}.screw.r{right:6%;top:73%}.screw.edge{pointer-events:none;transform:translate(-50%,-50%)}
+.faceplate:hover{filter:brightness(1.07)}
+/* 所有控件按 87.2 × 108 mm 面板上的中心坐标布置。 */
+.dial,.key{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center}
+.dial{width:21.4%;border-radius:50%;isolation:isolate}
+.dial:before{content:"";position:absolute;inset:5%;border-radius:50%;background:#061f1c;box-shadow:0 .3cqw .15cqw #7ca18e88,0 1.3cqw 1.4cqw #051b17cd}
+.dial-main{position:absolute;inset:8%;border-radius:50%;color:#214e40;display:grid;place-items:center;isolation:isolate;transform:translateY(-5%);transition:transform .1s ease}
+.dial-main:before,.dial-main:after,.rotor{position:absolute;border-radius:50%;pointer-events:none}
+.dial-main:before{content:"";inset:0;background:linear-gradient(155deg,#ffffef66,#867e6959 65%,#4439259c),repeating-conic-gradient(from 2deg,#ede4c8 0deg 2.5deg,#b5ad95 2.7deg 4deg,#928d7e 4.2deg 5deg);box-shadow:inset 0 .6cqw 1cqw #fff8ea,0 .72cqw .15cqw #635d4d,0 1.13cqw 0 #474436,0 1.4cqw .6cqw #1d251abf}
+.dial-main:after{content:"";inset:7%;background:radial-gradient(ellipse at 29% 18%,#fffdf5 2%,#fcf6df 29%,#eee7ce 74%,#ddd2b5);box-shadow:inset 0 .24cqw .4cqw #fff,0 .18cqw .32cqw #51442b8f}
+.rotor{inset:8%;z-index:1;transition:transform .18s cubic-bezier(.2,.76,.3,1)}
+.rotor:after{content:"";position:absolute;top:2%;left:46.4%;height:17.5%;width:7.2%;border-radius:2cqw;background:#be6550;box-shadow:inset 0 .18cqw .25cqw #833b28}
+.dial-main .icon{width:6.1cqw;height:6.1cqw;z-index:2;stroke-width:1.9}
+.dial-main:hover{filter:brightness(1.05)}
+.dial-main:active,.dial-main.down{transform:translateY(.6%)}
+.dial.selected:before{box-shadow:0 0 0 .36cqw #d2dfa5,0 1.2cqw 1.5cqw #051b17f0}
+.turn{position:absolute;z-index:3;width:30%;height:33%;bottom:-4.7%;border-radius:45%;color:#f5eed5;opacity:.85}
+.turn .icon{width:3.05cqw;height:3.05cqw;stroke-width:2.7;filter:drop-shadow(0 .3cqw .2cqw #1b3025)}
+.turn:hover,.turn:focus-visible{background:#d7efe036;color:white;opacity:1}
+.ccw{left:-2%}.cw{right:-2%}
+.key{
+  --top:#fffcf2;--middle:#f5eedc;--front:#bfb49d;--edge:#d2c7ac;--shade:#958973;--rail:#fff7e1;
+  width:20.55%;border-radius:2.2cqw;color:#234339;background:#0c322a;
+  box-shadow:0 .38cqw .34cqw #4e75675e,0 .3cqw 1.1cqw #0f322ac9,inset 0 0 .9cqw #09251f;
+}
+.key.mint{--top:#d0efd8;--middle:#b1ddc3;--front:#749987;--edge:#91bba3;--shade:#5a8672;--rail:#b9e5ca;color:#184c42}
+.key.coral{--top:#ffaca0;--middle:#f58075;--front:#c85d51;--edge:#d9675c;--shade:#9f423b;--rail:#ff8a7e;color:#fff5dc}
+.skirt{position:absolute;inset:2.8%;border-radius:2.05cqw;transition:transform .085s ease-out,box-shadow .085s;transform:translateY(-4%);background:linear-gradient(to top,#13000013,transparent 12%),conic-gradient(from -45deg,var(--middle),var(--rail) 23%,var(--edge) 26% 47%,var(--front) 51% 74%,var(--edge) 78%,var(--rail));box-shadow:inset .3cqw .35cqw .25cqw #ffffff6e,inset -.36cqw -.4cqw .37cqw #4631031f,0 .7cqw 0 var(--shade),0 1.08cqw .24cqw #081915a1,0 1.95cqw 1.6cqw #0b211b96;display:flex;align-items:flex-start;justify-content:center}
+.cap{position:absolute;inset:4.8% 8.8% 15.3%;border-radius:1.75cqw;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.7cqw;background:radial-gradient(ellipse at 51% 23%,var(--middle),var(--top) 120%);box-shadow:inset .12cqw .27cqw .58cqw #5e573014,inset -.12cqw -.25cqw .29cqw #ffffff8e,0 -.27cqw .22cqw #ffffffa6,0 .2cqw .22cqw #786c4829}
+.cap .icon{width:5.25cqw;height:5.25cqw;stroke-width:1.8}
+.cap span{font-size:2.69cqw;font-weight:650;letter-spacing:.05em;line-height:1.3}
+.key.media .icon{width:6.8cqw;height:6.8cqw;stroke-width:1.65}
+.key.coral .icon{width:7.7cqw;height:7.7cqw;filter:drop-shadow(0 .28cqw .2cqw #ac423e54)}
+.key:hover .skirt{filter:brightness(1.045);transform:translateY(-6%)}
+.key:active .skirt,.key.down .skirt{transform:translateY(3.6%);box-shadow:0 .2cqw .24cqw #081915b0}
+.key.selected .skirt:after{content:"";width:25%;height:3%;border-radius:5cqw;background:var(--pine);position:absolute;bottom:6%;opacity:.8}
+.key.coral.selected .skirt:after{background:#fff3d1}
+.hint{display:flex;align-items:center;gap:7px;color:var(--secondary);font-size:13px;line-height:1.6;margin-top:clamp(28px,4.6vh,46px)}
+.hint .icon{width:17px;height:17px}.hint i{width:3px;height:3px;border-radius:50%;background:#91a192;margin:0 3px}
+.response{min-width:0;position:relative;max-width:450px;width:100%;justify-self:center}
+.meta{font-size:13px;font-weight:600;letter-spacing:.09em;gap:13px;color:#4c725f}
+.meta:before{content:"";width:23px;height:2px;background:var(--coral)}
+.heading{display:flex;align-items:center;gap:13px;justify-content:space-between;flex-wrap:wrap;margin:14px 0 12px}
+h1{font-size:clamp(31px,3vw,43px);letter-spacing:.03em;line-height:1.25;font-weight:650}
+.shortcut{gap:5px;flex-wrap:wrap}.shortcut i{font-size:13px;color:#788373;font-style:normal}
+kbd,.badge{border:1px solid #bccbbf;border-radius:6px;background:#fffcf3;color:#305448;font:600 14px/1.2 Consolas,"Microsoft YaHei UI",monospace;display:inline-flex;align-items:center;justify-content:center;min-width:30px;padding:5px 7px;box-shadow:0 2px 0 #d5ddce}
+.badge{font:550 13px/1.3 "Microsoft YaHei UI",sans-serif;box-shadow:none;border:0;background:#e1eadf;padding:7px 12px}
+#desc{font-size:15px;color:var(--secondary);min-height:3.3em}
+.stage{height:clamp(189px,27vh,249px);position:relative;display:grid;grid-template: minmax(0,1fr)/minmax(0,1fr);place-items:center;margin:10px 0 17px}
+.stage>*{grid-area:1/1}
+.details{border-top:1px solid var(--rule);padding-top:20px;display:flex;gap:19px;align-items:center;min-height:83px}
+.note{font-size:13px;color:var(--secondary);line-height:1.75}
+.primary{flex-shrink:0;background:var(--pine);color:#fffbec;display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:40px;gap:10px;font-weight:600;font-size:15px;box-shadow:0 4px 9px #214b3415;transition:transform .15s,background .15s}
+.primary:hover{background:#246756;transform:translateY(-2px)}
+.primary .icon{width:18px}
+#letter{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .25s;outline-offset:-4px}
+#letter:hover{transform:translateY(-4px) rotate(-1deg)}
+#letter svg{height:100%;width:100%;overflow:visible}
+.demo{width:100%;height:100%;display:flex;flex-direction:column;gap:15px;justify-content:center;background:#fffffc94;border:1px solid #d8ddce;border-radius:21px;padding:clamp(16px,2.2vw,29px);box-shadow:0 9px 17px #7d755508,inset 0 2px 0 #fff;overflow:hidden}
+.demo-title{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;color:#4c675d;font-weight:600}
+.demo-title .icon{width:21px;height:21px}
+.demo strong{font-size:29px;line-height:1.35;letter-spacing:.015em}
+.demo p{font-size:16px;line-height:1.9}
+.demo .small{font-size:13px;color:var(--secondary)}
+.track{border-radius:10px;height:7px;background:#e1e7da;overflow:hidden;flex-shrink:0;position:relative}
+.track b{display:block;height:100%;background:var(--pine);border-radius:10px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:65px}
+.bars b{flex:1;border-radius:5px;background:#bcdcca}
+.bars .on{background:#256753}.bars .peak{background:#e97464}
+.tabs{display:flex;gap:6px;padding-bottom:8px;border-bottom:1px solid #d2dece;justify-content:space-between}
+.tabs span{font-size:13px;text-align:center;padding:6px 2px;border-radius:7px;flex:1;background:#eff1e8;color:#57695c}
+.tabs span.current{background:#245347;color:#fffbeb}
+.view{height:80px;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.view p{font-family:"KaiTi","STKaiti",serif;text-align:center;color:#165244;transform-origin:center;white-space:nowrap;line-height:1.35}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:23px}
+.pager>div{flex:1}.pager .track{flex:0 0 6px;height:104px}.pager .track b{position:absolute;width:100%;height:20px}
+.snip{padding:12px 14px;border:1px dashed #486659;background:#e5f2df80;outline:5px solid #27524314;border-radius:4px}
+.mark{color:var(--ink);background:#fae8aa;padding:2px 3px;border-radius:2px}
+.now{display:flex;align-items:center;gap:20px}
+.record{height:77px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle,#153f36 0 3px,#2d594c 4px);box-shadow:0 3px 4px #5b6d5840}
+.record:after{content:"";height:44%;width:44%;background:radial-gradient(circle,#f8f4e2 0 8%,transparent 9%),conic-gradient(#fb9d7c,#e07469,#f8ab80);border-radius:50%}
+.record.spin{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes arrive{from{opacity:.67;transform:translateY(3px)}to{opacity:1;transform:none}}
+.stage.swap{animation:arrive .23s ease-out}
+.details.dial-actions{gap:9px}
+.dial-actions button{flex:1;display:flex;flex-direction:column;gap:0;border-radius:12px;background:#fbfcf4;border:1px solid #bdcdbf;font-weight:600;padding:7px 2px;font-size:14px}
+.dial-actions button span{font:500 12px/1.6 "Microsoft YaHei UI",sans-serif;display:inline-flex;align-items:center;gap:3px}
+.dial-actions button .icon{width:15px;height:15px}
+.dial-actions button.current,.dial-actions button:hover{background:#235e4f;border-color:#236051;color:#fff8e9}
+.dial-actions button:active{transform:translateY(1px)}
+footer{height:clamp(58px,8vh,82px);font-size:13px;color:var(--secondary);border-top:1px solid #1c493925}
+footer span{display:inline-flex;align-items:center;gap:9px}.status:before{content:"";width:7px;height:7px;background:#398066;box-shadow:0 0 0 4px #74a98724;border-radius:50%}
+footer .mono{font-size:11px;white-space:nowrap}
+dialog{padding:28px;border:1px solid #feffef;background:#fffaf0;border-radius:20px;box-shadow:0 18px 70px #0a272844;width:min(420px,90vw);color:var(--ink)}
+dialog::backdrop{background:#143a3266;backdrop-filter:blur(4px)}
+dialog h2{font-size:23px;margin-bottom:5px}
+dialog label{font-size:14px}
+dialog input{display:block;width:100%;border:1px solid #a7bfad;background:#fffef9;border-radius:9px;padding:9px 12px;margin:13px 0 12px;outline-offset:1px}
+dialog .options{display:flex;gap:18px;justify-content:flex-end;margin-top:22px;font-size:14px}
+@media(min-width:841px) and (max-height:740px){main{padding:26px 0}.device{width:min(100%,50vh)}.stage{height:184px}.hint{font-size:12px}}
+@media(max-width:1020px){main{width:91%;gap:5.2vw}header,footer{width:92%}.heading{gap:9px}.hint{font-size:12px;gap:5px}kbd{font-size:13px}.response{max-width:405px}.note{font-size:12px}.details{gap:13px}}
+@media(max-width:840px){
+  body{background:radial-gradient(ellipse 100% 50% at 40% 23%,#dce9d6,transparent 90%),#f8f6ef}
+  header{height:68px}.brand{gap:12px}.brand-logo{gap:6px}.brand-logo svg{width:32px}.brand-logo b{font-size:24px}
+  .brand .mono{font-size:12px;padding-left:11px}.tools{gap:14px}.tools button{font-size:13px}.tools .edit{padding:6px 12px}
+  main{display:flex;flex-direction:column;padding:26px 0 35px;gap:25px;width:min(91%,460px)}
+  .instrument,.response{width:100%;max-width:none}.device{width:min(87%,41vh,370px)}.hint{margin-top:29px}
+  .meta{font-size:12px}.heading{margin:8px 0}.response{border-top:1px solid var(--rule);padding-top:20px}
+  h1{font-size:27px}#desc{font-size:14px;min-height:0}.stage{height:192px;margin:9px 0 10px}
+  .details{padding-top:14px;min-height:72px}.primary{font-size:14px;padding:10px 16px}
+  footer{justify-content:center;text-align:center;font-size:12px}footer .mono{display:none}
+}
+@media(max-width:520px){.brand .mono{display:none}.tools{gap:12px}.device{width:min(90%,365px)}.hint{font-size:12px}.details{gap:12px}.tools .edit{padding:6px 10px}.brand-logo b{font-size:23px}.demo strong{font-size:24px}.demo p{font-size:14px}.turn{width:35%;height:35%}.dial-actions button{font-size:13px}.hint .icon{width:15px}}
+@media(max-width:370px){.hint{font-size:11px;gap:3px}.hint i{margin:0 1px}.tools button{font-size:12px}.tools{gap:9px}.primary{padding:9px 13px}.details{gap:10px}.shortcut{gap:3px}kbd{font-size:12px;min-width:24px;padding:5px}.brand-logo svg{width:27px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+#labels{display:none}
+@page{size:A4 portrait;margin:15mm}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:white!important;display:block;min-height:0;overflow:visible}
+  body>*{display:none!important}
+  #labels{display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:10pt;line-height:1.75}
+  #labels h2{font-size:17pt;margin:4mm 0}
+  #labels p{max-width:150mm;margin:2mm 0 6mm}
+  #printname{display:flex;position:relative;align-items:center;overflow:hidden;width:48mm;height:16mm;background:#174e40;color:#fff6df;border-radius:2mm;margin-bottom:8mm}
+  #printname .land{width:42%;right:0;bottom:0}
+  #printline{margin-left:3mm;max-width:26mm;z-index:1;white-space:nowrap}
+  #printkeys{display:grid;width:58mm;grid-template-columns:repeat(4,10mm);gap:4mm 6mm;margin:7mm 0}
+  #printkeys>div{width:10mm;height:10mm;display:flex;align-items:center;justify-content:center;gap:.5mm;flex-direction:column;color:#163f31;background:#fff8e8;border:.12mm solid #b3b9ae;border-radius:1.4mm;font-size:1.85mm;line-height:1.1;white-space:nowrap}
+  #printkeys>div:nth-child(-n+4){border-radius:100%;font-size:1.7mm}
+  #printkeys>div:nth-child(n+13){background:#b0dac3}
+  #printkeys>div:last-child{color:white;background:#db6858;border-color:#db6858}
+  #printkeys .icon{width:4.5mm;height:4.5mm}
+  .ruler{width:100mm;border:solid #194a3b;border-width:0 .2mm .2mm;height:2mm;margin-top:10mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-logo">
+    <svg viewBox="0 0 42 39" aria-hidden="true"><defs><clipPath id="sun"><circle cx="21" cy="19.5" r="18.5"/></clipPath></defs><g clip-path="url(#sun)"><circle cx="21" cy="17.5" r="11" fill="#e17b65"/><path d="M-2 17Q12 16 24 25T48 28V42H-2Z" fill="#31775c" stroke="#eef3e7" stroke-width="2"/><path d="M-2 37Q20 19 44 18V43H-2Z" fill="#10493d" stroke="#eef3e7" stroke-width="2"/></g><path d="M21 0V3M8 5L10 7M34 5L32 7" fill="none" stroke="#da775c" stroke-width="2.3" stroke-linecap="round"/></svg>
+    <b>拾光</b></div><span class="mono">12 + 4</span></div>
+  <div class="tools"><button id="reset" title="重置所有模拟状态，保留顶盖刻字"></button><button id="custom" class="edit"></button></div>
+</header>
+<main>
+  <section class="instrument" aria-label="拾光机械小键盘">
+    <div class="device">
+      <svg class="cable" viewBox="0 0 290 166" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+          <path id="cord" d="M270 104H210C117 104 145 34 7 34"/>
+        </defs>
+        <use href="#cord" fill="none" stroke="#476756" stroke-width="18" opacity=".3" transform="translate(6 4)" filter="url(#soft)"/>
+        <use href="#cord" fill="none" stroke="#928e77" stroke-width="17"/>
+        <use href="#cord" fill="none" stroke="#dfdac0" stroke-width="15" transform="translate(-1 -1)"/>
+        <use href="#cord" fill="none" stroke="#f5f1d8" stroke-width="8" transform="translate(-3 -2)"/>
+        <use href="#cord" fill="none" stroke="#b8b397" stroke-width="14" stroke-dasharray="1 3" opacity=".52"/>
+      </svg>
+      <div class="case" id="case">
+        <button class="faceplate" id="plate" aria-label="修改顶盖刻字" title="修改顶盖刻字">
+          <svg class="land" viewBox="0 0 203 108" fill="none" aria-hidden="true">
+            <circle cx="120" cy="61" r="28" fill="#f39677"/>
+            <circle cx="120" cy="61" r="33" stroke="#edd2a1" stroke-width=".8" stroke-dasharray="1.3 3.6"/>
+            <path d="M5 102Q70 56 117 68T210 66V110H5" fill="#4a8060"/>
+            <path d="M5 102Q70 56 117 68T210 66" stroke="#dcdbad" stroke-width="1.15"/>
+            <path d="M55 110Q128 65 207 45V110" fill="#225749"/>
+            <path d="M55 110Q128 65 207 45M78 110Q161 65 207 60M99 110Q180 71 207 75M122 110Q192 83 207 87" stroke="#bfd2a5" stroke-width=".95"/>
+            <path d="M72 31Q77 29 81 34Q82 28 89 26M55 44Q60 42 63 45Q65 41 69 40" stroke="#ffe7bd" stroke-linecap="round" stroke-width="1.6"/>
+            <g fill="#ffedbf"><path d="M154 12L156 18L162 20L156 22L154 28L152 22L146 20L152 18Z"/><circle cx="171" cy="31" r="1.5"/><circle cx="39" cy="20" r="1.6"/><circle cx="105" cy="14" r="1.2"/></g>
+          </svg>
+          <span class="screw l"></span><span class="screw r"></span>
+          <span class="engraving"><span id="name">给忙碌的你</span><span class="small-brand">SHIGUANG · 12 + 4</span></span>
+        </button>
+      </div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+  <section class="response" aria-label="按键效果">
+    <div class="meta" id="position"></div>
+    <div class="heading" aria-live="polite" aria-atomic="true"><h1 id="title">心意键</h1><div class="shortcut" id="shortcut"></div></div>
+    <p id="desc"></p>
+    <div class="stage" id="stage"></div>
+    <div class="details" id="actions"></div>
+  </section>
+</main><section id="labels">
+<h2>拾光　/　名牌与键帽贴纸</h2><p>按 A4 纸实际大小打印，打开背景图形。先量下方标尺，再裁切。名牌为 48 × 16 mm，四个圆贴和十二个方贴均为 10 mm。请先量键帽顶面的可用宽度。</p>
+<div id="printname"><span id="printline"></span></div><div id="printkeys"></div>
+<p>名牌靠顶盖左侧粘贴，避开螺丝，右边可按需要裁短。圆贴用于旋钮，方贴用于键帽。先用普通纸试贴，再换哑面不干胶。</p><div class="ruler"></div><p>校准线　100 mm</p>
+</section>
+<footer><span class="status">本地模拟 · 不操作电脑，也不会改动实体键盘</span><span class="mono">SHIGUANG &nbsp; / &nbsp; 87.2 × 108 mm</span></footer>
+<dialog id="engrave" aria-labelledby="dialog-title">
+  <h2 id="dialog-title">顶盖刻字</h2>
+  <label for="engraved">写个名字，或留一句短短的话。</label>
+  <input id="engraved" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="给忙碌的你">
+  <p class="note">最多 12 个字符，保存后按 Ctrl + P 可打印名牌和键帽贴纸。不会修改 STL 和信件内容。</p>
+  <div class="options"><button id="cancel">取消</button><button id="confirm" class="primary">保存预览</button></div>
+</dialog>
+<template id="envelope">
+  <a id="letter" href="固件/心意卡/给你的信.html" target="_blank" rel="noopener noreferrer" aria-label="打开本地信件，在新窗口预览">
+    <svg viewBox="0 0 430 235" fill="none" role="img" aria-label="一封印有爱心火漆的奶油色信件，旁边有一枝绿叶">
+      <defs>
+        <linearGradient id="paper" x2=".23" y2="1"><stop stop-color="#fffef6"/><stop offset="1" stop-color="#f4e7c9"/></linearGradient>
+        <linearGradient id="side" x2=".92" y2=".21"><stop stop-color="#efe2c4"/><stop offset=".48" stop-color="#fff9df"/><stop offset="1" stop-color="#f6e8ce"/></linearGradient>
+        <linearGradient id="wax" x2=".6" y2="1"><stop stop-color="#ff9e87"/><stop offset=".45" stop-color="#ee806f"/><stop offset="1" stop-color="#ca554b"/></linearGradient>
+        <filter id="envShadow" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx="2" dy="9" stdDeviation="7.5" flood-color="#594727" flood-opacity=".19"/></filter>
+        <filter id="fold" x="-.5" y="-.5" width="2" height="2"><feDropShadow dx=".7" dy="3" stdDeviation="2.5" flood-color="#7c5b29" flood-opacity=".22"/></filter>
+      </defs>
+      <g transform="translate(306 165) rotate(29)">
+        <path d="M0 15Q15-64 0-150" stroke="#729176" stroke-width="2"/>
+        <path d="M4-94Q-26-123 0-165Q14-136 4-94" fill="#669876"/>
+        <path d="M5-70Q-34-95-34-131Q1-120 5-70" fill="#98b590"/>
+        <path d="M5-56Q-2-109 39-139Q41-93 5-56" fill="#498565"/>
+        <path d="M4-16Q-31-41-32-86Q-2-71 4-16" fill="#739875"/>
+        <path d="M4-10Q7-62 50-81Q41-37 4-10" fill="#7eab80"/>
+      </g>
+      <g transform="translate(89 41) rotate(-7 125 76)" filter="url(#envShadow)">
+        <rect width="250" height="152" rx="5" fill="url(#side)" stroke="#ddcda8"/>
+        <path d="M1 5L111 83L0 148ZM249 5L139 83L250 148Z" fill="#fffae8"/>
+        <path d="M1 150L110 67Q125 56 140 67L249 150Q248 152 244 152H5Q1 152 1 150Z" fill="url(#paper)" stroke="#e7d4ad"/>
+        <path d="M1 5Q0 0 6 0H244Q250 0 249 5L138 89Q125 98 112 89Z" fill="url(#paper)" stroke="#e9d8b7" filter="url(#fold)"/>
+        <path d="M7 4H243" stroke="white" stroke-width="2"/>
+        <g transform="translate(125 81)" filter="url(#fold)">
+          <path d="M-21-11Q-19-23-6-22Q3-28 12-20Q23-19 23-7Q29 5 21 13Q19 24 8 22Q-3 29-14 21Q-26 20-24 7Q-29-4-21-11Z" fill="url(#wax)"/>
+          <circle r="19" stroke="#bd5149" stroke-width="1.4"/><circle r="17.5" stroke="#ffb7a181" stroke-width="1.3"/>
+          <path d="M0 11C-3 8-11 3-11-3A6 6 0 0 1 0-6A6 6 0 0 1 11-3C11 3 3 8 0 11Z" fill="#ffe9ca"/>
+        </g>
+      </g>
+      <g stroke="#d79258" stroke-linecap="round" stroke-width="2"><path d="M66 63L55 52M77 53L74 41M58 76L44 72"/></g>
+      <path d="M364 168L367 178L377 181L367 184L364 194L361 184L351 181L361 178Z" fill="#dc8a6b"/>
+      <path d="M48 138L50 144L56 146L50 148L48 154L46 148L40 146L46 144Z" fill="#d4b06e"/>
+    </svg>
+  </a>
+</template>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const shapes={
+  reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>',
+  edit:'<path d="M4 15L16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5M4 15l5 5"/>',
+  press:'<path d="M5 4h14M12 8v12m-5-5 5 5 5-5"/>',
+  mouse:'<rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/>',
+  left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',
+  turnL:'<path d="M3 3v6h6M3 9a9 9 0 1 1 0 6"/>',
+  turnR:'<path d="M21 3v6h-6M21 9a9 9 0 1 0 0 6"/>',
+  volume:'<path d="M2 9h4l6-5v16l-6-5H2ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  scroll:'<path d="M12 2v20m-5-5 5 5 5-5M7 7l5-5 5 5"/>',
+  zoom:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/>',
+  tab:'<rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 3h14q2 0 2 2v11M2 10h16"/>',
+  undo:'<path d="M9 4L3 10l6 6M3 10h11q7 0 7 9" stroke-width="2.3"/>',
+  redo:'<path d="M15 4l6 6-6 6M21 10H10q-7 0-7 9" stroke-width="2.3"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9q0 2 2 2h1"/>',
+  paste:'<rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6q-2 0-2 2v14q0 2 2 2h12q2 0 2-2V6q0-2-2-2h-2M8 12h8m-8 5h5"/>',
+  save:'<path d="M3 5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM8 3v6h8V3m-9 18v-8h10v8"/>',
+  find:'<circle cx="10.3" cy="10.3" r="7.2"/><path d="M15.5 15.5l6 6"/>',
+  snip:'<path d="M3 8V4h5M16 4h5v4M3 16v4h5m8 0h5v-4M8 12h8m-4-4v8"/>',
+  screen:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/>',
+  back:'<path d="M6 5v14M18 5L8 12l10 7Z" fill="currentColor"/>',
+  play:'<path d="M4 5v14l10-7ZM17 6h1v12h-1zM21 6h1v12h-1z" fill="currentColor" stroke-width="1.25"/>',
+  next:'<path d="M18 5v14M6 5l10 7-10 7Z" fill="currentColor"/>',
+  heart:'<path d="M12 21C8 17 2 13 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8C22 13 16 17 12 21Z" fill="currentColor" stroke="none"/>',
+  out:'<path d="M6 18L18 6M7 6h11v11"/>',
+  mail:'<rect x="2" y="5" width="20" height="15" rx="3"/><path d="M3 7l9 7 9-7"/>'
+};
+function icon(name){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">'+shapes[name]+'</svg>'}
+$('reset').innerHTML=icon('reset')+'重置';
+$('custom').innerHTML=icon('edit')+'顶盖刻字';
+$('hint').innerHTML=icon('mouse')+'点按键帽或旋钮中心<i></i>滚轮或左右箭头转动旋钮';
+// 与 CIRCUITPY/config.py 出厂设置一致。不会读取或写入实体设备。
+const PRESS=["MUTE","HOME","CTRL+0","CTRL+T","CTRL+Z","CTRL+Y","CTRL+C","CTRL+V","CTRL+S","CTRL+F","WIN+SHIFT+S","WIN+D","PREVIOUS","PLAY_PAUSE","NEXT","CTRL+ALT+J"];
+const TURN=[["VOLUME_DOWN","VOLUME_UP"],["WHEEL_UP","WHEEL_DOWN"],["CTRL+MINUS","CTRL+EQUAL"],["CTRL+SHIFT+TAB","CTRL+TAB"]];
+const dials=[
+  ["volume","音量","降低音量","静音","提高音量"],
+  ["scroll","滚动","向上滚动","回到开头","向下滚动"],
+  ["zoom","缩放","缩小","重置缩放","放大"],
+  ["tab","标签页","上一个","新建标签","下一个"]
+];
+const keys=[
+  ["undo","撤销","撤销上一步输入。再按右边的重做键，就能把文字找回来。"],
+  ["redo","重做","恢复刚才撤销的编辑。在部分软件里，重做的快捷键可能不同。"],
+  ["copy","复制","把选中的一句话放入模拟剪贴板。接着可以试试粘贴键。"],
+  ["paste","粘贴","把模拟剪贴板中的文字放到便笺里。网页不会读取你的剪贴板。"],
+  ["save","保存","在当前应用里保存文档。这里用一张便笺演示保存效果。"],
+  ["find","查找","在应用内唤出查找框。这里演示查找关键词「今天」。"],
+  ["snip","截图","在 Windows 中呼出截图工具。下面是选区示例，不会截取你的屏幕。"],
+  ["screen","桌面","在 Windows 中显示桌面。再按一次，回到刚才的窗口。"],
+  ["back","上一曲","向播放器发送上一曲指令。这里仅演示曲目切换。"],
+  ["play","播放 / 暂停","让播放器在播放和暂停之间切换。这里用唱片转动模拟播放，没有声音。"],
+  ["next","下一曲","向播放器发送下一曲指令。这里仅演示曲目切换。"],
+  ["heart","心意键","右下角那颗小小的心，给你留了一封信。"]
+];
+const displayCodes={CTRL:"Ctrl",ALT:"Alt",SHIFT:"Shift",WIN:"Win",HOME:"Home",TAB:"Tab",MINUS:"−",EQUAL:"="};
+const chips={MUTE:"静音切换",VOLUME_DOWN:"音量 −",VOLUME_UP:"音量 +",WHEEL_UP:"滚轮向上",WHEEL_DOWN:"滚轮向下",PREVIOUS:"上一曲",PLAY_PAUSE:"播放 / 暂停",NEXT:"下一曲"};
+const startAngle=[-35,28,-21,52],pages=["翻开窗边的书。","晒一小会儿太阳。","留一点时间给自己。","喝一杯温热的茶。","伸个懒腰吧。","明天见。"],tracks=["晴窗","慢一点","薄荷色傍晚"];
+const clip="今天，也辛苦啦。";
+let state;
+function init(){
+  state={angle:[...startAngle],volume:55,mute:false,page:2,zoom:100,tabs:["便笺","画册","日历"],tab:1,newTabs:0,player:1,playing:false,desk:false,clipboard:"",document:["今天，","给自己留一分钟。"],redo:[]};
+}
+function at(node,x,y){node.style.left=(100*x/87.2)+'%';node.style.top=(100*y/108)+'%'}
+function spin(i,direction){
+  if(direction)state.angle[i]+=direction*20;
+  $('rotor'+i).style.transform='rotate('+state.angle[i]+'deg)';
+  perform(i,direction);
+}
+function build(){
+  for (const y of [30.2,104.3]) for (const x of [3.5,83.7]) {
+    const bolt = document.createElement("span");
+    bolt.className="screw edge";at(bolt,x,y);$("case").appendChild(bolt);
+  }
+  for(const [glyph,label] of [...dials,...keys]){
+    const t=document.createElement("div");t.innerHTML=icon(glyph);
+    const title=document.createElement("span");title.textContent=label;
+    t.appendChild(title);$("printkeys").appendChild(t);
+  }
+  $("printname").appendChild(document.querySelector(".land").cloneNode(true));
+  dials.forEach(([glyph,label,left,center,right],i)=>{
+    const dial=document.createElement("div");
+    dial.className="dial";dial.id='item'+i;at(dial,15.025+19.05*i,37.3);
+    dial.setAttribute("role","group");dial.setAttribute("aria-label",label+"旋钮");
+    for(const d of [-1,0,1]){
+      const b=document.createElement("button");
+      const tooltip=label+' · '+['逆时针','按下','顺时针'][d+1]+' · '+[left,center,right][d+1];
+      b.title=tooltip;b.setAttribute("aria-label",tooltip);b.className=d?(d<0?"turn ccw":"turn cw"):"dial-main";
+      b.innerHTML=d?icon(d<0?"left":"right"):'<span class="rotor" id="rotor'+i+'"></span>'+icon(glyph);
+      b.onclick=()=>spin(i,d);
+      b.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();spin(i,e.key==='ArrowLeft'?-1:1)}};
+      dial.append(b);
+    }
+    // 滚轮向前对应顺时针，反向对应逆时针，阻止页面随之滚动。
+    let last=0,dir=0;
+    dial.addEventListener('wheel',e=>{
+      if(e.ctrlKey||e.metaKey||!e.deltaY)return;
+      e.preventDefault();
+      const now=performance.now(),d=e.deltaY<0?1:-1;
+      if(now-last>55||dir!==d){spin(i,d);last=now;dir=d}
+    },{passive:false});
+    $('case').append(dial);
+  });
+  keys.forEach(([glyph,label],n)=>{
+    const b=document.createElement('button');
+    b.className='key'+(n>=8?' media':'')+(n===11?' coral':n>=8?' mint':'');b.id='item'+(n+4);
+    b.setAttribute('aria-label',label);b.title=label+' · '+(chips[PRESS[n+4]]||PRESS[n+4]);
+    at(b,15.025+19.05*(n%4),57.35+19.05*Math.floor(n/4));
+    b.innerHTML='<span class="skirt"><span class="cap">'+icon(glyph)+(n<8?'<span>'+label+'</span>':'')+'</span>';
+    b.onclick=()=>perform(n+4,0);$('case').append(b);
+  });
+}
+const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
+const row=(a,b)=>'<div class="demo-title"><span>'+a+'</span><span>'+b+'</span></div>';
+const track=p=>'<div class="track"><b style="width:'+p+'%"></b></div>';
+function visual(i,d){
+  const s=state;
+  if(i===0){
+    if(d){s.volume=limit(s.volume+5*d,0,100);s.mute=false}else{s.mute=!s.mute}
+    const v=s.mute?0:s.volume;
+    const bars=Array.from({length:20},(_,j)=>'<b class="'+(j<v/5?j===v/5-1?'peak':'on':'')+'" style="height:'+(21+j*4)+'%"></b>').join('');
+    return row("音量预览",icon("volume"))+'<strong>'+(s.mute?"已静音":v+"%")+'</strong><div class="bars">'+bars+'</div>';
+  }
+  if(i===1){
+    s.page=d?limit(s.page+d,0,pages.length-1):0;
+    return row("阅读预览",s.page+1+' / '+pages.length)+'<div class="pager"><div><p class="small">'+(pages[s.page-1]||"开头")+'</p><p><b>'+pages[s.page]+'</b></p><p class="small">'+(pages[s.page+1]||"末尾")+'</p></div><div class="track"><b style="top:'+s.page*16+'%"></b></div></div>';
+  }
+  if(i===2){
+    s.zoom=d?limit(s.zoom+d*10,50,170):100;
+    return row("页面缩放",s.zoom+'%')+'<div class="view"><p style="font-size:'+s.zoom*.21+'px">有你，真好。</p></div>'+track((s.zoom-50)/1.2);
+  }
+  if(i===3){
+    if(d)s.tab=(s.tab+d+s.tabs.length)%s.tabs.length;
+    else{s.tabs.push('新页 '+(++s.newTabs));s.tab=s.tabs.length-1}
+    const first=limit(s.tab-1,0,Math.max(0,s.tabs.length-4));
+    return row("浏览器预览",(s.tab+1)+' / '+s.tabs.length)+'<div class="tabs">'+s.tabs.slice(first,first+4).map((v,j)=>'<span class="'+(j+first===s.tab?'current':'')+'">'+v+'</span>').join('')+'</div><strong>'+s.tabs[s.tab]+'</strong>';
+  }
+  if(i>=12&&i<=14){
+    if(i===13)s.playing=!s.playing;
+    else s.player=(s.player+(i===14?1:-1)+tracks.length)%tracks.length;
+    return row("模拟播放器 · 无声",s.playing?"播放中":"已暂停")+'<div class="now"><div class="record '+(s.playing?'spin':'')+'"></div><div><p class="small">0'+(s.player+1)+' / 03</p><strong>'+tracks[s.player]+'</strong></div></div>';
+  }
+  let status="",line='';
+  const text=()=>s.document.join("").slice(-30)||"空白便笺";
+  if(i===4){if(s.document.length){s.redo.push(s.document.pop());status='已撤销'}else status='已到开头'}
+  if(i===5){if(s.redo.length){s.document.push(s.redo.pop());status='已重做'}else status='暂无可重做的操作'}
+  if(i===6){s.clipboard=clip;status='已复制';line='<span class="mark">'+clip+'</span>'}
+  if(i===7){
+    if(s.clipboard){s.document.push(s.clipboard);s.redo=[];status='已粘贴'}
+    else status='先试试复制键';
+  }
+  if(i===8){status='已保存 · 模拟';line=text()}
+  if(i===9){status='查找「今天」';line=text().replaceAll("今天",'<span class="mark">今天</span>');if(!text().includes('今天'))status='未找到「今天」'}
+  if(i===10){status='选区预览';line='<span class="snip">留一分钟，看看窗外。</span>'}
+  if(i===11){s.desk=!s.desk;if(s.desk)return row("桌面预览",icon('screen'))+'<strong>窗口已隐藏</strong><p class="small">再点一次桌面键恢复窗口。</p>';status='窗口已恢复'}
+  return row("小小便笺",status)+'<p>'+(line||text())+'</p>';
+}
+function perform(i,d,initial=false){
+  const dial=i<4,code=d?TURN[i][d<0?0:1]:PRESS[i];
+  document.querySelectorAll('.selected').forEach(el=>el.classList.remove('selected'));
+  const item=$('item'+i);item.classList.add('selected');
+  if(!initial&&!d){
+    const button=dial?item.querySelector('.dial-main'):item;
+    button.classList.add('down');clearTimeout(button.pressTimer);button.pressTimer=setTimeout(()=>button.classList.remove('down'),115);
+  }
+  $('position').textContent=dial?'旋钮 0'+(i+1)+'  /  '+dials[i][1]+'  ·  '+['逆时针','按下','顺时针'][d+1]:'按键 '+String(i-3).padStart(2,'0')+'  /  第 '+Math.floor(i/4)+' 行 · 第 '+(i%4+1)+' 列';
+  $('title').textContent=dial?dials[i][3+d]:keys[i-4][1];
+  $('shortcut').innerHTML=chips[code]?'<span class="badge">'+chips[code]+'</span>':code.split('+').map(k=>'<kbd>'+(displayCodes[k]||k)+'</kbd>').join('<i>+</i>');
+  $('desc').textContent=dial?[
+    "逆时针减小音量，顺时针增大音量。按下切换静音。",
+    "逆时针向上滚，顺时针向下滚。按下发送 Home，实际效果取决于当前应用。",
+    "逆时针缩小，顺时针放大。按下恢复到 100%。",
+    "逆时针切到上一个标签，顺时针切到下一个。按下新建标签页。"
+  ][i]:keys[i-4][2];
+  const preview=$("stage"),buttons=$("actions");
+  if(i===15){
+    preview.replaceChildren($("envelope").content.cloneNode(true));
+  }else preview.innerHTML='<div class="demo">'+visual(i,d)+'</div>';
+  if(!initial){preview.classList.remove("swap");void preview.offsetWidth;preview.classList.add("swap")}
+  if(dial){
+    if(buttons.dataset.dial!==String(i)){
+      buttons.replaceChildren();buttons.className="details dial-actions";buttons.dataset.dial=i;
+      for(const dir of [-1,0,1]){
+        const b=document.createElement('button');
+        b.innerHTML='<span>'+icon(["turnL","press","turnR"][dir+1])+["逆时针","按下","顺时针"][dir+1]+'</span>'+dials[i][dir+3];
+        b.onclick=()=>spin(i,dir);buttons.append(b);
+      }
+    }
+    Array.from(buttons.children).forEach((b,j)=>b.classList.toggle('current',j===d+1));
+  }else{
+    delete buttons.dataset.dial;buttons.className="details";
+    if(i===15)buttons.innerHTML='<a class="primary" href="固件/心意卡/给你的信.html" target="_blank" rel="noopener noreferrer">拆开这封信 '+icon("out")+'</a><p class="note">实体键仅发送快捷键，需先在 Windows 中为信件设置同一组快捷键。</p>';
+    else{
+      buttons.innerHTML='<button class="primary" id="repeat">'+icon('reset')+'再试一次</button><p class="note">试试右下角的珊瑚粉按键，那里藏着一封信。</p>';
+      $('repeat').onclick=()=>{perform(i,0);$('repeat').focus({preventScroll:true})};
+    }
+  }
+}
+function reset(){
+  init();startAngle.forEach((v,i)=>$('rotor'+i).style.transform="rotate("+v+"deg)");
+  perform(15,0,true);
+}
+const defaultName="给忙碌的你",storageKey="shiguang.preview.engraving.v1";
+function setName(value){
+  const name=String(value||'').trim().slice(0,12)||defaultName;
+  $("name").textContent=name;
+  $("printline").textContent=name;
+  $("printline").style.fontSize=Math.min(4.8,25/Array.from(name).length)+"mm";
+  $("name").style.fontSize=Math.min(5.7,47/Array.from(name).length)+"cqw";
+  $("plate").title="修改顶盖刻字 · "+name;
+}
+function edit(){
+  $("engraved").value=$("name").textContent;$("engrave").showModal();$("engraved").select();
+}
+function save(){
+  setName($("engraved").value);
+  try{localStorage.setItem(storageKey,$("name").textContent)}catch{}
+  $("engrave").close();
+}
+$("plate").onclick=$("custom").onclick=edit;
+$("cancel").onclick=()=>$("engrave").close();
+$("confirm").onclick=save;
+$("engraved").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();save()}});
+$("reset").onclick=reset;
+build();reset();
+try{setName(localStorage.getItem(storageKey))}catch{setName(defaultName)}
+</script>
+</body>
+</html>
+
+

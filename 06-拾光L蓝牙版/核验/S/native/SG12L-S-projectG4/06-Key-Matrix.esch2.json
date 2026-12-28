@@ -1,0 +1,173 @@
+{
+  "ok": true,
+  "input": {
+    "kind": "file",
+    "bytes": 223738,
+    "records": 663,
+    "bom": false,
+    "crlf": false,
+    "path": "F:\\键盘小礼物\\_work\\sgl\\native\\SG12L-S-projectG4\\sch\\SG12L-S-SYS\\06-Key-Matrix.esch2"
+  },
+  "docs": [
+    {
+      "index": 0,
+      "uuid": "f24345f10ac9cb37",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 1
+    },
+    {
+      "index": 1,
+      "uuid": "ed7242c3a40d5c2a",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 28
+    },
+    {
+      "index": 2,
+      "uuid": "5d67e45746d55770",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 46
+    },
+    {
+      "index": 3,
+      "uuid": "86eb652d8942f086",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 48
+    },
+    {
+      "index": 4,
+      "uuid": "7794751343e3a70f",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 75
+    },
+    {
+      "index": 5,
+      "uuid": "03e9308cb427dfb2",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 93
+    },
+    {
+      "index": 6,
+      "uuid": "3b582cdbd27dd77d",
+      "docType": "FOOTPRINT",
+      "records": 32,
+      "atoms": 31,
+      "deleted": false,
+      "startLine": 95
+    },
+    {
+      "index": 7,
+      "uuid": "d6991c22da1eaee3",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 127
+    },
+    {
+      "index": 8,
+      "uuid": "127ec60bd4e325df",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 145
+    },
+    {
+      "index": 9,
+      "uuid": "0bddc3c3a2a9d3b5",
+      "docType": "FOOTPRINT",
+      "records": 29,
+      "atoms": 28,
+      "deleted": false,
+      "startLine": 147
+    },
+    {
+      "index": 10,
+      "uuid": "de0c46f9f4c33f0b",
+      "docType": "SYMBOL",
+      "records": 31,
+      "atoms": 30,
+      "deleted": false,
+      "startLine": 176
+    },
+    {
+      "index": 11,
+      "uuid": "755e869577f2b650",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 207
+    },
+    {
+      "index": 12,
+      "uuid": "3e0c41c56a0d9383",
+      "docType": "SYMBOL",
+      "records": 31,
+      "atoms": 30,
+      "deleted": false,
+      "startLine": 209
+    },
+    {
+      "index": 13,
+      "uuid": "e8ba8b9e4a6c6409",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 240
+    },
+    {
+      "index": 14,
+      "uuid": "14e256846913dfd7",
+      "docType": "SCH_PAGE",
+      "records": 422,
+      "atoms": 421,
+      "deleted": false,
+      "startLine": 242
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.schematic=\"666c58a7923c5553\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "schematic",
+      "value": "666c58a7923c5553",
+      "docIndex": 14,
+      "docUuid": "14e256846913dfd7",
+      "docType": "SCH_PAGE",
+      "recordIndex": 243,
+      "fileLine": 244,
+      "offset": 74198,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

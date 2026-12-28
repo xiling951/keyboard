@@ -1,0 +1,345 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 L12 下单审查</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="工程入口.html">工程入口</a><a href="下单审查.html">下单审查</a><a href="下单审查.pdf">四页审查单 PDF</a><a href="下单审查.md">原文</a></div></nav><main><article class="review"><header><span>SHIGUANG L12　 /　 ORDER REVIEW　 /　 2026.12.28</span><b>本地工程　·　未下单</b></header><h1>拾光 L12 下单审查</h1>
+<p><strong>推荐 C 整板双层白油，五片 1 µin 沉金试算 ¥163.08。</strong> 做一台、承担五片板费，整套小批询价目标 <strong>¥352.88</strong>。合单并自购焊材估算 <strong>¥525.33</strong>。外壳、定位板、12 颗键帽、4 只旋钮帽、五金和预留运费已算入。¥200 是降本参考。两条采购路径都未取得全套同时有效的成交价。</p>
+<h2>选一套，别重复购买</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>结构与工艺</th>
+<th style="text-align: right;">五片制板</th>
+<th style="text-align: right;">小批目标</th>
+<th style="text-align: right;">合单估算</th>
+<th>选择依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C 整板 · R5 双层白</strong></td>
+<td style="text-align: right;"><strong>163.08</strong></td>
+<td style="text-align: right;"><strong>352.88</strong></td>
+<td style="text-align: right;"><strong>525.33</strong></td>
+<td>保留整板，首选</td>
+</tr>
+<tr>
+<td>C 整板 · G4 四层绿</td>
+<td style="text-align: right;">300.75</td>
+<td style="text-align: right;">490.55</td>
+<td style="text-align: right;">663.00</td>
+<td>内地连续性更好，绿油比价</td>
+</tr>
+<tr>
+<td>C 整板 · G4 四层白</td>
+<td style="text-align: right;">330.75</td>
+<td style="text-align: right;">520.55</td>
+<td style="text-align: right;">693.00</td>
+<td>保留白油与两层内地</td>
+</tr>
+<tr>
+<td>S 省板 · R5 双层白</td>
+<td style="text-align: right;">129.56</td>
+<td style="text-align: right;">325.56</td>
+<td style="text-align: right;">498.01</td>
+<td>需手接左列三轴和三灯</td>
+</tr>
+<tr>
+<td>S 省板 · G4 四层绿</td>
+<td style="text-align: right;">159.56</td>
+<td style="text-align: right;">355.56</td>
+<td style="text-align: right;">528.01</td>
+<td>仍需手接，J3 另有避空</td>
+</tr>
+</tbody>
+</table></div>
+<p>C 双层相较 S 双层，整机多 ¥27.32，省去左列的载架接线。C 四层绿比同款四层白省 ¥30，板色可能透过底盒。只以键盘和低功耗扩展为目标时先试 C 双层。若更关心 USB 高速回流，优先 C 四层并安排实测。</p>
+<h2>C 主选的首购拆分</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align: right;">小批询价</th>
+<th style="text-align: right;">两家合单</th>
+<th>覆盖范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五片沉金 PCB</td>
+<td style="text-align: right;">163.08</td>
+<td style="text-align: right;">163.08</td>
+<td>用一片，四片余板</td>
+</tr>
+<tr>
+<td>电子件与轴体</td>
+<td style="text-align: right;">119.20</td>
+<td style="text-align: right;">204.65</td>
+<td>35 组板上件，另购 12 只机械轴</td>
+</tr>
+<tr>
+<td>PETG 结构件</td>
+<td style="text-align: right;">10.20</td>
+<td style="text-align: right;">25.50</td>
+<td>按 170 g 预留，只选一套配色</td>
+</tr>
+<tr>
+<td>五金、脚垫、胶和填色</td>
+<td style="text-align: right;">11.00</td>
+<td style="text-align: right;">11.00</td>
+<td>拆件打印后装配</td>
+</tr>
+<tr>
+<td>数据线与跳线</td>
+<td style="text-align: right;">6.40</td>
+<td style="text-align: right;">6.40</td>
+<td>需支持 USB 数据</td>
+</tr>
+<tr>
+<td>焊材</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">56.70</td>
+<td>小批用已有工位</td>
+</tr>
+<tr>
+<td>物流预留</td>
+<td style="text-align: right;">43.00</td>
+<td style="text-align: right;">58.00</td>
+<td>小批板费按指定渠道包邮</td>
+</tr>
+<tr>
+<td><strong>合计 / 元</strong></td>
+<td style="text-align: right;"><strong>352.88</strong></td>
+<td style="text-align: right;"><strong>525.33</strong></td>
+<td>两案均借用工具</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果合单也共用焊材，合计 ¥460.63。若合单还要全买工具，约 ¥752.53。未含委托焊接、钢网、额外打样或板厂附加费。先核拆售、起订量、总运费和代打起步价。</p>
+<p>税运不变时，HRO 母座缺货改买同型号五只装，合单为 ¥528.37。铭牌靠舌片能固定就可省 ¥2.50。需要胶时选薄可移款，SN1174 高粘胶仅供比价。</p>
+<p class="links"><a href="采购/整机采购与实价核算.xlsx">整机采购工作簿</a>　<a href="采购/采购清单.html">离线核价</a>　<a href="采购/C小批省钱询价.csv">小批明细</a>　<a href="采购/C无券合单清单.csv">合单明细</a>　<a href="采购/焊接询价工序.csv">代焊</a>　<a href="阅读/核验/二次复核/采购/README.html">防混料</a></p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>SG12L　 /　 01　—　04</span></footer></article><article class="review"><header><span>SHIGUANG L12　 /　 ORDER REVIEW　 /　 2026.12.28</span><b>本地工程　·　未下单</b></header><h1>嘉立创参数与报价</h1>
+<p><strong>已在<a href="https://www.jlc.com/newOrder/#/pcb/pcbPlaceOrder">嘉立创国内下单页</a>做参数试算与表单检查。未上传制板包，未提交订单，未付款。</strong> 记录日期为 2026 年 12 月 27 日至 28 日 UTC。金额为页面试算，不含优惠与快递。换色、改板、附加费和结算价仍以实际审单为准。</p>
+<h2>费用来源</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align: right;">工程费</th>
+<th style="text-align: right;">板费</th>
+<th style="text-align: right;">喷镀费</th>
+<th style="text-align: right;">颜色</th>
+<th style="text-align: right;">确认</th>
+<th style="text-align: right;">五片合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C 双层白</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">31.83</td>
+<td style="text-align: right;">108.25</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>163.08</strong></td>
+</tr>
+<tr>
+<td>S 双层白</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20.00</td>
+<td style="text-align: right;">106.56</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>129.56</strong></td>
+</tr>
+<tr>
+<td>C 四层白</td>
+<td style="text-align: right;">150.00</td>
+<td style="text-align: right;">39.50</td>
+<td style="text-align: right;">108.25</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>330.75</strong></td>
+</tr>
+<tr>
+<td>C 四层绿</td>
+<td style="text-align: right;">150.00</td>
+<td style="text-align: right;">39.50</td>
+<td style="text-align: right;">108.25</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>300.75</strong></td>
+</tr>
+<tr>
+<td>S 四层绿</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">106.56</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>159.56</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>C 四层绿只做换色比价。其余四项都运行了网页表单检查，仍缺发票、确认订单方式、发货方式、地址、联系方式和快递。没有录入个人结算资料。表单不包含任何已取得的板厂生产稿结论。</p>
+<h2>参数清单</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>选择</th>
+<th>需要核准的设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主板文件</td>
+<td>C 整板 R5。取 制板 / C / SG12L-projectR5 / Gerber.zip。用其他版时整套替换</td>
+</tr>
+<tr>
+<td>尺寸</td>
+<td>C 为 125.7 × 93.8 mm，S 为 99.9 × 93.8 mm，填外接尺寸。单片出货，一款，5 片</td>
+</tr>
+<tr>
+<td>板材与表面</td>
+<td>FR-4，成品 1.6 mm，外层 1 oz，沉金 1 µin，约 0.0254 µm。白油黑字，绿油用白字</td>
+</tr>
+<tr>
+<td>R5 双层</td>
+<td>过孔盖油，铜层顺序 GTL / GBL，丝印末尾 C5</td>
+</tr>
+<tr>
+<td>G4 四层</td>
+<td>TG135，JLC04161H-7628，过孔塞油，内层 0.5 oz。GTL / G1 地 / G2 地 / GBL。免费 ±20% 工艺参数档不含实测阻抗</td>
+</tr>
+<tr>
+<td>制造与确认</td>
+<td>Ø0.30 / 0.60 mm 过孔，普锣 ±0.20 mm，AOI 与飞针，常规赔付。免费客编不指定位置。两次手动确认生产稿。无 SMT、无钢网</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>不能把双层文件直接改填为四层。</strong> 四层须核对两片内地、孔避空及天线下方净空。整机打印件与键帽由结构包另行加工。独立钢网 ZIP 仅用于手工印膏选件。</p>
+<p class="links"><a href="下单参数.json">参数记录</a>　<a href="阅读/制板/README.html">制板选择与给厂方的文字</a>　<a href="阅读/核验/工艺对照/工艺合规说明.html">双层工艺</a>　<a href="阅读/核验/工艺对照/四层工艺复核.html">四层工艺</a></p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>SG12L　 /　 02　—　04</span></footer></article><article class="review"><header><span>SHIGUANG L12　 /　 ORDER REVIEW　 /　 2026.12.28</span><b>本地工程　·　未下单</b></header><h1>制板文件与审稿条件</h1>
+<p><strong>工程检查通过，生产前仍有两项孔距和一项计价问题待确认。</strong> 以下为嘉立创专业版 4.1.128 中保存、重新打开、重新导出后的结果。已独立检查板框、铜、网表、开窗、丝印和孔表。</p>
+<h2>原生回读与光绘</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>工程</th>
+<th style="text-align: right;">位号</th>
+<th style="text-align: right;">逻辑脚 / 焊盘</th>
+<th style="text-align: right;">网络</th>
+<th style="text-align: right;">线段 / 过孔</th>
+<th style="text-align: right;">DRC / 飞线</th>
+<th style="text-align: right;">CAM 开 / 短</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C · R5</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">540 / 548</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">2366 / 181</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>C · G4</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">540 / 548</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">2366 / 181</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>S · R5</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">530 / 538</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">2387 / 190</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>S · G4</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">530 / 538</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">2387 / 190</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>四版各有 8 页原理图，严格检查无问题，原理图引脚与 PCB 网络匹配。C 有 145 个板载实装位号，另有安装孔和接线或测试焊盘。工作副本曾在保存时漏写部分 T 接分段。按原生回读的标识和端点在副本恢复，再重开复查。制板只取正式目录，不取临时目录。</p>
+<h2>请板厂确认后再放行</h2>
+<ol>
+<li><strong>J1、J2 的 4 个 Ø0.60 定位孔。</strong> 对地脚净距 0.2001 mm，对电源盘 0.2349 mm。符合<a href="https://atta.szlcsc.com/upload/public/pdf/source/20220525/466408E853115E789EDB0DDC29077C05.pdf">HRO 的定位孔与表贴盘布置</a>，但低于<a href="https://www.jlc.com/portal/server_guide_39801.html">嘉立创设计安全距离</a>的 0.30 mm。核对是否缩盘、移孔、缩窗，不能接受未经试插的修改。</li>
+<li><strong>MX 固定孔。</strong> Ø1.75 与 Ø3.00 孔的边距 0.4648 mm。C 的 K11 中心孔到一颗地过孔为 0.4905 mm。均低于<a href="https://m.jlc.com/portal/q1i19245.html">历史无铜孔问答</a>的 0.50 mm。请核对孔间剩料和成品公差，保留五孔兼容图形。</li>
+<li><strong>键盘板附加费。</strong> 键位采用圆钻，只有两条内铣槽。需按<a href="https://www.jlc.com/portal/server_guide_53841.html">硬板附加费规则</a>判定是否属于密集镂空类。若适用，以五片外接矩形示算约为 C ¥117.69 或 S ¥114.06，仅提示风险，当前总额未计入。</li>
+</ol>
+<h2>钻孔和槽不能重复或漏做</h2>
+<p>PTH 主表 C 223 条、S 232 条，各含 16 条金属化长槽。Via 附表是主表子集。无铜圆孔 C 73 个、S 56 个。GKO 有 1 个外框和 2 条 1.60 mm 宽的无铜贯通槽，C 槽长 64.30 mm，S 槽长 48.40 mm。沉金开窗面积估算 C 5.34%、S 6.18%，只作工艺初筛。</p>
+<p class="links"><a href="制板/审稿图/SG12L-projectR5.pdf">C 整板双层审稿图</a>　<a href="阅读/制板/README.html">全部版本</a>　<a href="核验/工艺对照/待确认孔位.csv">临界孔位</a>　<a href="阅读/核验/二次复核/孔位/孔距二次核验.html">推荐封装复算</a>　<a href="阅读/核验/README.html">查阅复核记录</a></p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>SG12L　 /　 03　—　04</span></footer></article><article class="review"><header><span>SHIGUANG L12　 /　 ORDER REVIEW　 /　 2026.12.28</span><b>本地工程　·　未下单</b></header><h1>装配和首板放行</h1>
+<p><strong>建议先装一片。</strong> 电源通断、USB 外设、蓝牙和结构配合均未实测。仿真能帮助确定测试顺序，无法证明一块实物已经工作。以下检查全部留空，供样件到手后记录。</p>
+<h2>装配前</h2>
+<ul>
+<li>□ 先打六孔试片和单键试样。断电试插轴、座、键帽和套筒，测旋钮整圈旋转与按压回弹。按 C 或 S 选对应的壳体、定位板和底盒。</li>
+<li>□ 核对 U1 为 STM32F072CBT6、U2 为 CH334U、U3 为 ESP32-C3-WROOM-02-N4。确认 U4/U5 用低有效 CH217A，U6 底部散热焊盘接地。核每颗灯 DO 与 DI 方向。用 USB-A 测试头确认 J3.1 为电源、2 为 D−、3 为 D+、4 为地。</li>
+<li>□ 焊好 E1、E2 接地耳后，断电核对 R9、R10 的信号端无锡桥，J1 两路 CC 分别有约 5.1 kΩ 到地。</li>
+<li>□ 测 J1 / J2 / J3 供电和信号通断、各路对地阻值。留出天线区域，核对接插件开口和锁固柱，不要用金属涂料、导线或配重遮挡天线。</li>
+</ul>
+<h2>首次上电</h2>
+<ul>
+<li>□ 只从上沿 J1 接受保护的 5 V 电源，J2、J3、J4 全部留空。看 VBUS、V5、V33、H33 和 U3 近端电压，检查冷启动与快速重插。稳定工作时 C11.1 的 V5 应为 4.50–5.25 V，C10.1 的 H33 为 3.15–3.50 V，U3 近端 V33 为 3.0–3.6 V。</li>
+<li>□ 观察 PON_N、PORT5、RAW_OC_N、OC_RC 和 OC_N。U6 无电时不能误报持续过流。连接主机并完成配置后再测正常下游供电。在 C21.1 确认 U6 工作时输入至少 4.5 V，监测 U7 温升。</li>
+<li>□ 经受保护的主机数据口分别刷入 U1 与 U3 首刷镜像。使用有线 VIA 核对 L0–L3 键位、宏、旋向和灯效。蓝牙由 J1 供电，测试配对、模式切换和装壳后的重连。</li>
+</ul>
+<h2>外设负载与信号</h2>
+<p><strong>U4 是整机约 500 mA 的标称限流，U5 两口合计约 241 mA。</strong> U3 手册希望电源具有至少 500 mA 能力，本板共享输入，不能保证这项余量。蓝牙发射、灯光与双口负载同时出现时可能跌压。固件已限制灯光并延后启动无线，仍要测枚举前电流、挂起和峰值。</p>
+<ul>
+<li>□ 经主机配置且空载稳定后，从小电流逐步加载。首轮建议两口<strong>合计最多试到 100 mA</strong>，每档先确认电压和温升。长线或低压下仍可能越界。若跌压、重启或持续过流，立即断电排查。不要用作充电口。</li>
+<li>□ 用低功耗外设分别测试 J2 正反插、J3、再试组合，记录掉线和误码。G4 有更好的相邻地参考，尚无阻抗测试、眼图或 USB 认证。BLE 只发本板按键和旋钮产生的 HID 报告，不能无线转接 Hub。</li>
+</ul>
+<p class="links"><a href="首板验收/首板验收.html">首板验收页</a>　<a href="首板验收/实物测点.svg">实物测点</a>　<a href="阅读/固件/README.html">烧录手册</a>　<a href="阅读/核验/供电仿真/README.html">供电仿真</a>　<a href="阅读/核验/二次复核/上电/结论.html">上电复核</a>　<a href="阅读/核验/二次复核/USB边界/README.html">USB 与挂起</a>　<a href="阅读/核验/二次复核/试装/README.html">首件试装</a>　<a href="工程入口.html">工程入口</a></p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>SG12L　 /　 04　—　04</span></footer></article></main></body></html>

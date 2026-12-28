@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 L12 · 复刻蓝牙版</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="工程入口.html">工程入口</a><a href="下单审查.html">下单审查</a><a href="下单审查.pdf">四页审查单 PDF</a><a href="README.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>拾光 L12 · 复刻蓝牙版</h1>
+<p><strong>主选 SG12L-projectR5。</strong> 这是 C 整板的双层白油沉金设计。先看<a href="工程入口.html">工程入口</a>、<a href="下单审查.pdf">下单审查</a>和<a href="采购/整机采购与实价核算.xlsx">整机采购工作簿</a>。已完成本地工程核验，<strong>没有上传、下单或付款，也没有制作实物</strong>。</p>
+<h2>从哪个文件开始</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>要做什么</th>
+<th>打开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对照原作</td>
+<td><a href="复刻对照.html">复刻边界与按键</a> · <a href="结构/原图对照.html">11 张原作照片</a> · <a href="结构/装配透视.html">可拆解数字样机</a></td>
+</tr>
+<tr>
+<td>在嘉立创专业版查看</td>
+<td><a href="嘉立创/SG12L-projectR5/SG12L-projectR5.eprj3">C 双层原生工程</a> · <a href="嘉立创/SG12L-projectR5.epro2">单文件副本</a></td>
+</tr>
+<tr>
+<td>查看实际 PCB 和位号</td>
+<td><a href="电路/C/交互查板.html">离线查板</a> · <a href="电路/C/贴装定位.pdf">五页贴装图</a> · <a href="电路/C/SG12L-projectR5-原理图.pdf">八页原理图</a></td>
+</tr>
+<tr>
+<td>选零件和核价</td>
+<td><a href="采购/C小批省钱询价.csv">小批采购 CSV</a> · <a href="采购/C无券合单清单.csv">合单 CSV</a> · <a href="采购/36项选型复核.csv">36 组选型</a> · <a href="阅读/核验/二次复核/采购/README.html">料号防错</a> · <a href="采购/采购清单.html">采购核价页</a></td>
+</tr>
+<tr>
+<td>看制作费用</td>
+<td><a href="下单审查.pdf">四页审查单</a> · <a href="下单参数.json">报价和参数</a> · <a href="阅读/采购/C整板采购路径.html">首购口径</a> · <a href="阅读/采购/焊接选项.html">自装和代焊</a></td>
+</tr>
+<tr>
+<td>分辨制板与钢网</td>
+<td><a href="阅读/制板/README.html">制板选择</a> · <a href="制板/审稿图/SG12L-projectR5.pdf">C 双层 A3 孔槽审稿图</a> · <a href="阅读/钢网/README.html">可选手焊钢网</a></td>
+</tr>
+<tr>
+<td>打印和装配</td>
+<td><a href="结构/README.html">整机与零件</a> · <a href="结构/打印试装核对.html">首件试装</a> · <a href="阅读/核验/二次复核/试装/README.html">J1 焊耳与壳帽配合</a> · <a href="结构/分色排版/材料与打印费.html">分色打印</a> · <a href="结构/装配说明.html">装配手册</a></td>
+</tr>
+<tr>
+<td>烧录、改键、验收</td>
+<td><a href="阅读/固件/README.html">固件说明</a> · <a href="../07-嘉立创Agent/check-images.ps1">刷写前离线自检</a> · <a href="固件/VIA/四层键位.svg">四层键位</a> · <a href="首板验收/实物测点.svg">测点图</a> · <a href="阅读/核验/二次复核/USB边界/README.html">USB 供电与挂起</a> · <a href="首板验收/首板验收.html">首板验收</a></td>
+</tr>
+<tr>
+<td>验收后装盒</td>
+<td><a href="随盒使用卡.pdf">双配色使用卡</a>，按成品配色选一页，A4 单面打印。两张折卡分别说明连接和四层键位</td>
+</tr>
+<tr>
+<td>复核工程或重新画板</td>
+<td><a href="阅读/核验/README.html">核验索引</a> · <a href="阅读/核验/重建记录.html">重建对比</a> · <a href="../07-嘉立创Agent/README.html">本机 MCP 与技能</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>主板选择</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>选择</th>
+<th style="text-align: right;">五片板费</th>
+<th style="text-align: right;">小批整机</th>
+<th style="text-align: right;">无券合单</th>
+<th>适用情形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C 整板 R5 双层白</td>
+<td style="text-align: right;">163.08</td>
+<td style="text-align: right;">352.88</td>
+<td style="text-align: right;">525.33</td>
+<td>首选，保留一整块 L 形 PCB，左列不接线</td>
+</tr>
+<tr>
+<td>C 整板 G4 四层绿 / 白</td>
+<td style="text-align: right;">300.75 / 330.75</td>
+<td style="text-align: right;">490.55 / 520.55</td>
+<td style="text-align: right;">663.00 / 693.00</td>
+<td>希望改善 USB 数据线下方的参考地，绿油仅比价</td>
+</tr>
+<tr>
+<td>S 省板 R5 双层白</td>
+<td style="text-align: right;">129.56</td>
+<td style="text-align: right;">325.56</td>
+<td style="text-align: right;">498.01</td>
+<td>左列需手焊载架，按 A6 裁线、按 A3 对接点</td>
+</tr>
+<tr>
+<td>S 省板 G4 四层绿</td>
+<td style="text-align: right;">159.56</td>
+<td style="text-align: right;">355.56</td>
+<td style="text-align: right;">528.01</td>
+<td>仍须手工接线，J3 局部避空待实测</td>
+</tr>
+</tbody>
+</table></div>
+<p>金额单位为人民币。一套整机承担五片板费、只装一台。小批以散料询价目标、低价打印、共享工位和焊材为前提。合单已计焊材，借用工具。各自包含一套壳帽、五金和预留运费。两者都不是最终结算金额。工厂有可能另收密集镂空键盘板附加费。200 元作为降本参考，未折入未经核实的券。S 版无券询价请用 <a href="采购/S无券小批询价.csv">S 无券小批表</a>。</p>
+<h2>使用顺序与限制</h2>
+<ol>
+<li>完整解压，保留 01、06、07 的相对位置。查看原生工程时，用嘉立创 EDA 专业版 4.1.128 或经过兼容核验的版本打开对应文件夹内的 eprj3，保留 pcb 和 sch 子目录。想手动编辑时，请先复制整套工程。保存后重新开板核对走线、飞线、DRC 和光绘。</li>
+<li>双层 R5 的板上标记是 C5，四层 G4 标记是 G4。外壳、底盒、定位板只按 C 或 S 区分。键帽和旋钮按喜好选一套。原图缺失的宏和外形细节已重建，交付内容不是作者私有工程文件。</li>
+<li>阻焊颜色、金厚和铜厚取决于下单选项。核实 Type-C 孔盘净距、MX 孔距及可能的附加费。保留原厂关键定位关系，禁止直接缩孔或替换连接器。</li>
+<li>先试一个键，再装一片板。只从 J1 供电，J2、J3、J4 首次均留空。蓝牙没有配电池，USB Hub 下游始终需要有线主机。U3 与整板共用限流，初次接外设要逐步加到两口合计不高于 100 mA，低电压和长线下仍可能不足。</li>
+<li>首板验收工具有 43 项人工检查与 21 项读数，含 17 项基础提示和 4 项工况提醒。页面留空起步，须用实测值判断。为首板验收通过的成品附上随盒使用卡，若改过键位，按自己的 VIA 布局修订卡片。</li>
+<li>固件、功能和 CAD 资料用于个人学习与首板验证。原作及器件资料分别归原作者和厂商。原作见 <a href="https://oshwhub.com/sy12/12-jian4-xuan-niu-jian-pan">SY 项目页</a>，固件许可见 <a href="阅读/固件/README.html">固件说明</a>。</li>
+</ol><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

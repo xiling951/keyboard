@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "project": "SG12L-S-projectR5",
+  "variant": "S",
+  "can_order": false,
+  "engineering_only": true,
+  "project_entry": "嘉立创/SG12L-S-projectR5/SG12L-S-projectR5.eprj3",
+  "gerber": "制板/S/SG12L-S-projectR5/Gerber.zip",
+  "gerber_sha256": "d316caf4839cff36f458d2e15c0806f6ce3e06e1b0204a74c05af4caad6f831c",
+  "files": {
+    "嘉立创/SG12L-S-projectR5/pcb/SG12L-S-C5.epcb2": "3cf5054cf3613e22e229e06549a6b011ffe06a6b7750356336873cbdd440b7a8",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/01-Controller.esch2": "c394a5e13f620bdd2a6365d9301bc5fd5e6b38ae5e1dca6973c84fbcf6f6444e",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/02-Host-Hub.esch2": "5a6dc7658314ea72299ed4f8af312f119295524e9129016d163bc05ffa59bf7c",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/03-Power.esch2": "520259cbf619a1f9fa3f197d69e78692188a564f923a56a3021d1e84e2363175",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/04-Expansion.esch2": "376b6720f2eb8263dadc62825c3460a81e9141598df941d76a856a5ea8710af6",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/05-Bluetooth.esch2": "04eacdfcb0d7c49dd38fc1ea4c384190e8ad823e00c5b9ef2f0baca3aba35cc3",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/06-Key-Matrix.esch2": "4a6c5121c1aed56936ed553e5c84112fed1eeddb13a28c1b7d6e8da77a3d9793",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/07-Dials.esch2": "9c3a22d7f13dbda0a864e832bd00c0e2d61ec57b8a4e018d994484410eb331be",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/08-Lighting.esch2": "16823c2dc4377fb9fe3e47878b169e7eea24115ad5de384e959562e8ff651c09",
+    "嘉立创/SG12L-S-projectR5/sch/SG12L-S-SYS/SG12L-S-SYS.ecfg": "cdcb62e2fd0d150bdcbeb3dc20852b3130cdb3812032d22f30c593227098e6a6",
+    "嘉立创/SG12L-S-projectR5/SG12L-S-projectR5.eprj3": "258f6e923ed9699ca7976fcabf20035694b127049474494c42710c04fdde12c9",
+    "制板/S/SG12L-S-projectR5/Gerber.zip": "d316caf4839cff36f458d2e15c0806f6ce3e06e1b0204a74c05af4caad6f831c",
+    "制板/S/SG12L-S-projectR5/IPC-D-356A.ipc": "1f759434762f5757ae3b7fd48b9366e0f4fcc99409de306619ad7d21a87bf991",
+    "制板/S/SG12L-S-projectR5/Netlist.net": "22cec540ba24f2ed19581974636f5fb6b8cf55e62e8adc9b7ad2f762b826b863",
+    "制板/S/SG12L-S-projectR5/Placement.tsv": "42c63b78fea393d4d4bf94fbe6b98d3dbfc6467a2f94872bae7913b2d223c1ee",
+    "制板/S/SG12L-S-projectR5/BOM.tsv": "24b5e24dca10cd8e2e28ce8e91fd9fdaac82a535f38672407cd465624c310d46",
+    "制板/S/SG12L-S-projectR5/PcbInfo.txt": "9d5ba431baa1768c696a854793924993d5e84aa62303e654f3bbb025996b6c19",
+    "电路/S/SG12L-S-projectR5-原理图SVG.zip": "ceaae0f7c8fab547107c61ab6a5c6e4032bc209db3ad652eee3ed68f680c8b63",
+    "嘉立创/SG12L-S-projectR5.epro2": "a9fd0026e415fa95aa0a3bb3101475311df1b79e80402da983a357337fb183b1",
+    "电路/S/SG12L-S-projectR5-原理图.pdf": "92ad585a8c0f9e0f9c263ebc01b7c0f2773fcaa93146a73496c1f14ddcc4d23c"
+  },
+  "evidence": {
+    "manifest.json": "0851f08450f408eaf42a393c218190aa07534ecb4c7f2871eeff1ab27366d1f6",
+    "replay.json": "01b1e909475858b67982b4914b90f9579103ba04fd30a65d4ae8db7919f46da5",
+    "print.json": "947adc93f2bc4130bca6b0eff35a92f5151e7ab870a5fdf3403aee722a545eb0",
+    "status-reopen.json": "4004833e720a87c61bccd40cecd596621b7d0a1f12715316a0cfbfc9a5bf30e1",
+    "CAM.json": "47dfb1b9c17e12ffbd61a732470d63af3817d09bdfa2ed755f00674a2863dfda"
+  }
+}

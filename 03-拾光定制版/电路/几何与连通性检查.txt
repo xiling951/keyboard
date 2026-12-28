@@ -1,0 +1,13 @@
+SG12 rev A | KiUtils re-read + Shapely geometry checks
+Board: 87.2 x 108 mm, 2 layers
+39 footprints | 99 connected pads | 158 holes including vias and slots
+33 nets | 228 trace segments | 24 vias
+PASS  One connected component for every net incl. all associated pads and traces
+PASS  Pin assignment vs Pico header, 16 switches, 16 diodes and 4 A/B/C triplets
+PASS  GPIO constants in shipped firmware vs carrier PCB
+PASS  16 control centers and 6 fastener centers vs mechanical parameters
+PASS  Min spacing different nets, NC pads and NPTH, same layer: 0.282 mm (limit 0.2)
+PASS  Min edge distance including holes: 0.895 mm (limit 0.3)
+PASS  Min drill-to-drill web: 0.465 mm (limit 0.25)
+PASS  Min annular ring, plated drills incl. slots: 0.175 mm (limit 0.15)
+Scope excludes native KiCad DRC, DFM, mask, silk, assembly and electrical tests.

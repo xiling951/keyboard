@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "count": 153,
+    "padCount": 538,
+    "lineCount": 2387,
+    "viaCount": 190
+  },
+  "routes": {
+    "fully_covered_segments": [
+      [
+        "GND",
+        1,
+        0.195,
+        [
+          79.3,
+          31.0
+        ],
+        [
+          80.1,
+          31.0
+        ]
+      ]
+    ],
+    "via_diameter_resolution_mil": 0.1,
+    "planned_lines": 2344,
+    "native_lines": 2387,
+    "width_groups": 178,
+    "max_centerline_error_mm": 2e-07,
+    "coalesced": [],
+    "unequal_groups": 0,
+    "missing_groups": [],
+    "via_count": 190
+  },
+  "checked_pads": 538,
+  "nets": 107,
+  "max_xy_error_mm": 0.001768,
+  "errors": [],
+  "ok": true
+}

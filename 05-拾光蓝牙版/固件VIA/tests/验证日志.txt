@@ -1,0 +1,53 @@
+拾光双模 VIA 试验版  |  构建及离线测试
+无硬件连接、烧录或浏览器授权。尚未实测 Windows 枚举、NVS 掉电保存、BLE、矩阵、电流和灯光。
+
+1. PlatformIO Core 6.2.0  |  pio run -e shiguang_s3
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 4MB Flash
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+RAM:   [==        ]  19.7% (used 64636 bytes from 327680 bytes)
+Flash: [===       ]  30.5% (used 958309 bytes from 3145728 bytes)
+======================== [SUCCESS] Took 137.01 seconds ========================
+PASS - staged sources and platformio.ini checked against the files in this folder
+
+2. Zig 0.13.0  |  C++11 host test against src/via.h and src/profile.h
+PASS - version 10, uptime, 6x4 switch state, four layers, 16 macro slots
+PASS - 1793 distinct supported keycodes round-trip
+PASS - 96 slots, 32 encoder actions, 28-byte batches, invalid ranges and codes
+PASS - stock macro, maximum capacity, ASCII, invalid and partial transactions
+
+3. Node.js  |  tests/test-definition.cjs  |  @the-via/reader 1.14.5
+PASS - VIA V2 source + converted schemas, USB identifiers, 24 positions including all 8 directions
+The schema library prints AJV strict-mode warnings during initialization. Both validators returned true.
+
+4. Node.js  |  tests/test-editor.cjs  |  synthetic DOM and serial device
+PASS - initial UI, defaults, 518-byte binary round trip, input range checks
+PASS - emulated Web Serial HELLO, GET, PUT+GET, STATUS, TEST and disconnect
+
+5. esptool 4.11.0  |  image_info
+esptool.py v4.11.0
+File size: 958672 (bytes)
+Image version: 1
+Entry point: 40377540
+5 segments
+
+Segment 1: len 0x2d87c load 0x3c0b0020 file_offs 0x00000018 [DROM]
+Segment 2: len 0x02774 load 0x3fc970f0 file_offs 0x0002d89c [BYTE_ACCESSIBLE,MEM_INTERNAL,DRAM]
+Segment 3: len 0xa4820 load 0x42000020 file_offs 0x00030018 [IROM]
+Segment 4: len 0x02770 load 0x3fc99864 file_offs 0x000d4840 [BYTE_ACCESSIBLE,MEM_INTERNAL,DRAM]
+Segment 5: len 0x130e8 load 0x40374000 file_offs 0x000d6fb8 [MEM_INTERNAL,IRAM]
+Checksum: c2 (valid)
+Validation Hash: a3f9acd555a38d5d5fe1e47b4bb14737bddbe7688f7acdf309527f11e33c9a5d (valid)
+
+6. Python 3.11.9 + pyelftools 0.33  |  tests/check_binary.py with the S3 build directory
+PASS - ESP32-S3 image IDs, 4MB flash, offsets, NVS, app partition and SHA-256
+PASS - default key tables in app agree with the four editor layers
+PASS - app includes the unnumbered FF60/61 HID descriptor, 32-byte IN/OUT and USB product
+PASS - ELF links the custom TinyUSB callback, VIA protocol handler and poll loop
+PASS - original images match merged offsets and compiled BLE input sizes 8/2/5 bytes
+
+FF308C647A313CBF918C7DEB17FEDBCEBA2AA885CCF5505EC660CDACE6C0B709  shiguang-via-app-0x10000.bin
+16E3CD349AF634A049ACF1CF23410ECF6CA9673DC8E9544CE5D8939185D17F35  shiguang-via-full-0x0.bin

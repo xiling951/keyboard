@@ -1,0 +1,35 @@
+{
+  "layout": "dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a",
+  "Gerber": "db13c511312697c5a911e757752ab360870a1833b16591c7fd87d23e2b3cfef7",
+  "GKO": "810b770f54c1e9abf452186bac7f828a48d5521d2b56384059e4e1c295ca9257",
+  "stencil": "13bc253a3951b85dd5d898cfed5e77cfc2e45bb90b8d8eda3a5f18a16486446a",
+  "drill_count": 296,
+  "via_count": 181,
+  "cast_slots": 16,
+  "profile_vertices": 92,
+  "GTP": 153,
+  "GBP": 313,
+  "file": "SG12L-projectR5-StencilCheck.step",
+  "sha256": "f7fc37d2e134a769595f80877bf535ad1546280c6ee049a72bf4ab03fc5771a0",
+  "instances": 467,
+  "solids": 467,
+  "readback_solids": 467,
+  "bounds": [
+    0.0,
+    -93.8,
+    -1.725,
+    125.7,
+    0.0,
+    0.125
+  ],
+  "extents": [
+    125.7,
+    93.8,
+    1.85
+  ],
+  "volume_mm3": 12180.313305,
+  "volume_relative_error": 4.532870705720651e-12,
+  "invalid_solids": [],
+  "assembly_occurrences": 470,
+  "styles": 29
+}

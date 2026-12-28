@@ -1,0 +1,374 @@
+[
+  {
+    "verified": true,
+    "original": "SG12L-projectR5",
+    "rebuild": "SG12L-projectFlow03",
+    "layout": {
+      "C/placement.json": "f3d36bff18cc98d64f9ac07b0cc19b7f9dd8f076a21a5817b247b42e2d53abf2",
+      "C/layout.json": "dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a",
+      "C/io.json": "2911e428d574fac92a71a5c7f4455e49f3dd368f3dfc821c2a336b2322cb847a"
+    },
+    "layers": {
+      "GBL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      }
+    },
+    "identical_outline": true,
+    "identical_drill_programs": true,
+    "identical_flying_probe": true,
+    "matching_data": [
+      "IPC-D-356A.ipc",
+      "PcbInfo.txt",
+      "Netlist.net",
+      "BOM.tsv",
+      "Placement.tsv"
+    ],
+    "copper_layers": 2,
+    "new_gerber_sha256": "4cfc31abd1da7c058fcb5c54e832b440a6c72bded417155dfd154caaf59d18b9",
+    "original_gerber_sha256": "db13c511312697c5a911e757752ab360870a1833b16591c7fd87d23e2b3cfef7",
+    "native": "JLCEDA Pro 4.1.128.eafc08c8",
+    "readback": {
+      "VIA": 181,
+      "LINE": 2366
+    },
+    "nets": 109,
+    "approved_steps": [
+      "checks",
+      "layout",
+      "make",
+      "draw",
+      "reopen",
+      "illustrate",
+      "review",
+      "docs",
+      "publish"
+    ],
+    "start": "2026-12-27T22:27:50-08:00",
+    "end": "2026-12-27T22:34:02-08:00",
+    "elapsed_including_pauses_s": 372,
+    "successful_calls": 24,
+    "failed_attempts": 0,
+    "can_order": false
+  },
+  {
+    "verified": true,
+    "original": "SG12L-projectG4",
+    "rebuild": "SG12L-projectFlow06",
+    "layout": {
+      "C/placement.json": "f3d36bff18cc98d64f9ac07b0cc19b7f9dd8f076a21a5817b247b42e2d53abf2",
+      "C/layout.json": "dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a",
+      "C/io.json": "2911e428d574fac92a71a5c7f4455e49f3dd368f3dfc821c2a336b2322cb847a"
+    },
+    "layers": {
+      "G1": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "G2": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      }
+    },
+    "identical_outline": true,
+    "identical_drill_programs": true,
+    "identical_flying_probe": true,
+    "matching_data": [
+      "IPC-D-356A.ipc",
+      "PcbInfo.txt",
+      "Netlist.net",
+      "BOM.tsv",
+      "Placement.tsv"
+    ],
+    "copper_layers": 4,
+    "new_gerber_sha256": "4300709077d93c1fbd2787a4f8b075cee9c09a6899decbdde324d62443abc051",
+    "original_gerber_sha256": "caed7f7cec848eb06b56a2de1f0b56b88b75450ac56e18c6f98b7fb909b28718",
+    "native": "JLCEDA Pro 4.1.128.eafc08c8",
+    "readback": {
+      "VIA": 181,
+      "LINE": 2366
+    },
+    "nets": 109,
+    "approved_steps": [
+      "checks",
+      "layout",
+      "make",
+      "draw",
+      "reopen",
+      "illustrate",
+      "review",
+      "docs",
+      "publish"
+    ],
+    "start": "2026-12-27T22:42:56-08:00",
+    "end": "2026-12-27T22:48:14-08:00",
+    "elapsed_including_pauses_s": 318,
+    "successful_calls": 23,
+    "failed_attempts": 0,
+    "can_order": false
+  },
+  {
+    "verified": true,
+    "original": "SG12L-S-projectR5",
+    "rebuild": "SG12L-S-projectFlow07",
+    "layout": {
+      "S/placement.json": "41bc40d985db53539bf73732b3fe6670e25a897618abaf8d0d5bbe1e2b9ed5f9",
+      "S/layout.json": "b6f4ab2912e01d5a5c938172c1d54d3135a2a2ed8478f3e173d50ac0071286cc",
+      "S/io.json": "d1078f9f91ef520de4787f44d37ddddc900fce36a13ecdc3692fa3e57d898bd4"
+    },
+    "layers": {
+      "GBL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      }
+    },
+    "identical_outline": true,
+    "identical_drill_programs": true,
+    "identical_flying_probe": true,
+    "matching_data": [
+      "IPC-D-356A.ipc",
+      "PcbInfo.txt",
+      "Netlist.net",
+      "BOM.tsv",
+      "Placement.tsv"
+    ],
+    "copper_layers": 2,
+    "new_gerber_sha256": "ed87bd81c3caf6e3ce7996381914d62a914fadfd70205627b5fe611dd716e594",
+    "original_gerber_sha256": "d316caf4839cff36f458d2e15c0806f6ce3e06e1b0204a74c05af4caad6f831c",
+    "native": "JLCEDA Pro 4.1.128.eafc08c8",
+    "readback": {
+      "VIA": 190,
+      "LINE": 2387
+    },
+    "nets": 107,
+    "approved_steps": [
+      "checks",
+      "layout",
+      "make",
+      "draw",
+      "reopen",
+      "illustrate",
+      "review",
+      "docs",
+      "publish"
+    ],
+    "start": "2026-12-27T22:47:37-08:00",
+    "end": "2026-12-27T22:52:52-08:00",
+    "elapsed_including_pauses_s": 315,
+    "successful_calls": 23,
+    "failed_attempts": 0,
+    "can_order": false
+  },
+  {
+    "verified": true,
+    "original": "SG12L-S-projectG4",
+    "rebuild": "SG12L-S-projectFlow05",
+    "layout": {
+      "S/placement.json": "41bc40d985db53539bf73732b3fe6670e25a897618abaf8d0d5bbe1e2b9ed5f9",
+      "S/layout.json": "b6f4ab2912e01d5a5c938172c1d54d3135a2a2ed8478f3e173d50ac0071286cc",
+      "S/io.json": "d1078f9f91ef520de4787f44d37ddddc900fce36a13ecdc3692fa3e57d898bd4"
+    },
+    "layers": {
+      "G1": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "G2": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GBS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTL": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTO": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTP": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      },
+      "GTS": {
+        "exact_surface": true,
+        "area_xor_mm2": 0.0,
+        "within_6um": true
+      }
+    },
+    "identical_outline": true,
+    "identical_drill_programs": true,
+    "identical_flying_probe": true,
+    "matching_data": [
+      "IPC-D-356A.ipc",
+      "PcbInfo.txt",
+      "Netlist.net",
+      "BOM.tsv",
+      "Placement.tsv"
+    ],
+    "copper_layers": 4,
+    "new_gerber_sha256": "c6950ede491aaf4dbc0fbdd2f4d6fef388a2fb75145a55606d1d0bb6464fd937",
+    "original_gerber_sha256": "0f0db9907b864afe24ea55711a4e503c6217f94f1fd9368ca0a45cc346472524",
+    "native": "JLCEDA Pro 4.1.128.eafc08c8",
+    "readback": {
+      "VIA": 190,
+      "LINE": 2387
+    },
+    "nets": 107,
+    "approved_steps": [
+      "checks",
+      "layout",
+      "make",
+      "draw",
+      "reopen",
+      "illustrate",
+      "review",
+      "docs",
+      "publish"
+    ],
+    "start": "2026-12-27T22:36:41-08:00",
+    "end": "2026-12-27T22:42:43-08:00",
+    "elapsed_including_pauses_s": 362,
+    "successful_calls": 23,
+    "failed_attempts": 0,
+    "can_order": false
+  }
+]

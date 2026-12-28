@@ -1,0 +1,752 @@
+{
+  "name": "Shiguang L12",
+  "vendorId": "0x5347",
+  "productId": "0x5C12",
+  "firmwareVersion": 65536,
+  "matrix": {
+    "rows": 4,
+    "cols": 4
+  },
+  "keycodes": [
+    "qmk_rgb_matrix_keycodes"
+  ],
+  "layouts": {
+    "keymap": [
+      [
+        {
+          "c": "#cccccc",
+          "a": 0
+        },
+        "0,0",
+        "0,1",
+        "0,2",
+        "0,3",
+        {
+          "x": 0.29,
+          "c": "#aaaaaa"
+        },
+        "3,0\n\n\n\n\n\n\n\n\ne0",
+        {
+          "x": 0.26
+        },
+        "3,1\n\n\n\n\n\n\n\n\ne1"
+      ],
+      [
+        {
+          "c": "#cccccc"
+        },
+        "1,0",
+        "1,1",
+        "1,2",
+        "1,3",
+        {
+          "x": 0.58,
+          "w": 1.68,
+          "h": 1.68,
+          "c": "#aaaaaa"
+        },
+        "3,2\n\n\n\n\n\n\n\n\ne2"
+      ],
+      [
+        {
+          "c": "#cccccc"
+        },
+        "2,0",
+        "2,1",
+        "2,2",
+        {
+          "c": "#777777"
+        },
+        "2,3"
+      ],
+      [
+        {
+          "x": 4.62,
+          "y": 0.35,
+          "w": 1.78,
+          "h": 1.78,
+          "c": "#aaaaaa"
+        },
+        "3,3\n\n\n\n\n\n\n\n\ne3"
+      ]
+    ]
+  },
+  "menus": [
+    {
+      "label": "拾光",
+      "content": [
+        {
+          "label": "灯效",
+          "content": [
+            {
+              "label": "效果",
+              "type": "dropdown",
+              "content": [
+                "sg3_2",
+                3,
+                2
+              ],
+              "options": [
+                "关闭",
+                "常亮",
+                "呼吸",
+                "全板变色",
+                "横向流动",
+                "彩虹旋转",
+                "雨滴",
+                "单键响应",
+                "按键涟漪"
+              ]
+            },
+            {
+              "label": "亮度",
+              "type": "range",
+              "content": [
+                "sg3_1",
+                3,
+                1
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "速度",
+              "type": "range",
+              "content": [
+                "sg3_3",
+                3,
+                3
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "主色",
+              "type": "color",
+              "content": [
+                "sg3_4",
+                3,
+                4
+              ]
+            },
+            {
+              "label": "使用逐灯配色",
+              "type": "toggle",
+              "content": [
+                "sg8_1",
+                8,
+                1
+              ]
+            },
+            {
+              "label": "J4 扩展灯数",
+              "type": "range",
+              "content": [
+                "sg8_2",
+                8,
+                2
+              ],
+              "options": [
+                0,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "label": "旋钮",
+          "content": [
+            {
+              "label": "E1 反向",
+              "type": "toggle",
+              "content": [
+                "sg8_3",
+                8,
+                3
+              ]
+            },
+            {
+              "label": "E2 反向",
+              "type": "toggle",
+              "content": [
+                "sg8_4",
+                8,
+                4
+              ]
+            },
+            {
+              "label": "E3 反向",
+              "type": "toggle",
+              "content": [
+                "sg8_5",
+                8,
+                5
+              ]
+            },
+            {
+              "label": "E4 反向",
+              "type": "toggle",
+              "content": [
+                "sg8_6",
+                8,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "label": "L1 至 L6",
+          "content": [
+            {
+              "label": "L1 颜色",
+              "type": "color",
+              "content": [
+                "sg8_10",
+                8,
+                10
+              ]
+            },
+            {
+              "label": "L1 亮度",
+              "type": "range",
+              "content": [
+                "sg8_34",
+                8,
+                34
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L2 颜色",
+              "type": "color",
+              "content": [
+                "sg8_11",
+                8,
+                11
+              ]
+            },
+            {
+              "label": "L2 亮度",
+              "type": "range",
+              "content": [
+                "sg8_35",
+                8,
+                35
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L3 颜色",
+              "type": "color",
+              "content": [
+                "sg8_12",
+                8,
+                12
+              ]
+            },
+            {
+              "label": "L3 亮度",
+              "type": "range",
+              "content": [
+                "sg8_36",
+                8,
+                36
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L4 颜色",
+              "type": "color",
+              "content": [
+                "sg8_13",
+                8,
+                13
+              ]
+            },
+            {
+              "label": "L4 亮度",
+              "type": "range",
+              "content": [
+                "sg8_37",
+                8,
+                37
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L5 颜色",
+              "type": "color",
+              "content": [
+                "sg8_14",
+                8,
+                14
+              ]
+            },
+            {
+              "label": "L5 亮度",
+              "type": "range",
+              "content": [
+                "sg8_38",
+                8,
+                38
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L6 颜色",
+              "type": "color",
+              "content": [
+                "sg8_15",
+                8,
+                15
+              ]
+            },
+            {
+              "label": "L6 亮度",
+              "type": "range",
+              "content": [
+                "sg8_39",
+                8,
+                39
+              ],
+              "options": [
+                0,
+                255
+              ]
+            }
+          ]
+        },
+        {
+          "label": "L7 至 L12",
+          "content": [
+            {
+              "label": "L7 颜色",
+              "type": "color",
+              "content": [
+                "sg8_16",
+                8,
+                16
+              ]
+            },
+            {
+              "label": "L7 亮度",
+              "type": "range",
+              "content": [
+                "sg8_40",
+                8,
+                40
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L8 颜色",
+              "type": "color",
+              "content": [
+                "sg8_17",
+                8,
+                17
+              ]
+            },
+            {
+              "label": "L8 亮度",
+              "type": "range",
+              "content": [
+                "sg8_41",
+                8,
+                41
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L9 颜色",
+              "type": "color",
+              "content": [
+                "sg8_18",
+                8,
+                18
+              ]
+            },
+            {
+              "label": "L9 亮度",
+              "type": "range",
+              "content": [
+                "sg8_42",
+                8,
+                42
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L10 颜色",
+              "type": "color",
+              "content": [
+                "sg8_19",
+                8,
+                19
+              ]
+            },
+            {
+              "label": "L10 亮度",
+              "type": "range",
+              "content": [
+                "sg8_43",
+                8,
+                43
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L11 颜色",
+              "type": "color",
+              "content": [
+                "sg8_20",
+                8,
+                20
+              ]
+            },
+            {
+              "label": "L11 亮度",
+              "type": "range",
+              "content": [
+                "sg8_44",
+                8,
+                44
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L12 颜色",
+              "type": "color",
+              "content": [
+                "sg8_21",
+                8,
+                21
+              ]
+            },
+            {
+              "label": "L12 亮度",
+              "type": "range",
+              "content": [
+                "sg8_45",
+                8,
+                45
+              ],
+              "options": [
+                0,
+                255
+              ]
+            }
+          ]
+        },
+        {
+          "label": "L13 至 L18",
+          "content": [
+            {
+              "label": "L13 颜色",
+              "type": "color",
+              "content": [
+                "sg8_22",
+                8,
+                22
+              ]
+            },
+            {
+              "label": "L13 亮度",
+              "type": "range",
+              "content": [
+                "sg8_46",
+                8,
+                46
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L14 颜色",
+              "type": "color",
+              "content": [
+                "sg8_23",
+                8,
+                23
+              ]
+            },
+            {
+              "label": "L14 亮度",
+              "type": "range",
+              "content": [
+                "sg8_47",
+                8,
+                47
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L15 颜色",
+              "type": "color",
+              "content": [
+                "sg8_24",
+                8,
+                24
+              ]
+            },
+            {
+              "label": "L15 亮度",
+              "type": "range",
+              "content": [
+                "sg8_48",
+                8,
+                48
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L16 颜色",
+              "type": "color",
+              "content": [
+                "sg8_25",
+                8,
+                25
+              ]
+            },
+            {
+              "label": "L16 亮度",
+              "type": "range",
+              "content": [
+                "sg8_49",
+                8,
+                49
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L17 颜色",
+              "type": "color",
+              "content": [
+                "sg8_26",
+                8,
+                26
+              ]
+            },
+            {
+              "label": "L17 亮度",
+              "type": "range",
+              "content": [
+                "sg8_50",
+                8,
+                50
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L18 颜色",
+              "type": "color",
+              "content": [
+                "sg8_27",
+                8,
+                27
+              ]
+            },
+            {
+              "label": "L18 亮度",
+              "type": "range",
+              "content": [
+                "sg8_51",
+                8,
+                51
+              ],
+              "options": [
+                0,
+                255
+              ]
+            }
+          ]
+        },
+        {
+          "label": "L19 至 L24",
+          "content": [
+            {
+              "label": "L19 颜色",
+              "type": "color",
+              "content": [
+                "sg8_28",
+                8,
+                28
+              ]
+            },
+            {
+              "label": "L19 亮度",
+              "type": "range",
+              "content": [
+                "sg8_52",
+                8,
+                52
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L20 颜色",
+              "type": "color",
+              "content": [
+                "sg8_29",
+                8,
+                29
+              ]
+            },
+            {
+              "label": "L20 亮度",
+              "type": "range",
+              "content": [
+                "sg8_53",
+                8,
+                53
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L21 颜色",
+              "type": "color",
+              "content": [
+                "sg8_30",
+                8,
+                30
+              ]
+            },
+            {
+              "label": "L21 亮度",
+              "type": "range",
+              "content": [
+                "sg8_54",
+                8,
+                54
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L22 颜色",
+              "type": "color",
+              "content": [
+                "sg8_31",
+                8,
+                31
+              ]
+            },
+            {
+              "label": "L22 亮度",
+              "type": "range",
+              "content": [
+                "sg8_55",
+                8,
+                55
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L23 颜色",
+              "type": "color",
+              "content": [
+                "sg8_32",
+                8,
+                32
+              ]
+            },
+            {
+              "label": "L23 亮度",
+              "type": "range",
+              "content": [
+                "sg8_56",
+                8,
+                56
+              ],
+              "options": [
+                0,
+                255
+              ]
+            },
+            {
+              "label": "L24 颜色",
+              "type": "color",
+              "content": [
+                "sg8_33",
+                8,
+                33
+              ]
+            },
+            {
+              "label": "L24 亮度",
+              "type": "range",
+              "content": [
+                "sg8_57",
+                8,
+                57
+              ],
+              "options": [
+                0,
+                255
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

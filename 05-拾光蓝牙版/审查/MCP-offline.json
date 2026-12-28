@@ -1,0 +1,17 @@
+{
+  "server": "SG12B-JLCEDA-Standard",
+  "protocol": "2025-11-25",
+  "sha256": "a942e0fe54d061a8933ffa7cd4eb489d86f4e03535e98a75b3fbf7221cee03bc",
+  "objects": {
+    "TRACK": 1169,
+    "TEXT": 6,
+    "HOLE": 6,
+    "LIB": 82,
+    "VIA": 149
+  },
+  "pads": 257,
+  "primitives": 1412,
+  "mode": "offline",
+  "phase": "staged",
+  "file": "SG12B-Offline.js"
+}

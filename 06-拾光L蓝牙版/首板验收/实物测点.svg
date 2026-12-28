@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1510" viewBox="0 0 1480 1510">
+<style>text{font-family:"Microsoft YaHei",sans-serif}</style>
+<rect x="0" y="0" width="1480" height="1510" fill="#f4f3ed" rx="0"/>
+<rect x="0" y="0" width="1480" height="126" fill="#133e36" rx="0"/>
+<text x="48" y="56" font-size="37" font-weight="700" text-anchor="start" fill="white">拾光 L12  /  首板测点</text>
+<text x="48" y="98" font-size="21" font-weight="500" text-anchor="start" fill="#d0eadd">C / S 两版、R5 / G4 共用。J1 朝上，沿竖轴左右翻板看背面。只标测点，按实物丝印再次确认。</text>
+<rect x="901" y="44" width="20" height="20" fill="#ffcc77" rx="4"/>
+<text x="931" y="62" font-size="18" font-weight="500" text-anchor="start" fill="white">测量端</text>
+<rect x="1068" y="44" width="20" height="20" fill="#d1eee4" rx="4"/>
+<text x="1098" y="62" font-size="18" font-weight="500" text-anchor="start" fill="white">GND</text>
+<rect x="1235" y="44" width="20" height="20" fill="#ff9c8c" rx="4"/>
+<text x="1265" y="62" font-size="18" font-weight="500" text-anchor="start" fill="white">启动 / 信号</text>
+<rect x="40" y="151" width="690" height="798" fill="white" rx="18"/>
+<text x="65" y="199" font-size="24" font-weight="700" text-anchor="start" fill="#133e36">顶面 · 面向按键</text>
+<rect x="83" y="241" width="604" height="668" fill="#0e6656" rx="12"/>
+<rect x="371.89" y="232" width="84" height="32" fill="#e4e8e3" rx="4"/>
+<text x="413.89" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#133e36">J1 ↑</text>
+<rect x="364.30199999999996" y="318.924" width="10.9296" height="13.5608" fill="#ffcc77" rx="2"/>
+<rect x="383.7324" y="318.924" width="10.9296" height="13.5608" fill="#d1eee4" rx="2"/>
+<rect x="566.0948" y="616.1484" width="27.5264" height="12.751199999999999" fill="#ffcc77" rx="2"/>
+<rect x="566.0948" y="646.5084" width="27.5264" height="12.751199999999999" fill="#d1eee4" rx="2"/>
+<rect x="578.9472" y="554.6188" width="10.9296" height="13.5608" fill="#ffcc77" rx="2"/>
+<rect x="559.5168000000001" y="554.6188" width="10.9296" height="13.5608" fill="#d1eee4" rx="2"/>
+<rect x="593.9753999999999" y="531.7982" width="9.613999999999999" height="9.0068" fill="#ffcc77" rx="2"/>
+<rect x="593.9753999999999" y="548.5973999999999" width="9.613999999999999" height="9.0068" fill="#d1eee4" rx="2"/>
+<text x="379.4819999999999" y="369.70439999999996" font-size="22" font-weight="700" text-anchor="middle" fill="white">C16.1  VBUS</text>
+<text x="379.4819999999999" y="396.70439999999996" font-size="18" font-weight="500" text-anchor="middle" fill="#d1eee4">左测右地</text>
+<text x="563.7823999999999" y="525.3720000000001" font-size="20" font-weight="500" text-anchor="end" fill="white">C21.1  U6 输入    上测下地</text>
+<text x="537.6967999999999" y="568.3992" font-size="20" font-weight="500" text-anchor="end" fill="white">C22.1  TYPE5    右测左地</text>
+<text x="544.858" y="643.704" font-size="20" font-weight="500" text-anchor="end" fill="white">C19.1  PORT5    上测下地</text>
+<text x="112" y="747.0" font-size="21" font-weight="500" text-anchor="start" fill="white">电容编号以 PCB 位号为准。</text>
+<text x="112" y="787.4799999999999" font-size="19" font-weight="500" text-anchor="start" fill="#d1eee4">C16、C19、C21、C22 的第 2 脚均为地。</text>
+<text x="112" y="827.9599999999999" font-size="19" font-weight="500" text-anchor="start" fill="#d1eee4">U4、U5 后的电压须分别测量。</text>
+<rect x="749" y="151" width="690" height="798" fill="white" rx="18"/>
+<text x="774" y="199" font-size="24" font-weight="700" text-anchor="start" fill="#133e36">背面 · 面向器件，左右已翻转</text>
+<rect x="792" y="241" width="604" height="668" fill="#0e6656" rx="12"/>
+<rect x="1015.1099999999999" y="232" width="84" height="32" fill="#e4e8e3" rx="4"/>
+<text x="1057.11" y="255" font-size="18" font-weight="700" text-anchor="middle" fill="#133e36">J1 ↑</text>
+<rect x="1038.4386" y="392.34459999999996" width="9.0068" height="9.613999999999999" fill="#ffcc77" rx="2"/>
+<rect x="1055.2377999999999" y="392.34459999999996" width="9.0068" height="9.613999999999999" fill="#d1eee4" rx="2"/>
+<rect x="1268.3649999999998" y="427.6634" width="9.0068" height="9.613999999999999" fill="#ffcc77" rx="2"/>
+<rect x="1285.1642" y="427.6634" width="9.0068" height="9.613999999999999" fill="#d1eee4" rx="2"/>
+<rect x="1024.0176" y="399.7828" width="10.9296" height="13.5608" fill="#ffcc77" rx="2"/>
+<rect x="1004.5871999999999" y="399.7828" width="10.9296" height="13.5608" fill="#d1eee4" rx="2"/>
+<rect x="1050.7849999999999" y="408.43539999999996" width="9.0068" height="9.613999999999999" fill="#ffcc77" rx="2"/>
+<rect x="1067.5842" y="408.43539999999996" width="9.0068" height="9.613999999999999" fill="#d1eee4" rx="2"/>
+<rect x="1146.8744" y="726.9624" width="10.9296" height="13.5608" fill="#ffcc77" rx="2"/>
+<rect x="1127.444" y="726.9624" width="10.9296" height="13.5608" fill="#d1eee4" rx="2"/>
+<rect x="1215.5892" y="639.1207999999999" width="11.9416" height="15.382399999999999" fill="#ffcc77" rx="2"/>
+<text x="1221.56" y="650.8119999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="1230.7692" y="639.1207999999999" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="1236.74" y="650.8119999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="1245.9492" y="639.1207999999999" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="1251.92" y="650.8119999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">3</text>
+<rect x="1261.1291999999999" y="639.1207999999999" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="1267.1" y="650.8119999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">4</text>
+<rect x="1276.3092" y="639.1207999999999" width="11.9416" height="15.382399999999999" fill="#d1eee4" rx="2"/>
+<text x="1282.28" y="650.8119999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">5</text>
+<rect x="1262.6471999999999" y="664.9268" width="11.9416" height="15.382399999999999" fill="#ffcc77" rx="2"/>
+<text x="1268.618" y="676.6179999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="1277.8272" y="664.9268" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="1283.798" y="676.6179999999999" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="923.6272" y="867.8328" width="11.9416" height="15.382399999999999" fill="#d1eee4" rx="2"/>
+<text x="929.5980000000001" y="879.524" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="938.8072" y="867.8328" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="944.778" y="879.524" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="953.9872" y="867.8328" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="959.9580000000001" y="879.524" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">3</text>
+<rect x="969.1672" y="867.8328" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="975.138" y="879.524" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">4</text>
+<rect x="984.3471999999999" y="867.8328" width="11.9416" height="15.382399999999999" fill="#ff9c8c" rx="2"/>
+<text x="990.318" y="879.524" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">5</text>
+<rect x="999.5272" y="867.8328" width="11.9416" height="15.382399999999999" fill="#ffcc77" rx="2"/>
+<text x="1005.498" y="879.524" font-size="11" font-weight="700" text-anchor="middle" fill="#133e36">6</text>
+<rect x="1091.8216000000002" y="339.9736" width="10.12" height="10.12" fill="#ff9c8c" rx="2"/>
+<text x="1118.8816000000002" y="351.0336" font-size="17" font-weight="500" text-anchor="start" fill="white">TP5.1  故障输出</text>
+<line x1="1042.942" y1="390.1516" x2="1042.942" y2="370.536" stroke="#ffcc77" stroke-width="1.5"/>
+<text x="1036.942" y="366.488" font-size="16" font-weight="500" text-anchor="end" fill="white">C11.1</text>
+<text x="1277.8683999999998" y="412.02799999999996" font-size="16" font-weight="500" text-anchor="middle" fill="white">C25.1</text>
+<text x="989.7672" y="412.5632" font-size="18" font-weight="500" text-anchor="end" fill="white">C12.1  V5</text>
+<text x="1089.688" y="419.2424" font-size="18" font-weight="500" text-anchor="start" fill="white">C10.1  H33</text>
+<text x="830" y="479.832" font-size="18" font-weight="500" text-anchor="start" fill="#d1eee4">C12、C13 右测左地，C10、C11、C25 左测右地</text>
+<text x="830" y="546.624" font-size="18" font-weight="500" text-anchor="start" fill="white">TP1   1 电压参考  ·  2 数据  ·  3 时钟  ·  4 复位  ·  5 地</text>
+<text x="830" y="586.092" font-size="18" font-weight="500" text-anchor="start" fill="white">TP2   1 本板 V33  ·  2 BOOT</text>
+<text x="1199.92" y="652.8119999999999" font-size="18" font-weight="500" text-anchor="end" fill="white">TP1   SWD</text>
+<text x="1249.208" y="679.6179999999999" font-size="18" font-weight="500" text-anchor="end" fill="white">TP2   DFU</text>
+<text x="1171.624" y="740.7428" font-size="19" font-weight="500" text-anchor="start" fill="white">C13.1   V33</text>
+<text x="830" y="797.5999999999999" font-size="18" font-weight="500" text-anchor="start" fill="white">TP4   1 地  ·  2 RX0  ·  3 TX0  ·  4 EN  ·  5 IO9  ·  6 V33</text>
+<text x="830" y="836.0559999999999" font-size="18" font-weight="500" text-anchor="start" fill="#d1eee4">下载时只操作 1、4、5 脚，严禁跨接 5 和 6。</text>
+<text x="1031.548" y="881.524" font-size="18" font-weight="500" text-anchor="start" fill="white">TP4   C3</text>
+<rect x="40" y="966" width="690" height="372" fill="white" rx="18"/>
+<text x="66" y="1003" font-size="22" font-weight="700" text-anchor="start" fill="#133e36">局部 A  /  顶面 · 下行 USB-C</text>
+<text x="66" y="1034" font-size="17" font-weight="500" text-anchor="start" fill="#536c65">C21 靠近 U6 输入。先关机固定探头，勿在 U6 的细脚之间滑动。</text>
+<rect x="63" y="1051" width="644" height="266" fill="#0e6656" rx="10"/>
+<rect x="456.7749999999997" y="1132.475" width="42.75" height="40.05" fill="#ffcc77" rx="4"/>
+<text x="478.1" y="1158.5" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="456.7749999999997" y="1207.175" width="42.75" height="40.05" fill="#d1eee4" rx="4"/>
+<text x="478.1" y="1233.2" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="389.9499999999996" y="1233.95" width="48.6" height="60.300000000000004" fill="#ffcc77" rx="4"/>
+<text x="414.2" y="1270.1" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="303.5500000000002" y="1233.95" width="48.6" height="60.300000000000004" fill="#d1eee4" rx="4"/>
+<text x="327.9" y="1270.1" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="416.5000000000001" y="1198.625" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="416.5000000000001" y="1176.125" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="416.5000000000001" y="1153.625" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="416.5000000000001" y="1131.125" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="416.5000000000001" y="1108.625" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="416.5000000000001" y="1086.125" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="330.9999999999999" y="1086.125" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="330.9999999999999" y="1108.625" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="330.9999999999999" y="1131.125" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="330.9999999999999" y="1153.625" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="330.9999999999999" y="1176.125" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="330.9999999999999" y="1198.625" width="22.5" height="11.25" fill="#518e82" rx="1"/>
+<rect x="362.5" y="1088.375" width="45" height="119.25" fill="#518e82" rx="1"/>
+<text x="385.0" y="1154.0" font-size="15" font-weight="700" text-anchor="middle" fill="white">U6</text>
+<line x1="503.5249999999997" y1="1152.5" x2="538.1499999999996" y2="1152.5" stroke="#ffcc77" stroke-width="2"/>
+<text x="545.1499999999996" y="1158.5" font-size="18" font-weight="700" text-anchor="start" fill="white">C21.1  PORT5</text>
+<line x1="442.5499999999996" y1="1264.1000000000001" x2="486.2499999999996" y2="1264.1000000000001" stroke="#ffcc77" stroke-width="2"/>
+<text x="493.2499999999996" y="1270.1000000000001" font-size="18" font-weight="700" text-anchor="start" fill="white">C22.1  TYPE5</text>
+<text x="86" y="1090" font-size="16" font-weight="500" text-anchor="start" fill="#d1eee4">J1 朝上 ↑</text>
+<text x="86" y="1147" font-size="18" font-weight="500" text-anchor="start" fill="white">C21 量上端</text>
+<text x="86" y="1186" font-size="18" font-weight="500" text-anchor="start" fill="white">C22 量右端</text>
+<rect x="749" y="966" width="690" height="372" fill="white" rx="18"/>
+<text x="775" y="1003" font-size="22" font-weight="700" text-anchor="start" fill="#133e36">局部 B  /  背面 · Hub 供电</text>
+<text x="775" y="1034" font-size="17" font-weight="500" text-anchor="start" fill="#536c65">C11、C12 在同一电源网上，C10 是独立的 H33。背面图已左右翻转。</text>
+<rect x="772" y="1051" width="644" height="266" fill="#0e6656" rx="10"/>
+<rect x="1081.5049999999994" y="1094.2450000000001" width="45.39" height="48.449999999999996" fill="#ffcc77" rx="4"/>
+<text x="1104.2" y="1124.5" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="1166.165" y="1094.2450000000001" width="45.39" height="48.449999999999996" fill="#d1eee4" rx="4"/>
+<text x="1188.9" y="1124.5" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="1008.8299999999995" y="1131.7299999999998" width="55.080000000000005" height="68.34" fill="#ffcc77" rx="4"/>
+<text x="1036.4" y="1171.9" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="910.9099999999994" y="1131.7299999999998" width="55.080000000000005" height="68.34" fill="#d1eee4" rx="4"/>
+<text x="938.4" y="1171.9" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<rect x="1143.7249999999995" y="1175.335" width="45.39" height="48.449999999999996" fill="#ffcc77" rx="4"/>
+<text x="1166.4" y="1205.6" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">1</text>
+<rect x="1228.385" y="1175.335" width="45.39" height="48.449999999999996" fill="#d1eee4" rx="4"/>
+<text x="1251.1" y="1205.6" font-size="16" font-weight="700" text-anchor="middle" fill="#133e36">2</text>
+<line x1="1104.1999999999994" y1="1090.2450000000001" x2="1104.1999999999994" y2="1091" stroke="#ffcc77" stroke-width="2"/>
+<text x="1104.1999999999994" y="1084" font-size="17" font-weight="700" text-anchor="middle" fill="white">C11.1  V5</text>
+<line x1="1036.3699999999994" y1="1204.07" x2="1036.3699999999994" y2="1260" stroke="#ffcc77" stroke-width="2"/>
+<text x="1036.3699999999994" y="1285" font-size="17" font-weight="700" text-anchor="middle" fill="white">C12.1  V5</text>
+<line x1="1166.4199999999994" y1="1227.7849999999999" x2="1166.4199999999994" y2="1260" stroke="#ffcc77" stroke-width="2"/>
+<text x="1166.4199999999994" y="1285" font-size="17" font-weight="700" text-anchor="middle" fill="white">C10.1  H33</text>
+<text x="793" y="1082" font-size="16" font-weight="500" text-anchor="start" fill="#d1eee4">J1 朝上 ↑</text>
+<text x="53" y="1390" font-size="23" font-weight="700" text-anchor="start" fill="#b64027">探头先断电接地。查短路用断电电阻档，通电测压用直流电压档。严禁把电流表并接在电源两端。</text>
+<text x="53" y="1435" font-size="20" font-weight="500" text-anchor="start" fill="#133e36">两面图只示意相对位置，不按 1∶1 打印，不作为焊盘或板框图。顶视坐标和焊盘尺寸见实物测点.csv。</text>
+<text x="53" y="1472" font-size="20" font-weight="500" text-anchor="start" fill="#133e36">J1 单独供电。TP4.6 仅量测，TP1.1 仅作参考，禁止从调试器向板上电源回灌。</text>
+</svg>

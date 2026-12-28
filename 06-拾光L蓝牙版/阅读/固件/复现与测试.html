@@ -1,0 +1,218 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现固件、检查镜像和定位问题</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../工程入口.html">工程入口</a><a href="../../下单审查.html">下单审查</a><a href="../../下单审查.pdf">四页审查单 PDF</a><a href="../../固件/复现与测试.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>复现固件、检查镜像和定位问题</h1>
+<p>所有命令都以本目录为起点。编译和离线检查不访问设备。实际烧录请另阅 <a href="README.html">使用与烧录说明</a>。建议在新的英文短路径中复制整份固件源码后构建，保持 <code>qmk</code> 和 <code>ble</code> 同级。以下假设已安装相应工具和依赖。</p>
+<h2>U1 · QMK</h2>
+<p>使用 <a href="https://github.com/qmk/qmk_firmware/tree/75a037d2f0f9c54bad8e2f68ae82134559c92f22">QMK 0.29.0</a>。依赖版本采用该提交锁定的子模块。交付目录只包含本机型的源文件，未修改上游文件。推荐在配好 <a href="https://docs.qmk.fm/newbs_getting_started">QMK 编译环境</a> 的终端运行。</p>
+<pre><code class="language-bash">git clone --branch 0.29.0 --depth 1 --recurse-submodules --shallow-submodules https://github.com/qmk/qmk_firmware.git qmk_firmware
+git -C qmk_firmware rev-parse HEAD
+mkdir -p qmk_firmware/keyboards/shiguang
+cp -R qmk/keyboards/shiguang/sg12l qmk_firmware/keyboards/shiguang/
+cd qmk_firmware
+make shiguang/sg12l:via DFU_SUFFIX_ARGS=
+arm-none-eabi-size -A .build/shiguang_sg12l_via.elf
+arm-none-eabi-objcopy -O binary .build/shiguang_sg12l_via.elf shiguang-raw.bin
+cd ..
+</code></pre>
+<p>本次在 Windows 用 xPack Arm GNU 13.3.1、独立 QMK 构建目录和脚本固定了链接脚本路径。若 MSYS 对路径的转换导致 <code>/STM32F072xB.ld</code> 被当成驱动器根路径，可在 qmk_firmware 根目录改用本次实际执行的内层目标。先检查当前提交和子模块，再运行下列命令。</p>
+<pre><code class="language-bash">QMK_VERSION=0.29.0 make -r -R -f builddefs/build_keyboard.mk KEYBOARD=shiguang/sg12l KEYMAP=via LDSCRIPT=lib/chibios/os/common/startup/ARMCMx/compilers/GCC/ld/STM32F072xB.ld DFU_SUFFIX_ARGS= -j8 COLOR=false SILENT=false SKIP_GIT=yes
+</code></pre>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>源</th>
+<th>本次提交</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>qmk_firmware</td>
+<td><code>75a037d2f0f9c54bad8e2f68ae82134559c92f22</code></td>
+</tr>
+<tr>
+<td>ChibiOS</td>
+<td><code>8bd61b804303f1614d574546c2dd735eeabb09f5</code></td>
+</tr>
+<tr>
+<td>ChibiOS-Contrib</td>
+<td><code>3ac181e4ca5cafddaf8b472baa1d09c2b24c77b6</code></td>
+</tr>
+<tr>
+<td>printf</td>
+<td><code>c2e3b4e10d281e7f0f694d3ecbd9f320977288cc</code></td>
+</tr>
+<tr>
+<td>LUFA</td>
+<td><code>549b97320d515bfca2f95c145a67bd13be968faa</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>DFU_SUFFIX_ARGS=</code> 交付裸二进制，适合用 CubeProgrammer 指定起址写入。首轮构建缺少 LUFA，补齐子模块后链接脚本路径又受 MSYS 转换影响。最终显式选取 ChibiOS 自带的 F072xB 链接脚本。默认打包会调用本环境未安装的 dfu-suffix，本项目明确关闭附加后缀，重新生成并用 objcopy 独立对比所得文件。最终 make 返回 0。</p>
+<p>本次文件长度 <strong>46,664 字节</strong>，包含对齐填充。Flash 为 128 KiB，末尾 <code>0x0801F000–0x0801FFFF</code> 的 4096 字节保留给 QMK 磨损均衡，提供 2048 字节逻辑 EEPROM。键表、旋转表、灯光和元数据之外有 1735 字节共享宏区。静态 RAM 和预留栈共占 10,744 字节含对齐，其中中断栈 1024、进程栈 2048、.data 1484、.bss 6184，堆预留 5640。堆预留量不表示已测得运行栈峰值。重编译后仍需确认固件没有跨进 EEPROM。</p>
+<h2>U3 · ESP32-C3</h2>
+<p>实测构建用 PlatformIO Core 6.2.0、espressif32 7.0.1、Arduino-ESP32 2.0.17、ESP-IDF 4.4.8、GCC RISC-V 8.4.0 和 esptool 4.11.0。选择 devkitm-1 作为同芯片构建模板，实际硬件为 WROOM-02-N4，4 MB、DIO 80 MHz、CPU 80 MHz、huge_app.csv。蓝牙依赖为 <a href="https://github.com/h2zero/NimBLE-Arduino/releases/tag/2.4.0">NimBLE-Arduino 2.4.0</a>，<code>ble/prepare.py</code> 按 SHA-256 核验上游 ZIP，也接受本地同一 ZIP 路径作为参数。</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install &quot;platformio==6.2.0&quot; &quot;pyelftools==0.33&quot;
+$env:PLATFORMIO_CORE_DIR = Join-Path $PWD &quot;.pio-core&quot;
+.\.venv\Scripts\python.exe ble/prepare.py
+.\.venv\Scripts\python.exe -m platformio run --project-dir ble
+.\.venv\Scripts\python.exe ble/merge.py
+</code></pre>
+<p>如果 esptool 包提示缺少 Python 依赖，在同一虚拟环境中安装对应的 esptool 4.x 依赖即可。自行选择已有 Python 环境时无需改系统 PATH。构建脚本不会自动上传。</p>
+<p>输出在 <code>ble/.pio/build/sg12l_c3/</code>。引导程序写在 0，分区表位于 <code>0x8000</code>，NVS 从 <code>0x9000</code> 开始，boot_app0 位于 <code>0xE000</code>，应用在 <code>0x10000</code>。本次 PlatformIO 报告静态 RAM 23,828 / 327,680 字节，计入占用的 Flash 492,694 / 3,145,728 字节。应用镜像含段、填充和校验信息共 515,712 字节，full 共 581,248 字节。运行时蓝牙栈还要动态分配内存。</p>
+<p>编译日期、目录、工具版本及 SDK 元数据可能改变镜像摘要。请以交付的 SHA-256 确认原文件是否损坏。自行编译时先在副本里用新镜像替换 <code>bin</code> 下的对应文件，再运行下面的结构检查。</p>
+<h3>三条绑定和一条活动连接</h3>
+<p><a href="../../固件/ble/platformio.ini">本机参数</a>指定同一时间只连接一台主机，预留三台主机的绑定资料。单独调大绑定数不足以保证订阅恢复。下表按固定工具链中 ESP32-C3 的 ELF 符号核查静态容量。每组已绑定主机有 4 个 HID 输入报告，另可能启用电量通知与 Service Changed 指示。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>全局表</th>
+<th>初始值</th>
+<th>本版</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CCCD，主机订阅项</td>
+<td>8 项，128 B</td>
+<td>18 项，288 B</td>
+<td>每台最多 6 项，三台共 18 项</td>
+</tr>
+<tr>
+<td>CSFC，主机支持的功能</td>
+<td>1 项，8 B</td>
+<td>3 项，24 B</td>
+<td>每台保存一项</td>
+</tr>
+<tr>
+<td>本端和对端绑定表</td>
+<td>各 3 项，各 264 B</td>
+<td>各 3 项，各 264 B</td>
+<td>保持原容量</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/h2zero/NimBLE-Arduino/blob/2.4.0/src/nimconfig.h#L233-L239">NimBLE-Arduino 2.4.0 的默认值</a>与 <a href="https://github.com/h2zero/NimBLE-Arduino/blob/2.4.0/src/nimble/esp_port/port/include/esp_nimble_cfg.h#L989-L995">ESP 端参数</a>使 CSFC 默认跟随同时连接数。<a href="https://github.com/h2zero/NimBLE-Arduino/blob/2.4.0/src/nimble/nimble/host/src/ble_gatts.c#L2409-L2465">绑定建立过程</a>会存储 CSFC 和已开启的 CCCD。若这些表满，<a href="https://github.com/h2zero/NimBLE-Arduino/blob/2.4.0/src/nimble/nimble/host/src/ble_store_util.c#L347-L362">默认溢出处理</a>可能移除另一台设备的旧绑定。为此在编译时调整两个上限，并核对实际链接出的数组。容量校验无法证明无线重连与非易失存储在实板上成功。</p>
+<p><a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/hogp-v1-1_1755558551/HOGP_v1.1/out/en/index-en.html">HOGP 1.1 第 3.2 节</a>要求保留电量服务。<a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/BAS_v1.1/out/en/index-en.html">BAS 1.1 第 3.1.1 节</a>建议没有电池时将电量置零。初始化时写入一字节零值，不主动发送通知。键盘灯输出报告也初始化为一字节零值。此处只核对这两项行为，未做蓝牙认证。</p>
+<h2>不接硬件能检查什么</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>检查目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python tests/check_firmware.py</code></td>
+<td>用标准库解析三个交付镜像，检查 ARM 向量、USB 接口与功耗字段、VIA 表、C3 启动分区、固件摘要和蓝牙报告位数</td>
+</tr>
+<tr>
+<td><code>python tests/check_firmware.py --elf qmk_firmware/.build/shiguang_sg12l_via.elf</code></td>
+<td>需 pyelftools。将<strong>同一次构建</strong>的 ARM ELF 加载段和裸镜像逐字节对比，并核对强符号、DMA 缓冲、宏池和 STOP 中 WFI 指令</td>
+</tr>
+<tr>
+<td><code>python tests/check_firmware.py --ble-elf ble/.pio/build/sg12l_c3/firmware.elf</code></td>
+<td>需 pyelftools。用应用镜像 0xB0 处的摘要确认 C3 ELF 与 bin 来自同次构建，核实订阅、功能和绑定表的实际字节数</td>
+</tr>
+<tr>
+<td><code>python tests/check_firmware.py --io ../电路/C/io.json ../电路/S/io.json</code></td>
+<td>再检查两版主控 GPIO 与实际编入二进制的 24 灯顺序。也可与 --elf 合用</td>
+</tr>
+<tr>
+<td><code>python tests/check_board.py ../电路/C/placement.json ../电路/S/placement.json</code></td>
+<td>独立读回器件焊盘、引脚和局部坐标，无须执行板级设计代码。只代表引脚与封装核对，不覆盖布线和生产文件</td>
+</tr>
+<tr>
+<td><code>python tests/power.py</code></td>
+<td>复算电流、延时和 PWM 整数分频，含限流折返的简化敏感性分析。实际电容、温度和负载会改变结果</td>
+</tr>
+<tr>
+<td><code>python tests/rail_paths.py ../电路/C/layout.json ../电路/S/layout.json</code></td>
+<td>需 Shapely 2，本次为 2.1.2。按导线和焊盘的几何接触复核主要正电源路径、U3 与 U6 底部焊盘接地、天线开口和布线后的位号/焊盘一致性，按 35 µm 铜厚粗算直流电阻</td>
+</tr>
+<tr>
+<td><code>python tests/run_host.py zig</code></td>
+<td>使用 Zig 0.13.0 作为主机 C/C++ 编译器。把交付的实际键盘和 C3 源码与模拟 GPIO、时钟、NimBLE 回调、串口、EEPROM 组合后运行断言</td>
+</tr>
+<tr>
+<td><code>python tests/repro_macro.py qmk_firmware stage zig cc</code></td>
+<td>对固定版本上游 QMK 原始宏选择代码做最小复现，stage 是测试临时输出目录。期望看到 REPRODUCED</td>
+</tr>
+<tr>
+<td><code>npm install --no-save --ignore-scripts @the-via/reader@1.14.5</code> 后 <code>node tests/via.cjs</code></td>
+<td>验证 VIA V3 定义及转换后结构，含 16 物理键、4 个原生编码器 ID 和 58 项控件</td>
+</tr>
+<tr>
+<td><code>node tests/layout.cjs via-app stage</code></td>
+<td>使用受信任的 <a href="https://github.com/the-via/app/tree/f97a673828a4b0fbd24b716b9b8724bbd4cb38bc">VIA 应用源码</a> 放在 via-app 目录，事先建立 stage。Node.js 24.13.0 读取该应用原本的协议 12 键码表、解析函数和宏序列化函数，生成三个布局的解析结果</td>
+</tr>
+<tr>
+<td><code>python tests/render_map.py</code></td>
+<td>用 Python 标准库从初始布局生成 <a href="../../固件/VIA/四层键位.svg">SVG</a> 与 <a href="../../固件/VIA/四层键位.csv">CSV</a>，包含 64 个按压、32 个旋向。随附 PNG 用 resvg 和微软雅黑按 1520 像素宽导出</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个布局在 VIA 应用侧的宏序列化结果依次为 Factory 的 121 字节、Empty 的 16 字节、F13–F23 的 49 字节。出厂布局的 M0…M10 按编辑动作重建，M11…M15 为空。离线检查同时比较了应用生成的字节、ELF 里 sg_defaults 对应的 Flash 加载位置、交付裸镜像与主机模拟中的键码按下和释放顺序。有效配置中的主动清空会保留。新机或 QMK 完整重置时写入初始宏。升级前请备份，QMK 0.29.0 的 <a href="https://github.com/qmk/qmk_firmware/blob/75a037d2f0f9c54bad8e2f68ae82134559c92f22/quantum/via.c#L62-L72">VIA 有效性判断</a> 包含编译日期。</p>
+<p>主机还模拟了 E2 先按、E3 在 90 毫秒后按稳、保持至超过 1.1 秒并先后松开的输入。连续四轮逐毫秒扫描，分别验证层状态 1、2、3、0，每轮只出现一次切层事件，并从模拟的 EEPROM 重新读回。12 个机械键另遍历了全部 4096 种电平组合。这里没有模拟真实接触电阻或 QMK 的整套 USB 设备栈。</p>
+<p>本次 app 下载包 SHA-256 为 <code>55cff62f94107575b2c9fe7ba4acccb05e3a5faead48226decec7beab7add8db</code>，取自 main 分支当时的 ZIP，ZIP 注释中的提交与上面链接一致。按提交号重新下载时 ZIP 根目录可能不同。交付的 <code>tests/Factory.decoded.json</code> 来自该解析结果。VIA 文件以 [旋钮][层][逆、顺] 存储，QMK 常量数组为 [层][旋钮][顺、逆]，检查会转换后再比较。解析时上游 AJV 有 strict mode 提示，Node 有实验特性提示，断言均通过。</p>
+<h3>为什么在板级截获宏</h3>
+<p>QMK 0.29.0 <a href="https://github.com/qmk/qmk_firmware/blob/75a037d2f0f9c54bad8e2f68ae82134559c92f22/quantum/dynamic_keymap.c">dynamic_keymap.c</a> 中，宏编号查找移动了局部读指针，而发送回调读取另一个仍处于起点的游标。把 16 槽依次写成 A 至 P，再调用未修改的上游函数，主机模拟结果为连续 16 个 A。<code>sg_scan.c</code> 在 QMK 的 process_record_via 之前拦截这些键，<code>sg_macros.c</code> 从目标槽的位置开始解码，输出依次为 A 至 P。VIA 的表、写入协议和存储区保持原样。测试还覆盖 Tap、Down、Up、延时、未完成写入和取消释放。不要把这个观察外推到其他 QMK 版本。</p>
+<h3>行为与保护边界</h3>
+<ul>
+<li>矩阵为 COL2ROW，PA0–3 逐行输出低，等待 8 µs，读取 PB4–7，再释放为高阻并留 5 µs。机械键使用 QMK sym_defer_pk 6 ms。旋钮按压先经 6 ms 稳定判定再识别组合，短按给 QMK 的有效脉冲约 22 ms。</li>
+<li>EC11E15244G1 每圈 15 个周期、30 个定位。每个相邻格雷码变化计 ±1，两条同向净边发一次事件。单触点回弹可抵消，双位跳变丢弃累计值，高速转动超出扫描能力时可能漏步。上电和 USB 恢复先使 PB8、PB9 为高，等待 500 µs 后重取相位。</li>
+<li>两端经 115200、8N1 交换 16 字节帧，包含类型、序号、会话代号、8 字节负载和 CRC。最多排队 32 份输入，超时重发同一帧。C3 对重复帧只确认一次动作。断开、切换或会话变化时清空输入并重发中立报告。约 550 ms 无有效回复时 U1 重同步，U3 超过 1050 ms 未收到有效命令时停止输出。该机制无法保证掉电瞬间已送达主机的每个按下事件都有对应释放，也不能保证无线链路零丢包。</li>
+<li>联调测试把 U1 的 C 源和 U3 的 C++ 源分别编成目标文件后相互连接，以内存替代串口、回调替代无线电。连续 300 次滚轮输入跨过 8 位序号回绕，每隔 7 次故意丢一份请求，每隔 11 次丢一份回复，接收端恰好通知 300 次。另检查断线期间不积压、重新订阅先发中立状态，以及切回有线后请求深睡。没有对实际串口波特率误差、USB 轮询或蓝牙空口调度做时序仿真。</li>
+<li>蓝牙采用键盘 6 键加修饰键、鼠标 8 键与 X/Y/垂直及水平滚轮、系统键和消费键。首次就绪要求加密绑定、键盘已订阅、键盘清零通知提交成功且连接至少 500 ms。其他三种输入分别等待相应的订阅和清零提交。提交成功仅表示底层接受通知，并不保证主机已收到。快速退订后再订阅，即使发生在一次主循环间隔内，也会更新会话标识，丢弃旧队列，重新发送中立状态。VIA Raw HID 始终经 USB。</li>
+<li>有线模式下 U3 成功回复停用指令后不再被周期轮询。上电至少 2.7 秒且连续 1.2 秒没有命令、没有连接时，U3 请求深睡。GPIO4 捕获来自 U1 的低电平，首帧可以丢失，后续同步帧重发。深睡、无线重新初始化、欠压重启和主机重新订阅均待实测。蓝牙的 USB 编程端只做运行时寄存器配置。</li>
+<li>从串口初始化到约 1.7 秒之间，固件不会启动 BLE 无线电或点亮 RGB。上次手选 BLE 时保留该路由，启动期间不向 USB 临时发送按键。到时后锁存已启动状态，32 位毫秒计时器回卷不会重开等待窗口或把无主机蓝牙设备切回 USB。模拟分别覆盖记忆 BLE、无 USB、有 USB、32 位跨零和有线先行可用。上电延迟仅针对发起无线堆栈和发光，U3 CPU、ROM 与模块供电仍会随上电启动。</li>
+<li>已枚举后挂起时 U1 清空输入、发送停用、输出黑帧再拉低 PA7、撤销行驱动、关闭编码器上拉。确认 USB 的 FSUSP 状态且无唤醒/复位待处理时，使用 EXTI18 和 WFI 请求 STOP，恢复后等待 HSI48 并重新使能 CRS。超时执行系统复位。若首板不恢复，可在 config.h 定义 SG_NO_STOP 另编对照件，测试时模拟挂起不会等同实测 STOP。</li>
+<li>同一块板在只接供电时运行 BLE，只有曾经完成 USB 枚举才将 USB SUSPEND 作为主机休眠。主机上电很慢、无法枚举、Hub 被禁用等情形与移动电源很难由固件完全区分。已有绑定的设备可能尝试连接，试板时请保持按键松开。</li>
+</ul>
+<p>新增模拟覆盖交错订阅、通知重试、快速退订并重订、主机列表更新及会话更新后两条滚轮输入丢弃。共 24 组主机断言通过。另取五个独立临时副本，分别移除两种初值、退订标记、中立报告检查和列表刷新，五项分别被模拟断言发现。</p>
+<p>以上结果没有使用实体串口、USB、无线设备或示波器。时钟、功耗、波形、手机和 Windows 的蓝牙配对、浏览器授权及真实 VIA 写回需要首板验证。相关原始依据见 <a href="https://www.st.com/resource/en/reference_manual/rm0091-stm32f0x1stm32f0x2stm32f0x8-advanced-armbased-32bit-mcus-stmicroelectronics.pdf">ST RM0091</a>、<a href="https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32c3/api-reference/system/sleep_modes.html">乐鑫 C3 睡眠模式</a>和 <a href="https://www.caniusevia.com/docs/layouts/">VIA 布局说明</a>。</p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

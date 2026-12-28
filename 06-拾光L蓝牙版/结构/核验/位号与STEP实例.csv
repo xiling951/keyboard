@@ -1,0 +1,313 @@
+﻿板型,位号,标称,封装,器件面,CAD X mm,CAD Y mm,用途,分组,STEP 实例
+C,H1,M2,NPTH-M2,通孔,3.05,-6.2,套筒与螺钉,02_Fasteners,H1_sleeve / H1_screw
+C,H2,M2,NPTH-M2,通孔,2.85,-49.5,套筒与螺钉,02_Fasteners,H2_sleeve / H2_screw
+C,H3,M2,NPTH-M2,通孔,82.2,-3.4,套筒与螺钉,02_Fasteners,H3_sleeve / H3_screw
+C,H4,M2,NPTH-M2,通孔,82.15,-54,套筒与螺钉,02_Fasteners,H4_sleeve / H4_screw
+C,H5,M2,NPTH-M2,通孔,123.05,-2.55,套筒与螺钉,02_Fasteners,H5_sleeve / H5_screw
+C,H6,M2,NPTH-M2,通孔,119.55,-21.35,套筒与螺钉,02_Fasteners,H6_sleeve / H6_screw
+C,H7,M2,NPTH-M2,通孔,119.45,-58.95,套筒与螺钉,02_Fasteners,H7_sleeve / H7_screw
+C,H8,M2,NPTH-M2,通孔,90.9,-89.85,套筒与螺钉,02_Fasteners,H8_sleeve / H8_screw
+C,H9,M2,NPTH-M2,通孔,118.75,-89.85,套筒与螺钉,02_Fasteners,H9_sleeve / H9_screw
+C,K1,MX hotswap CPG151101S11-2,CPG151101S11,背,12.2,-9.55,装配,03_Keys,K01_socket / K01_switch / K01_stem / K01_cap / K01_fill
+C,K2,MX hotswap CPG151101S11-2,CPG151101S11,背,31.25,-9.55,装配,03_Keys,K02_socket / K02_switch / K02_stem / K02_cap / K02_fill
+C,K3,MX hotswap CPG151101S11-2,CPG151101S11,背,50.3,-9.55,装配,03_Keys,K03_socket / K03_switch / K03_stem / K03_cap / K03_fill
+C,K4,MX hotswap CPG151101S11-2,CPG151101S11,背,69.35,-9.55,装配,03_Keys,K04_socket / K04_switch / K04_stem / K04_cap / K04_fill
+C,K5,MX hotswap CPG151101S11-2,CPG151101S11,背,12.2,-28.6,装配,03_Keys,K05_socket / K05_switch / K05_stem / K05_cap / K05_fill
+C,K6,MX hotswap CPG151101S11-2,CPG151101S11,背,31.25,-28.6,装配,03_Keys,K06_socket / K06_switch / K06_stem / K06_cap / K06_fill
+C,K7,MX hotswap CPG151101S11-2,CPG151101S11,背,50.3,-28.6,装配,03_Keys,K07_socket / K07_switch / K07_stem / K07_cap / K07_fill
+C,K8,MX hotswap CPG151101S11-2,CPG151101S11,背,69.35,-28.6,装配,03_Keys,K08_socket / K08_switch / K08_stem / K08_cap / K08_fill
+C,K9,MX hotswap CPG151101S11-2,CPG151101S11,背,12.2,-47.65,装配,03_Keys,K09_socket / K09_switch / K09_stem / K09_cap / K09_fill
+C,K10,MX hotswap CPG151101S11-2,CPG151101S11,背,31.25,-47.65,装配,03_Keys,K10_socket / K10_switch / K10_stem / K10_cap / K10_fill
+C,K11,MX hotswap CPG151101S11-2,CPG151101S11,背,50.3,-47.65,装配,03_Keys,K11_socket / K11_switch / K11_stem / K11_cap / K11_fill
+C,K12,MX hotswap CPG151101S11-2,CPG151101S11,背,69.35,-47.65,装配,03_Keys,K12_socket / K12_switch / K12_stem / K12_cap / K12_fill
+C,E1,EC11E15244G1,EC11-Vertical-SW,正,91.25,-10.55,装配,04_Dials,E1_seat / E1_shaft / E1_knob / E1_index
+C,E2,EC11E15244G1,EC11-Vertical-SW,正,115.25,-10.55,装配,04_Dials,E2_seat / E2_shaft / E2_knob / E2_index
+C,E3,EC11E15244G1,EC11-Vertical-SW,正,103.25,-38,装配,04_Dials,E3_seat / E3_shaft / E3_knob
+C,E4,EC11E15244G1,EC11-Vertical-SW,正,104.9,-78.4,装配,04_Dials,E4_seat / E4_shaft / E4_ring / E4_grip_envelope
+C,D1,1N4148WS,SOD323,背,7.6,-4.57,装配,06_Population,D1
+C,D2,1N4148WS,SOD323,背,26.65,-4.57,装配,06_Population,D2
+C,D3,1N4148WS,SOD323,背,45.7,-4.57,装配,06_Population,D3
+C,D4,1N4148WS,SOD323,背,64.75,-4.57,装配,06_Population,D4
+C,D5,1N4148WS,SOD323,背,7.6,-23.62,装配,06_Population,D5
+C,D6,1N4148WS,SOD323,背,26.65,-23.62,装配,06_Population,D6
+C,D7,1N4148WS,SOD323,背,45.7,-23.62,装配,06_Population,D7
+C,D8,1N4148WS,SOD323,背,64.75,-23.62,装配,06_Population,D8
+C,D9,1N4148WS,SOD323,背,7.6,-42.67,装配,06_Population,D9
+C,D10,1N4148WS,SOD323,背,26.65,-42.67,装配,06_Population,D10
+C,D11,1N4148WS,SOD323,背,45.7,-42.67,装配,06_Population,D11
+C,D12,1N4148WS,SOD323,背,64.75,-42.67,装配,06_Population,D12
+C,D13,1N4148WS,SOD323,背,91.25,-1.4,装配,06_Population,D13
+C,D14,1N4148WS,SOD323,背,115.25,-1.4,装配,06_Population,D14
+C,D15,1N4148WS,SOD323,背,103.2,-33.2,装配,06_Population,D15
+C,D16,1N4148WS,SOD323,背,109.22,-69.29,装配,06_Population,D16
+C,U1,STM32F072CBT6,LQFP48-7x7-P0.5,背,83.55,-31.7,装配,06_Population,U1
+C,C1,100n,0603,背,79.77,-37.75,装配,06_Population,C1
+C,C2,100n,0603,正,77.4,-30.88,装配,06_Population,C2
+C,C3,100n,0603,背,86.3,-25.43,装配,06_Population,C3
+C,C4,100n,0603,背,89.73,-35.02,装配,06_Population,C4
+C,C5,100n,0603,背,82.88,-37.77,装配,06_Population,C5
+C,C6,1u,0603,背,77.4,-34.17,装配,06_Population,C6
+C,C7,4u7,0603,背,86.1,-37.8,装配,06_Population,C7
+C,C8,100n,0603,正,79.15,-31.5,装配,06_Population,C8
+C,R1,10K,0603,正,79.25,-40.0,装配,06_Population,R1
+C,R2,10K,0603,正,78.75,-34.5,装配,06_Population,R2
+C,TP1,SWD,LAND-5x1.5,背,84,-40.1,外露焊盘，无额外插座,06_Population,TP1_land1 / TP1_land2 / TP1_land3 / TP1_land4 / TP1_land5
+C,TP2,STM-DFU,LAND-2x1.5,背,81.6,-42.65,外露焊盘，无额外插座,06_Population,TP2_land1 / TP2_land2
+C,U2,CH334U,QSOP28-150,背,102,-21.9,装配,06_Population,U2
+C,Y1,12MHz-CL12,3225-4,背,109.9,-23.52,装配,06_Population,Y1
+C,C9,1u,0603,背,96.02,-25.1,装配,06_Population,C9
+C,C10,1u,0603,背,102.6,-17.02,装配,06_Population,C10
+C,C11,100n,0603,背,103.82,-15.43,装配,06_Population,C11
+C,C12,10u,0805,背,106.94,-16.36,装配,06_Population,C12
+C,R3,10K,0603,正,107.5,-19.05,装配,06_Population,R3
+C,R4,10K,0603,正,109.1,-19.05,装配,06_Population,R4
+C,R29,22R 1%,0603,正,101.75,-64.9,装配,06_Population,R29
+C,R30,22R 1%,0603,正,100.25,-64.9,装配,06_Population,R30
+C,U3,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02,背,97.15,-59.95,装配,06_Population,U3_module / U3_shield
+C,C13,10u,0805,背,94.8,-48.69,装配,06_Population,C13
+C,C36,10u,0805,背,89.85,-47.3,装配,06_Population,C36
+C,C37,10u,0805,背,89.85,-45.3,装配,06_Population,C37
+C,C14,100n,0603,背,92.2,-48.67,装配,06_Population,C14
+C,C15,1u,0603,背,97.78,-48.67,装配,06_Population,C15
+C,R5,10K,0603,背,94.74,-46.78,装配,06_Population,R5
+C,R6,10K,0603,背,103.55,-48.4,装配,06_Population,R6
+C,R7,10K,0603,背,100.6,-48.4,装配,06_Population,R7
+C,R8,10K,0603,背,94.78,-70.65,装配,06_Population,R8
+C,TP4,C3-UART,LAND-6x1.5,背,112.1,-62.7,外露焊盘，无额外插座,06_Population,TP4_land1 / TP4_land2 / TP4_land3 / TP4_land4 / TP4_land5 / TP4_land6
+C,J1,TYPE-C-31-M-12,USB-C-HRO-16,背,103.25,0,装配,05_USB,J1_metal / J1_insert / J1_shield / J1_pins
+C,J2,TYPE-C-31-M-12,USB-C-HRO-16,背,122.8,-29.15,装配,05_USB,J2_metal / J2_insert / J2_shield / J2_pins
+C,J3,USB-A-F-90,AF-13.1-90,背,122.8,-48.65,装配,05_USB,J3_metal / J3_body / J3_shield / J3_pins
+C,R9,5K1,0603,背,96.78,-6.9,装配,06_Population,R9
+C,R10,5K1,0603,背,109.68,-6.9,装配,06_Population,R10
+C,TVS1,USBLC6-2SC6,SOT23-6,背,103.25,-10.86,装配,06_Population,TVS1
+C,TVS2,USBLC6-2SC6,SOT23-6,背,111.96,-29.15,装配,06_Population,TVS2
+C,TVS3,USBLC6-2SC6,SOT23-6,背,108.94,-42.67,装配,06_Population,TVS3
+C,U4,CH217A,SOT23-6,正,100.25,-11.22,装配,06_Population,U4
+C,C16,10u,0805,正,99.85,-8.37,装配,06_Population,C16
+C,R11,120K 1%,0603,正,98.69,-14.08,装配,06_Population,R11
+C,R12,47K,0603,正,101.22,-2.17,装配,06_Population,R12
+C,C17,470n,0603,正,101.22,-4.62,装配,06_Population,C17
+C,Q1,2N7002,SOT23-3,正,104.67,-2.92,装配,06_Population,Q1
+C,R31,47K,0603,正,104.13,-5.24,装配,06_Population,R31
+C,R32,470K,0603,正,101.22,-3.405,装配,06_Population,R32
+C,TP5,SYS_FAULT,TEST-1,背,99.32,-10.28,外露焊盘，无额外插座,06_Population,TP5_land1
+C,U5,CH217A,SOT23-6,正,115.35,-38.17,装配,06_Population,U5
+C,R13,249K 1%,0603,正,112.67,-40.86,装配,06_Population,R13
+C,C18,10u,0805,正,118.36,-35.57,装配,06_Population,C18
+C,C19,100u/10V,1210,正,119.65,-39.2,装配,06_Population,C19
+C,C20,100u/10V,1210,正,119.65,-44.3,装配,06_Population,C20
+C,C32,100u/10V,1210,正,113.0,-21.02,装配,06_Population,C32
+C,C33,100u/10V,1210,正,112.5,-24.4,装配,06_Population,C33
+C,Q2,2N7002,SOT23-3,背,112.97,-9.92,装配,06_Population,Q2
+C,R34,330,0603,背,112.61,-7.18,装配,06_Population,R34
+C,U9,SN74LVC1G14DBVR,SOT23-5,背,117.27,-6.82,装配,06_Population,U9
+C,R33,47K,0603,背,112.61,-5.47,装配,06_Population,R33
+C,C34,1u,0603,背,114.65,-6.5,装配,06_Population,C34
+C,C35,100n,0603,背,117.53,-9.35,装配,06_Population,C35
+C,U6,TPS25821DSSR,WSON12-DSS,正,119.45,-29.08,装配,06_Population,U6
+C,R14,100K 0.5%,0603,正,118.89,-26.4,装配,06_Population,R14
+C,C21,100n,0603,正,121.52,-30.01,装配,06_Population,C21
+C,C22,4u7,0805,正,119.14,-31.66,装配,06_Population,C22
+C,R17,2K4 1%,0603,背,90.25,-13.5,装配,06_Population,R17
+C,R18,2K4 1%,0603,背,92.25,-13.5,装配,06_Population,R18
+C,R19,2K4 1%,0603,背,114.25,-13.5,装配,06_Population,R19
+C,R20,2K4 1%,0603,背,116.25,-13.5,装配,06_Population,R20
+C,R21,2K4 1%,0603,背,102.25,-41.5,装配,06_Population,R21
+C,R22,2K4 1%,0603,背,104.25,-41.5,装配,06_Population,R22
+C,R23,2K4 1%,0603,背,103.9,-81.9,装配,06_Population,R23
+C,R24,2K4 1%,0603,背,105.9,-81.9,装配,06_Population,R24
+C,R25,3K3 1%,0603,正,77.81,-49.5,装配,06_Population,R25
+C,R26,3K3 1%,0603,正,79.36,-49.5,装配,06_Population,R26
+C,R27,3K3 1%,0603,正,80.91,-49.5,装配,06_Population,R27
+C,R28,3K3 1%,0603,正,82.46,-49.5,装配,06_Population,R28
+C,U7,AP2112K-3.3,SOT23-5,背,84.2,-45.68,装配,06_Population,U7
+C,C23,10u,0805,背,87.18,-45.46,装配,06_Population,C23
+C,C24,10u,0805,背,81.08,-45.8,装配,06_Population,C24
+C,U8,SN74AHCT1G125DBVR,SOT23-5,背,81,-21.83,装配,06_Population,U8
+C,R15,330,0603,背,77.86,-21.93,装配,06_Population,R15
+C,R16,10K,0603,背,84.02,-21.84,装配,06_Population,R16
+C,C25,100n,0603,背,81.1,-18.92,装配,06_Population,C25
+C,L4,WS2812B-2020-V6,WS2812B-2020-V6,正,69.35,-4.47,装配,06_Population,L4
+C,L3,WS2812B-2020-V6,WS2812B-2020-V6,正,50.3,-4.47,装配,06_Population,L3
+C,L2,WS2812B-2020-V6,WS2812B-2020-V6,正,31.25,-4.47,装配,06_Population,L2
+C,L6,WS2812B-2020-V6,WS2812B-2020-V6,正,31.25,-23.52,装配,06_Population,L6
+C,L7,WS2812B-2020-V6,WS2812B-2020-V6,正,50.3,-23.52,装配,06_Population,L7
+C,L8,WS2812B-2020-V6,WS2812B-2020-V6,正,69.35,-23.52,装配,06_Population,L8
+C,L12,WS2812B-2020-V6,WS2812B-2020-V6,正,69.35,-42.57,装配,06_Population,L12
+C,L11,WS2812B-2020-V6,WS2812B-2020-V6,正,50.3,-42.57,装配,06_Population,L11
+C,L10,WS2812B-2020-V6,WS2812B-2020-V6,正,31.25,-42.57,装配,06_Population,L10
+C,L9,WS2812B-2020-V6,WS2812B-2020-V6,正,12.2,-42.57,装配,06_Population,L9
+C,L5,WS2812B-2020-V6,WS2812B-2020-V6,正,12.2,-23.52,装配,06_Population,L5
+C,L1,WS2812B-2020-V6,WS2812B-2020-V6,正,12.2,-4.47,装配,06_Population,L1
+C,L13,WS2812B-2020-V6,WS2812B-2020-V6,背,7.65,-1.64,装配,06_Population,L13
+C,L14,WS2812B-2020-V6,WS2812B-2020-V6,背,41.15,-1.65,装配,06_Population,L14
+C,L15,WS2812B-2020-V6,WS2812B-2020-V6,背,73.7,-1.65,装配,06_Population,L15
+C,L16,WS2812B-2020-V6,WS2812B-2020-V6,正,94.34,-38.0,装配,06_Population,L16
+C,L17,WS2812B-2020-V6,WS2812B-2020-V6,正,112.16,-38.0,装配,06_Population,L17
+C,L18,WS2812B-2020-V6,WS2812B-2020-V6,背,120.64,-68.35,装配,06_Population,L18
+C,L19,WS2812B-2020-V6,WS2812B-2020-V6,正,113.9,-78.4,装配,06_Population,L19
+C,L20,WS2812B-2020-V6,WS2812B-2020-V6,正,95.9,-78.4,装配,06_Population,L20
+C,L21,WS2812B-2020-V6,WS2812B-2020-V6,背,89.2,-81.95,装配,06_Population,L21
+C,L22,WS2812B-2020-V6,WS2812B-2020-V6,背,82.1,-49.35,装配,06_Population,L22
+C,L23,WS2812B-2020-V6,WS2812B-2020-V6,背,54.5,-55.78,装配,06_Population,L23
+C,L24,WS2812B-2020-V6,WS2812B-2020-V6,正,21.3,-52.68,装配,06_Population,L24
+C,C26,100n,0603,背,35.98,-5.35,装配,06_Population,C26
+C,C27,100n,0603,背,55.2,-25.6,装配,06_Population,C27
+C,C28,100n,0603,背,64.1,-40.81,装配,06_Population,C28
+C,C29,100n,0603,正,91.8,-41,装配,06_Population,C29
+C,C30,100n,0603,背,115.9,-74.6,装配,06_Population,C30
+C,C31,100n,0603,背,42.8,-55.64,装配,06_Population,C31
+C,J4,RGB-OUT,LAND-3x2.54,正,14.5,-55.5,外露焊盘，无额外插座,06_Population,J4_land1 / J4_land2 / J4_land3
+S,H3,M2,NPTH-M2,通孔,82.2,-3.4,套筒与螺钉,02_Fasteners,H3_sleeve / H3_screw
+S,H4,M2,NPTH-M2,通孔,82.15,-54,套筒与螺钉,02_Fasteners,H4_sleeve / H4_screw
+S,H5,M2,NPTH-M2,通孔,120.36,-1.86,仅有 Ø2.30 板孔，S 不装螺钉,00_PCB,SG12L-S-projectR5_1p60
+S,H6,M2,NPTH-M2,通孔,119.55,-21.35,套筒与螺钉,02_Fasteners,H6_sleeve / H6_screw
+S,H7,M2,NPTH-M2,通孔,119.45,-58.95,套筒与螺钉,02_Fasteners,H7_sleeve / H7_screw
+S,H8,M2,NPTH-M2,通孔,90.9,-89.85,套筒与螺钉,02_Fasteners,H8_sleeve / H8_screw
+S,H9,M2,NPTH-M2,通孔,118.75,-89.85,套筒与螺钉,02_Fasteners,H9_sleeve / H9_screw
+S,K2,MX hotswap CPG151101S11-2,CPG151101S11,背,31.25,-9.55,装配,03_Keys,K02_socket / K02_switch / K02_stem / K02_cap / K02_fill
+S,K3,MX hotswap CPG151101S11-2,CPG151101S11,背,50.3,-9.55,装配,03_Keys,K03_socket / K03_switch / K03_stem / K03_cap / K03_fill
+S,K4,MX hotswap CPG151101S11-2,CPG151101S11,背,69.35,-9.55,装配,03_Keys,K04_socket / K04_switch / K04_stem / K04_cap / K04_fill
+S,K6,MX hotswap CPG151101S11-2,CPG151101S11,背,31.25,-28.6,装配,03_Keys,K06_socket / K06_switch / K06_stem / K06_cap / K06_fill
+S,K7,MX hotswap CPG151101S11-2,CPG151101S11,背,50.3,-28.6,装配,03_Keys,K07_socket / K07_switch / K07_stem / K07_cap / K07_fill
+S,K8,MX hotswap CPG151101S11-2,CPG151101S11,背,69.35,-28.6,装配,03_Keys,K08_socket / K08_switch / K08_stem / K08_cap / K08_fill
+S,K10,MX hotswap CPG151101S11-2,CPG151101S11,背,31.25,-47.65,装配,03_Keys,K10_socket / K10_switch / K10_stem / K10_cap / K10_fill
+S,K11,MX hotswap CPG151101S11-2,CPG151101S11,背,50.3,-47.65,装配,03_Keys,K11_socket / K11_switch / K11_stem / K11_cap / K11_fill
+S,K12,MX hotswap CPG151101S11-2,CPG151101S11,背,69.35,-47.65,装配,03_Keys,K12_socket / K12_switch / K12_stem / K12_cap / K12_fill
+S,E1,EC11E15244G1,EC11-Vertical-SW,正,91.25,-10.55,装配,04_Dials,E1_seat / E1_shaft / E1_knob / E1_index
+S,E2,EC11E15244G1,EC11-Vertical-SW,正,115.25,-10.55,装配,04_Dials,E2_seat / E2_shaft / E2_knob / E2_index
+S,E3,EC11E15244G1,EC11-Vertical-SW,正,103.25,-38,装配,04_Dials,E3_seat / E3_shaft / E3_knob
+S,E4,EC11E15244G1,EC11-Vertical-SW,正,104.9,-78.4,装配,04_Dials,E4_seat / E4_shaft / E4_ring / E4_grip_envelope
+S,D1,1N4148WS,SOD323,背,28.4,-2.55,装配,06_Population,D1
+S,D2,1N4148WS,SOD323,背,26.65,-4.57,装配,06_Population,D2
+S,D3,1N4148WS,SOD323,背,45.7,-4.57,装配,06_Population,D3
+S,D4,1N4148WS,SOD323,背,64.75,-4.57,装配,06_Population,D4
+S,D5,1N4148WS,SOD323,背,28.4,-21.6,装配,06_Population,D5
+S,D6,1N4148WS,SOD323,背,26.65,-23.62,装配,06_Population,D6
+S,D7,1N4148WS,SOD323,背,45.7,-23.62,装配,06_Population,D7
+S,D8,1N4148WS,SOD323,背,64.75,-23.62,装配,06_Population,D8
+S,D9,1N4148WS,SOD323,背,28.4,-40.65,装配,06_Population,D9
+S,D10,1N4148WS,SOD323,背,26.65,-42.67,装配,06_Population,D10
+S,D11,1N4148WS,SOD323,背,45.7,-42.67,装配,06_Population,D11
+S,D12,1N4148WS,SOD323,背,64.75,-42.67,装配,06_Population,D12
+S,D13,1N4148WS,SOD323,背,91.25,-1.4,装配,06_Population,D13
+S,D14,1N4148WS,SOD323,背,115.25,-1.4,装配,06_Population,D14
+S,D15,1N4148WS,SOD323,背,103.2,-33.2,装配,06_Population,D15
+S,D16,1N4148WS,SOD323,背,109.22,-69.29,装配,06_Population,D16
+S,U1,STM32F072CBT6,LQFP48-7x7-P0.5,背,83.55,-31.7,装配,06_Population,U1
+S,C1,100n,0603,背,79.77,-37.75,装配,06_Population,C1
+S,C2,100n,0603,正,77.4,-30.88,装配,06_Population,C2
+S,C3,100n,0603,背,86.3,-25.43,装配,06_Population,C3
+S,C4,100n,0603,背,89.73,-35.02,装配,06_Population,C4
+S,C5,100n,0603,背,82.88,-37.77,装配,06_Population,C5
+S,C6,1u,0603,背,77.4,-34.17,装配,06_Population,C6
+S,C7,4u7,0603,背,86.1,-37.8,装配,06_Population,C7
+S,C8,100n,0603,正,79.15,-31.5,装配,06_Population,C8
+S,R1,10K,0603,正,79.25,-40.0,装配,06_Population,R1
+S,R2,10K,0603,正,78.75,-34.5,装配,06_Population,R2
+S,TP1,SWD,LAND-5x1.5,背,84,-40.1,外露焊盘，无额外插座,06_Population,TP1_land1 / TP1_land2 / TP1_land3 / TP1_land4 / TP1_land5
+S,TP2,STM-DFU,LAND-2x1.5,背,81.6,-42.65,外露焊盘，无额外插座,06_Population,TP2_land1 / TP2_land2
+S,U2,CH334U,QSOP28-150,背,102,-21.9,装配,06_Population,U2
+S,Y1,12MHz-CL12,3225-4,背,109.9,-23.52,装配,06_Population,Y1
+S,C9,1u,0603,背,96.02,-25.1,装配,06_Population,C9
+S,C10,1u,0603,背,102.6,-17.02,装配,06_Population,C10
+S,C11,100n,0603,背,103.82,-15.43,装配,06_Population,C11
+S,C12,10u,0805,背,106.94,-16.36,装配,06_Population,C12
+S,R3,10K,0603,正,107.5,-19.05,装配,06_Population,R3
+S,R4,10K,0603,正,109.1,-19.05,装配,06_Population,R4
+S,R29,22R 1%,0603,正,101.75,-64.9,装配,06_Population,R29
+S,R30,22R 1%,0603,正,100.25,-64.9,装配,06_Population,R30
+S,U3,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02,背,97.15,-59.95,装配,06_Population,U3_module / U3_shield
+S,C13,10u,0805,背,94.8,-48.69,装配,06_Population,C13
+S,C36,10u,0805,背,89.85,-47.3,装配,06_Population,C36
+S,C37,10u,0805,背,89.85,-45.3,装配,06_Population,C37
+S,C14,100n,0603,背,92.2,-48.67,装配,06_Population,C14
+S,C15,1u,0603,背,97.78,-48.67,装配,06_Population,C15
+S,R5,10K,0603,背,94.74,-46.78,装配,06_Population,R5
+S,R6,10K,0603,背,103.55,-48.4,装配,06_Population,R6
+S,R7,10K,0603,背,100.6,-48.4,装配,06_Population,R7
+S,R8,10K,0603,背,94.78,-70.65,装配,06_Population,R8
+S,TP4,C3-UART,LAND-6x1.5,背,112.1,-62.7,外露焊盘，无额外插座,06_Population,TP4_land1 / TP4_land2 / TP4_land3 / TP4_land4 / TP4_land5 / TP4_land6
+S,J1,TYPE-C-31-M-12,USB-C-HRO-16,背,103.25,0,装配,05_USB,J1_metal / J1_insert / J1_shield / J1_pins
+S,J2,TYPE-C-31-M-12,USB-C-HRO-16,背,122.4,-29.15,装配,05_USB,J2_metal / J2_insert / J2_shield / J2_pins
+S,J3,USB-A-F-90,AF-13.1-90,背,122.4,-48.65,装配,05_USB,J3_metal / J3_body / J3_shield / J3_pins
+S,R9,5K1,0603,背,96.78,-6.9,装配,06_Population,R9
+S,R10,5K1,0603,背,109.68,-6.9,装配,06_Population,R10
+S,TVS1,USBLC6-2SC6,SOT23-6,背,103.25,-10.86,装配,06_Population,TVS1
+S,TVS2,USBLC6-2SC6,SOT23-6,背,111.96,-29.15,装配,06_Population,TVS2
+S,TVS3,USBLC6-2SC6,SOT23-6,背,108.94,-42.67,装配,06_Population,TVS3
+S,U4,CH217A,SOT23-6,正,100.25,-11.22,装配,06_Population,U4
+S,C16,10u,0805,正,99.85,-8.37,装配,06_Population,C16
+S,R11,120K 1%,0603,正,98.69,-14.08,装配,06_Population,R11
+S,R12,47K,0603,正,101.22,-2.17,装配,06_Population,R12
+S,C17,470n,0603,正,101.22,-4.62,装配,06_Population,C17
+S,Q1,2N7002,SOT23-3,正,104.67,-2.92,装配,06_Population,Q1
+S,R31,47K,0603,正,104.13,-5.24,装配,06_Population,R31
+S,R32,470K,0603,正,101.22,-3.405,装配,06_Population,R32
+S,TP5,SYS_FAULT,TEST-1,背,99.32,-10.28,外露焊盘，无额外插座,06_Population,TP5_land1
+S,U5,CH217A,SOT23-6,正,115.35,-38.17,装配,06_Population,U5
+S,R13,249K 1%,0603,正,112.67,-40.86,装配,06_Population,R13
+S,C18,10u,0805,正,118.36,-35.57,装配,06_Population,C18
+S,C19,100u/10V,1210,正,119.65,-39.2,装配,06_Population,C19
+S,C20,100u/10V,1210,正,119.65,-44.3,装配,06_Population,C20
+S,C32,100u/10V,1210,正,113.0,-21.02,装配,06_Population,C32
+S,C33,100u/10V,1210,正,112.5,-24.4,装配,06_Population,C33
+S,Q2,2N7002,SOT23-3,背,112.97,-9.92,装配,06_Population,Q2
+S,R34,330,0603,背,112.61,-7.18,装配,06_Population,R34
+S,U9,SN74LVC1G14DBVR,SOT23-5,背,117.27,-6.82,装配,06_Population,U9
+S,R33,47K,0603,背,112.61,-5.47,装配,06_Population,R33
+S,C34,1u,0603,背,114.65,-6.5,装配,06_Population,C34
+S,C35,100n,0603,背,117.53,-9.35,装配,06_Population,C35
+S,U6,TPS25821DSSR,WSON12-DSS,正,119.45,-29.08,装配,06_Population,U6
+S,R14,100K 0.5%,0603,正,118.89,-26.4,装配,06_Population,R14
+S,C21,100n,0603,正,121.52,-30.01,装配,06_Population,C21
+S,C22,4u7,0805,正,119.14,-31.66,装配,06_Population,C22
+S,R17,2K4 1%,0603,背,90.25,-13.5,装配,06_Population,R17
+S,R18,2K4 1%,0603,背,92.25,-13.5,装配,06_Population,R18
+S,R19,2K4 1%,0603,背,114.25,-13.5,装配,06_Population,R19
+S,R20,2K4 1%,0603,背,116.25,-13.5,装配,06_Population,R20
+S,R21,2K4 1%,0603,背,102.25,-41.5,装配,06_Population,R21
+S,R22,2K4 1%,0603,背,104.25,-41.5,装配,06_Population,R22
+S,R23,2K4 1%,0603,背,103.9,-81.9,装配,06_Population,R23
+S,R24,2K4 1%,0603,背,105.9,-81.9,装配,06_Population,R24
+S,R25,3K3 1%,0603,正,77.81,-49.5,装配,06_Population,R25
+S,R26,3K3 1%,0603,正,79.36,-49.5,装配,06_Population,R26
+S,R27,3K3 1%,0603,正,80.91,-49.5,装配,06_Population,R27
+S,R28,3K3 1%,0603,正,82.46,-49.5,装配,06_Population,R28
+S,U7,AP2112K-3.3,SOT23-5,背,84.2,-45.68,装配,06_Population,U7
+S,C23,10u,0805,背,87.18,-45.46,装配,06_Population,C23
+S,C24,10u,0805,背,81.08,-45.8,装配,06_Population,C24
+S,U8,SN74AHCT1G125DBVR,SOT23-5,背,81,-21.83,装配,06_Population,U8
+S,R15,330,0603,背,77.86,-21.93,装配,06_Population,R15
+S,R16,10K,0603,背,84.02,-21.84,装配,06_Population,R16
+S,C25,100n,0603,背,81.1,-18.92,装配,06_Population,C25
+S,L4,WS2812B-2020-V6,WS2812B-2020-V6,正,69.35,-4.47,装配,06_Population,L4
+S,L3,WS2812B-2020-V6,WS2812B-2020-V6,正,50.3,-4.47,装配,06_Population,L3
+S,L2,WS2812B-2020-V6,WS2812B-2020-V6,正,31.25,-4.47,装配,06_Population,L2
+S,L6,WS2812B-2020-V6,WS2812B-2020-V6,正,31.25,-23.52,装配,06_Population,L6
+S,L7,WS2812B-2020-V6,WS2812B-2020-V6,正,50.3,-23.52,装配,06_Population,L7
+S,L8,WS2812B-2020-V6,WS2812B-2020-V6,正,69.35,-23.52,装配,06_Population,L8
+S,L12,WS2812B-2020-V6,WS2812B-2020-V6,正,69.35,-42.57,装配,06_Population,L12
+S,L11,WS2812B-2020-V6,WS2812B-2020-V6,正,50.3,-42.57,装配,06_Population,L11
+S,L10,WS2812B-2020-V6,WS2812B-2020-V6,正,31.25,-42.57,装配,06_Population,L10
+S,L13,WS2812B-2020-V6,WS2812B-2020-V6,背,25.07,-1.64,装配,06_Population,L13
+S,L14,WS2812B-2020-V6,WS2812B-2020-V6,背,41.15,-1.65,装配,06_Population,L14
+S,L15,WS2812B-2020-V6,WS2812B-2020-V6,背,73.7,-1.65,装配,06_Population,L15
+S,L16,WS2812B-2020-V6,WS2812B-2020-V6,正,94.34,-38.0,装配,06_Population,L16
+S,L17,WS2812B-2020-V6,WS2812B-2020-V6,正,112.16,-38.0,装配,06_Population,L17
+S,L18,WS2812B-2020-V6,WS2812B-2020-V6,背,120.64,-68.35,装配,06_Population,L18
+S,L19,WS2812B-2020-V6,WS2812B-2020-V6,正,113.9,-78.4,装配,06_Population,L19
+S,L20,WS2812B-2020-V6,WS2812B-2020-V6,正,95.9,-78.4,装配,06_Population,L20
+S,L21,WS2812B-2020-V6,WS2812B-2020-V6,背,89.2,-81.95,装配,06_Population,L21
+S,L22,WS2812B-2020-V6,WS2812B-2020-V6,背,82.1,-49.35,装配,06_Population,L22
+S,L23,WS2812B-2020-V6,WS2812B-2020-V6,背,54.5,-55.78,装配,06_Population,L23
+S,L24,WS2812B-2020-V6,WS2812B-2020-V6,正,41.5,-52.68,装配,06_Population,L24
+S,C26,100n,0603,背,35.98,-5.35,装配,06_Population,C26
+S,C27,100n,0603,背,55.2,-25.6,装配,06_Population,C27
+S,C28,100n,0603,背,64.1,-40.81,装配,06_Population,C28
+S,C29,100n,0603,正,91.8,-41,装配,06_Population,C29
+S,C30,100n,0603,背,115.9,-74.6,装配,06_Population,C30
+S,C31,100n,0603,背,42.8,-55.64,装配,06_Population,C31
+S,J4,RGB-OUT,LAND-3x2.54,正,32.5,-55.5,外露焊盘，无额外插座,06_Population,J4_land1 / J4_land2 / J4_land3
+S,J5,LEFT-SW,LAND-4x1.5,背,23.91,-28.5,外露焊盘，无额外插座,06_Population,J5_land1 / J5_land2 / J5_land3 / J5_land4
+S,J6,LEFT-RGB,LAND-4x1.5,背,24,-43.86,外露焊盘，无额外插座,06_Population,J6_land1 / J6_land2 / J6_land3 / J6_land4

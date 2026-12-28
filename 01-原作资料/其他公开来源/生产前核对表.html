@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>SY 原作 · 打样前的七项核对</title><style>*{box-sizing:border-box}body{background:#f6f4eb;margin:0;color:#1b3934;font:16px/1.85 'Microsoft YaHei UI','Pingfang SC',sans-serif}main{max-width:1050px;margin:auto;padding:23px 36px 74px}a{color:#12614d;text-underline-offset:4px;text-decoration-color:#8fae9c}a:hover{color:#b3423e}nav,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.06em;padding:10px 0 17px;gap:10px;border-bottom:1px solid #ced4c8}nav a{text-decoration:none;font-weight:600}nav span{font:700 12px/2 Consolas,monospace;letter-spacing:.11em}article{background:#fffcf6;padding:24px 42px 40px;border-radius:16px;margin-top:24px;box-shadow:0 2px 4px #21372708}h1{font-size:clamp(26px,4vw,38px);line-height:1.4;letter-spacing:-.03em;margin:16px 0 26px}h2{font-size:23px;border-top:1px solid #dfe4db;padding-top:24px;margin:40px 0 14px;line-height:1.5}h3{font-size:18px}p,li{overflow-wrap:anywhere}li{margin:8px 0}strong{color:#0d493c}pre,code{background:#e9f1e9;font-family:Consolas,'Microsoft YaHei UI',monospace;font-size:14px;border-radius:6px;padding:2px 5px}pre{overflow:auto;padding:18px}pre code{padding:0}img{display:block;max-width:100%;max-height:570px;object-fit:contain;margin:20px auto;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid #e0e6dc;text-align:left;min-width:70px}th{background:#e2ede2;color:#193f37}tr:nth-child(2n){background:#f6f6ec}tr td:first-child{font-weight:600}.tbl{overflow-x:auto}footer{border:0;border-top:1px solid #c9d2c7;margin-top:25px;padding-top:21px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:38px;padding:30px 0;align-items:center}.hero h1{font-size:clamp(40px,5vw,62px);font-weight:700;line-height:1.16;letter-spacing:-.055em;margin:16px 0}.hero p{max-width:31em;color:#465f56}.meta{color:#627568;font:700 13px/1.4 Consolas,monospace;letter-spacing:.12em}.photo{position:relative;margin:0}.photo img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:20px;margin:0}.photo figcaption{color:#385149;font-size:12px;text-align:right;padding:7px 0}.cta{background:#114e41;display:inline-block;padding:10px 21px;color:white;text-decoration:none;border-radius:9px;margin:7px 12px 7px 0;font-size:15px}.cta:hover{background:#246756;color:white}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.tile{display:flex;flex-direction:column;background:#fffdf7;padding:21px 25px;border-radius:15px;border:1px solid #e2e5d9}.tile h2{font-size:21px;border:0;padding:0;margin:10px 0 0}.tile h2 a{text-decoration:none}.tile p{font-size:15px;margin:8px 0 15px;color:#3b5750}.tile .more{font-size:14px;display:flex;flex-wrap:wrap;gap:15px;margin-top:auto}.tile:nth-of-type(3){background:#dfede1}.warn{font-size:14px;padding:15px 18px;border-left:3px solid #d27568;background:#f9e8dd;margin:15px 0;border-radius:2px 10px 10px 2px}
+@media(max-width:720px){main{padding:15px 14px 30px}article{padding:13px 15px}body{font-size:15px}.hero,.cards{grid-template-columns:1fr}.hero{gap:13px}.tile{padding:17px}nav span{font-size:10px}ul,ol{padding-left:22px}.tbl table{min-width:580px}.hero h1{font-size:42px}}@media print{main,article{padding:0;margin:0;background:white;box-shadow:none}nav,footer{display:none}body{font-size:11pt;background:white}table{font-size:9pt}tr,img,h2{break-inside:avoid}h2{break-after:avoid}}</style><main><nav><a href="../../00-从这里开始.html">拾光　/　键盘小礼物</a><span>TWELVE KEYS　+　FOUR DIALS</span></nav><article><h1>SY 原作 · 打样前的七项核对</h1>
+<p>本表只检查作者公开的<a href="../19%E9%94%AE4%E6%97%8B%E9%92%AE%E9%94%AE%E7%9B%98%E5%8E%9F%E7%90%86%E5%9B%BE.png">原理图预览</a>、<a href="../12%E9%94%AE4%E6%97%8B%E9%92%AE%E9%94%AE%E7%9B%98PCB%E6%96%B0.png">PCB 预览</a>和<a href="../%E7%AB%8B%E5%88%9B%E9%A1%B5%E9%9D%A2BOM.csv">页面 BOM</a>。不同文件可能对应不同修订版。下面的疑点不代表作者实物存在相同问题，只有与实际生产文件核对后，才能决定采购和装配。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>检查点</th>
+<th>在公开文件中看到的现象</th>
+<th>放行前需要确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · 板号和键数</td>
+<td>原理图文档名含“19键”，图中轴座区为 4×4，页面 BOM 也列了 16 个轴座和 4 个 EC11。成品与 PCB 预览则为 3×4 轴座和 4 个旋钮。</td>
+<td>以拟打样的实际板号为准，同一版次导出原理图、PCB 和 BOM。灯珠和二极管也逐个对位。</td>
+</tr>
+<tr>
+<td>2 · 主控封装</td>
+<td>BOM 的 U1 名称是 ATMEGA32U4-AU，封装栏却是 VQFN-44，7×7 mm、0.50 mm 间距。<a href="https://ww1.microchip.com/downloads/en/devicedoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Summary.pdf#page=17">Microchip 订货表 §6.2</a> 中，-AU 为 10×10 mm、0.80 mm 间距的 TQFP，-MU 为 7×7 mm、0.50 mm 间距的 QFN。</td>
+<td>比对铜焊盘、引脚间距和中央裸露焊盘后决定完整料号。两种封装无法直接互换。</td>
+</tr>
+<tr>
+<td>3 · 电阻阻值</td>
+<td>页面 BOM 把 R1–R18 全部写为 1 kΩ。预览图中的 R1–R10 标为 10 kΩ，R11/R14 为 22 Ω，R12/R13 为 0 Ω，R15–R18 为 5.1 kΩ。</td>
+<td>不按网页合并值整批采购。核对每个位号、阻值、封装和是否装配。预览标值同样需要和实际版本对照。</td>
+</tr>
+<tr>
+<td>4 · 两路时钟</td>
+<td>U1 的 XTAL1/XTAL2 和 U3 的 XIN/XOUT 都标成 X+、X−。X1 标 16 MHz，X2 标 12 MHz。<a href="https://docs.easyeda.com/en/Schematic/Wiring-Tools/">立创标准版同名网络的连接规则</a> 意味着两组时钟有被连在一起的风险。</td>
+<td>在生产 PCB 上分别高亮两路时钟网络，确认各自仅连接对应的控制器和外围器件。</td>
+</tr>
+<tr>
+<td>5 · 旋钮 A/B</td>
+<td>预览左上 U1 第 37、36 脚 PF6、PF7 均标 EC11_1_A，右侧 SW1 却有 A、B 两个网络。</td>
+<td>从 SW1 两个相位分别追线至不同的 MCU 脚，和 QMK 配置逐一比对。只凭截图无法决定哪个脚接 B。</td>
+</tr>
+<tr>
+<td>6 · USB 数据线</td>
+<td>按预览图，R12/R13 连接 D+/D− 与 DP1/DM1，若两颗 0 Ω 都装上，有把集线器上游和下游端口直接相连的风险。</td>
+<td>核查是否属于可选旁路。装有 U3 时按实际网表与装配说明确认 R12/R13 是否留空，不直接照图贴装。</td>
+</tr>
+<tr>
+<td>7 · Type-C 角色</td>
+<td>预览中 USB3 接上游，USB2 接 U3 的 DP4/DM4 下游。两者的 CC1、CC2 都画成 5.1 kΩ 下拉。若 USB2 为固定供电下行口，需按供电端角色检查 Rp 和 VBUS 控制。<a href="https://www.ti.com/lit/eb/slyy228/slyy228.pdf#page=17">TI 的 Type-C 连接说明</a>解释了 Rp、Rd 和接入检测。</td>
+<td>核对 12 键板实际电路、CC 上拉逻辑、VBUS 接入控制、过流保护和整机供电预算。未经核实不要给外接设备供电。</td>
+</tr>
+</tbody>
+</table></div>
+<p>照片和原理图可用于理解功能。下单要看对应版本的可生产数据和装配说明。若手头只有图片，建议先解决第 1 项和第 2 项，避免拿错主板版本和芯片封装。</p>
+</article><footer><a href="../../00-从这里开始.html">回到资料首页 ↑</a><span>个人学习与制作　/　SG12 Rev A</span></footer></main></html>

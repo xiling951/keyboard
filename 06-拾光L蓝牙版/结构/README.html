@@ -1,0 +1,197 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="./"><title>拾光 12L · 机械 CAD 与复建</title><style>
+:root{--bg:#f6f7f2;--ink:#193837;--deep:#176a60;--weak:#5a706d;--line:#d4ded8;--paper:#fffefa}
+*{box-sizing:border-box}html{scroll-padding-top:26px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 'Segoe UI','Microsoft YaHei UI',sans-serif}
+a{color:var(--deep);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a8bfb5}
+a:hover{color:#bb4d54;text-decoration-color:currentColor}
+main,.shell{width:min(1180px,93%);margin:auto}header{padding:24px 0 20px}.shell,.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:700;letter-spacing:.065em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand:before{content:"";background:var(--deep);width:29px;height:23px;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 66%,0 66%)}
+code{font:12px Consolas,monospace;color:var(--weak);letter-spacing:.035em}
+.hero{background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:.86fr 1.17fr;align-items:stretch;border-radius:24px;overflow:hidden;}
+.lead{padding:clamp(24px,3vw,43px)}.lead p{color:var(--weak);line-height:1.78;margin:12px 0 22px}.lead strong{color:var(--ink)}
+h1{margin:7px 0 11px;letter-spacing:.01em;font-size:clamp(28px,3vw,41px);font-weight:660;line-height:1.35}
+a.poster{display:flex;background:#ebe6e1}a.poster img{display:block;width:100%;object-fit:cover;object-position:center;height:100%;min-height:300px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.button{background:var(--deep);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;display:inline-block;font-size:14px}
+.button:hover{background:#20433e;color:#fff}.button.light{color:var(--ink);background:#edf1eb}.button.light:hover{background:#e4eae4}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0}
+.facts div{display:flex;gap:1px;flex-direction:column;border-left:2px solid #aecfc5;padding-left:16px}.facts small{font-size:13px;color:var(--weak)}.facts b{font-size:20px;letter-spacing:.015em}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;margin-top:6px}
+nav{position:sticky;top:28px;align-self:start}nav a{display:block;text-decoration:none;color:var(--ink);padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+nav code{display:block;padding-bottom:10px}article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px clamp(18px,3vw,35px) 32px}
+h2{font-size:24px;letter-spacing:.01em;font-weight:650;margin:38px 0 16px;padding-top:32px;border-top:1px solid var(--line);line-height:1.42}
+article h2:first-child{margin-top:0;border:0}h3{font-size:18px;color:var(--deep);margin:32px 0 8px}
+p{margin:14px 0}ul,ol{padding-left:23px}li{margin:9px 0;padding-left:5px}li::marker{font-weight:700;color:var(--deep)}strong{font-weight:650}
+.scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.63}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#e8f0eb;font-size:13px;color:#255a50}
+td:first-child{font-weight:550;min-width:118px}td:nth-child(2){min-width:94px}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#f7f8f4}
+.photos,.sheets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sheets{grid-template-columns:repeat(3,1fr);margin:0 0 25px}.sheet,.pic{display:flex;flex-flow:column;text-decoration:none;color:var(--ink);overflow:hidden;border-radius:10px;background:white;border:1px solid var(--line)}
+.pic img,.sheet img{width:100%;display:block;margin:auto}.pic span,.sheet span{padding:10px 14px;font-size:13px;font-weight:610}.sheet span{font-size:12px;line-height:1.55;padding:8px}
+.pic:hover,.sheet:hover{border-color:var(--deep)}.pic:last-child{grid-column:1/-1}
+footer{padding:42px 0;color:var(--weak);font-size:13px}footer a{float:right}
+@media(max-width:920px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px}nav code{display:none}.hero{grid-template-columns:1fr}.poster{order:-1}a.poster img{min-height:0;height:auto}.facts{gap:14px;grid-template-columns:1fr 1fr}.facts b{font-size:17px}}
+@media(max-width:640px){.shell code{display:none}.sheets{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:1fr}body{font-size:14px}.hero{border-radius:16px}nav a{font-size:12px}h2{font-size:20px}.layout{gap:20px}.facts b{font-size:16px}td,th{padding:9px;font-size:13px}}
+@media print{body{background:white;font-size:10pt}header,nav,.actions,.sheets,.photos,footer,.poster,.facts,#gallery{display:none!important}.layout,.hero,main{display:block;width:auto}.hero,article{border:0;padding:0}.lead{padding:0}h2,h3{break-after:avoid;font-size:14pt}h2{margin:10px 0 4px;padding-top:15px}.scroll{overflow:visible}table,th,td{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+ main{max-width:1050px}article{padding-top:28px;margin-bottom:32px} h1{font-size:30px} pre{overflow-x:auto;padding:1.05em;background:#f2f5f2;border:1px solid #dae4de;border-radius:12px;line-height:1.55}</style></head><body><main><header class="row"><a href="装配说明.html" class="brand">拾光 12L · 装配手册</a><a href="原图对照.html">原图对照</a></header><article><h1>拾光 12L 结构包</h1>
+<p>先读<a href="装配说明.html">装配手册</a>。只想看看键盘，可以打开<a href="装配透视.html">离线装配透视</a>、<a href="原图对照.html">原图对照</a>和<a href="铭牌与描字纸.html">姓名纸样</a>。准备打印时看<a href="打印试装核对.html">首件与打印检查</a>，按<a href="分色排版/材料与打印费.html">分色排版</a>取一套 29 件。建议先做 C 整板。S 的 K1、K5、K9 需要手焊左架。</p>
+<p>原作没有公开外壳设计源档。这里的外形、键帽、旋钮和字牌依据原作图片与轴位重新建模。偏心指窝、握持纹、铭牌、装饰线和颜色都是重建设计。实拍图和模型对照见<a href="照片选件/选件说明.html">标点与误差</a>。尚未实物打印、插装或验收。</p>
+<h2>在机械 CAD 中使用</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>板型</th>
+<th>实际装配</th>
+<th>仅查钢网位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C 一体板</td>
+<td><a href="MCAD/SG12L-projectR5-Assembly.step">SG12L-projectR5-Assembly.step</a> · <a href="MCAD/SG12L-projectR5-Assembly.csv">分件明细</a></td>
+<td><a href="MCAD/SG12L-projectR5-StencilCheck.step">SG12L-projectR5-StencilCheck.step</a></td>
+</tr>
+<tr>
+<td>S 小板和左列手焊架</td>
+<td><a href="MCAD/SG12L-S-projectR5-Assembly.step">SG12L-S-projectR5-Assembly.step</a> · <a href="MCAD/SG12L-S-projectR5-Assembly.csv">分件明细</a></td>
+<td><a href="MCAD/SG12L-S-projectR5-StencilCheck.step">SG12L-S-projectR5-StencilCheck.step</a></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>按 <strong>STEP AP214、毫米、保留装配树和颜色</strong> 导入对应的 Assembly。建议保留实体间的独立边界。外接尺寸应为 <strong>134.30 × 102.40 × 42.68 mm</strong>，其中包含脚垫和最高的 E3。C 版用粉壳 F 帽，S 版用蓝绿壳数字帽，机械轴心完全相同，两套外观均可配两种主板。</li>
+<li>原点在 C 板框外接矩形的左上角，板顶 Z0，底 Z−1.60。沿用 Gerber 和右手坐标，X 向右，Y 正向朝远端进线口，Z 正向朝键帽。与本工程 placement.json、装配手册的正面坐标比较，<strong>Y 取负</strong>。S 板沿 X=22.5 起，保留整机基准，导入时不要单独居中。</li>
+<li>在 00_PCB 中找含实际钻孔和长槽的主板。01_Enclosure 有底盒、面壳、定位板、铭牌和 S 版左架。02_Fasteners 下为螺丝、套筒和足垫。03_Keys 与 04_Dials 可检查按键、字槽、D 轴和指窝。05_USB 中为插座壳、舌片和引脚，06_Population 按位号列出其他器件。S 另有 07_Wire_routes 表示手焊线通道。</li>
+<li>以十字轴和 D 轴中心检查配合，按键向下 4.0，旋钮按 0.8 下压并转满一圈。STEP 为松开位置的静态实体，未附约束或运动副。可直接打开<a href="核验/行程间隙.csv">行程校核</a>、<a href="核验/接口路径.txt">接口进出校核</a>、<a href="核验/装配间隙.txt">装配间隙</a>。旋钮转动占位使用最大外径，J1、J2 优先选 12 × 7.53 以内直头，J3 已按 17.5 × 10 复算。外接线头属于校核工具，不随整机常驻。J1、J2 按实物图采用口沿伸出 0.48，口心 Z−3.23。J3 口心 Z−5.65，局部槽底 Z−11.40，装配模型外伸按板图 2.00。接口路径另对插座外伸至 3.50 的包络进行检查。</li>
+<li>双色标记与主件分开，E4 下环与握持段分开。采购件按图纸重建外形、关键机械脚和安装面，简化内部结构、焊锡、螺纹、镀层、白油文字及非机械接点。机螺钉和自攻螺钉的公称牙径进入底孔，属于预期设计咬合。S 线束按折线路径展示，A3 的 16 条连接关系供查端子。只按 <a href="预览/A6-S版分支裁线.svg">A6 单尾分支图</a>初裁 22 段，含 6 根短尾，共 754 mm。静态 MCAD 模型只用于空间和安装核对，不能直接当作供应商零件生产图。</li>
+<li><strong>打印或切割仍取加工文件。</strong> STEP 由同一组参数重新拉伸、回转、放样和布尔切削，孔、圆柱与部分倒角采用解析曲面。E4 菱纹握持区在 STEP 中按最大直径 34 的圆柱建模，保守包络使整只钮的体积比精细 STL 大 4.31%。其余每台 28 件与 STL 的体积差均在 0.17% 内。纹路印刷细节、装饰和 D 孔尺寸以对应的 STL、3MF 与定位板 DXF 为加工依据。</li>
+</ol>
+<h3>叠看钢网与板框</h3>
+<p>单独打开同版 StencilCheck。00_PCB 为钻好孔的基板，另两组是 GTP 和 GBP <strong>开口的正实体</strong>。顶面从 Z0 到 +0.125，底面从 Z−1.725 到 −1.60。隐藏任一组可查看另一面，不要合并到整机。它们表示要开孔的位置，未建模钢片边框、实物焊膏塌落和回流后高度。由此文件直接下料会反转开窗含义。实际制作请用<a href="../钢网/README.md">同版钢网 ZIP</a>。</p>
+<p>本次基准为双层 R5。C、S 分别从<a href="../制板/C/SG12L-projectR5/Gerber.zip">整板制板包</a>和<a href="../制板/S/SG12L-S-projectR5/Gerber.zip">小板制板包</a>读取 GKO、PTH、NPTH、锡膏源图摘要。孔表按已包含过孔的 PTH 主文件统计，不重复叠加单独的 Via 钻孔层。C 共 296 孔，含 181 个过孔，S 共 288 孔，含 190 个过孔。各含 16 个腰形孔，另有 2 条长槽。对位模型用同工程手工钢网两面实际开窗。C 为 153 + 313，S 为 141 + 313。四层选项若沿用相同 1.60 mm 厚度、外形、器件及固定点，可沿用机壳。STEP 板上的过孔仍以双层 R5 为准。</p>
+<h3>回读结果</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th style="text-align: right;">分件实例</th>
+<th style="text-align: right;">回读实体</th>
+<th style="text-align: right;">无效实体</th>
+<th>回读外接尺寸 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C 整机</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">304</td>
+<td style="text-align: right;">0</td>
+<td>134.30 × 102.40 × 42.68</td>
+</tr>
+<tr>
+<td>S 整机</td>
+<td style="text-align: right;">302</td>
+<td style="text-align: right;">337</td>
+<td style="text-align: right;">0</td>
+<td>134.30 × 102.40 × 42.68</td>
+</tr>
+<tr>
+<td>C 钢网对位</td>
+<td style="text-align: right;">467</td>
+<td style="text-align: right;">467</td>
+<td style="text-align: right;">0</td>
+<td>125.70 × 93.80 × 1.85</td>
+</tr>
+<tr>
+<td>S 钢网对位</td>
+<td style="text-align: right;">455</td>
+<td style="text-align: right;">455</td>
+<td style="text-align: right;">0</td>
+<td>99.90 × 93.80 × 1.85</td>
+</tr>
+</tbody>
+</table></div>
+<p>各文件在单独进程中用 OCCT 的 STEPControl_Reader 读回。对每个实体运行 BRepCheck_Analyzer，核对实例树、尺寸、体积、文件结尾和哈希。共 1,563 个实体，四文件中导出前后加总体积最大相对差为 3.98 × 10⁻¹⁰。体积是分件求和，不能用于整机称重。检查器和导出器使用同一几何内核，尚未验证其他 CAD 软件导入。若软件把子装配展开成平级实体，可查同名 CSV 的分组、名称、位置和体积。</p>
+<p><a href="核验/位号与STEP实例.csv">按位号查整机</a>覆盖 C 板 159、S 板 153 个板图位号，合计 312 项，列出对应 STEP 组名、实例及右手坐标。<a href="核验/S版线束与STEP实例.csv">S 线束实例</a>按 A6 裁线 CSV 的行序编为 W01–W22。前六根是从单点到同网分支的短尾。例 T-L9_2 表示 T-L9.2，分支按含绝缘 Ø0.90 的球体留位，导线外径按 0.54 模拟。为便于逐件查看，分支附近约 1.10 mm 内将线头渐缩，J5、J6 的八个线端由 A6 预留的焊点延伸至 Z−1.635 的焊盘表面。该处形状用于显示接合关系，剥线长度、线芯直径与堆锡量由实际材料决定。U3 由模块基板与屏蔽罩两部分组成，TP 和 J4–J6 按裸焊盘表示。</p>
+<p><a href="核验/STEP回读.csv">STEP 回读汇总</a> · <a href="核验/打印件与STEP体积.csv">逐件体积对照</a> · <a href="MCAD/SG12L-projectR5-StencilCheck.csv">C 开窗表</a> · <a href="MCAD/SG12L-S-projectR5-StencilCheck.csv">S 开窗表</a>。<a href="核验/钢网开口与STEP实例.csv">按位号定位 920 个钢网开口</a>。在表中查板型和位号，再在 StencilCheck 中选择对应的 GTP 或 GBP 实例。U6.13 分作两窗，C 为 GTP_152、GTP_153，S 为 GTP_140、GTP_141。每份 STEP 旁的 JSON 记录版图、制板包、钢网与模型摘要、导入尺寸和体积误差。时间戳会随重建变化，重新导出后须重新回读。</p>
+<h2>在项目根目录核验</h2>
+<p>下面的 PowerShell 命令从 F:\键盘小礼物 运行。改名或移动项目时，保留 01-原作资料、06-拾光L蓝牙版、_work 的相对层级。仅做只读核验时，使用 Python 3.10 以上版本即可，无需安装 CAD 或 Blender。</p>
+<pre><code class="language-powershell">$src = '06-拾光L蓝牙版\结构\源文件'
+python -B -X utf8 &quot;$src\audit.py&quot;
+</code></pre>
+<p>该命令复核双层制板包和钢网来源、布局摘要、STEP 摘要及开口坐标、STL 闭合边、3MF 结构、已存的装配及截面记录和本地链接。请不要以 python -O 运行，几何脚本使用 assert 作为失败门限。只读模式不会重跑 CAD 几何或三维干涉，不会安装软件或联网。</p>
+<h2>重建方法与版本</h2>
+<p>工作环境为 Windows x64、CPython 3.11.9。工程目录有原先的 _work/deps 和 _work/sgl/mech 时会优先使用它们。可另建项目内独立环境安装固定版本，保留现有系统环境。如原工作站保留本轮构建归档，cad_kernel.py 在当前 Python 无 OCP 时，会自动尝试 _work/sgl/mech/step-run-R5/ocp。无需修改系统 PATH。移交其他电脑时按下列命令从 PyPI 安装，归档不能跨 Python 版本或操作系统复用。所有重建命令会改写结构下的同名输出，改参数前保留副本。</p>
+<pre><code class="language-powershell">$src = '06-拾光L蓝牙版\结构\源文件'
+$mech = '_work\sgl\mech'
+python -m venv &quot;$mech\venv-model&quot;
+$py = &quot;$mech\venv-model\Scripts\python.exe&quot;
+&amp; $py -m pip install --index-url https://pypi.org/simple -r &quot;$src\requirements-mech.txt&quot;
+&amp; $py -B -X utf8 &quot;$src\rebuild.py&quot; read-step
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>工作内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>audit</td>
+<td>只读核对当前文件，默认阶段</td>
+</tr>
+<tr>
+<td>read-step</td>
+<td>从已有 4 个 STEP 回读所有实体，更新回读摘要和 58 项打印件对照</td>
+</tr>
+<tr>
+<td>cad</td>
+<td>从 parts.py、设计和 R5 CAM 源重建四份 STEP，再回读</td>
+</tr>
+<tr>
+<td>print</td>
+<td>重建 STL、3MF、DXF、首件、照片选件、逐层检查和分色材料表</td>
+</tr>
+<tr>
+<td>fit</td>
+<td>重算整体干涉、接口进出、线束、轴耳、天线距离和相关图纸</td>
+</tr>
+<tr>
+<td>viewer</td>
+<td>重建 GLB、装配透视和多视角可见率、照片标定数据。离屏渲染需可用 OpenGL</td>
+</tr>
+<tr>
+<td>docs</td>
+<td>根据说明文档、模型字槽与 VIA 键位重建手册、描字纸和图像对照页</td>
+</tr>
+<tr>
+<td>models</td>
+<td>依次执行 print、fit、cad、viewer、docs，最后只读复核。静态 Cycles 图单独运行</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-powershell">&amp; $py -B -X utf8 &quot;$src\rebuild.py&quot; cad
+&amp; $py -B -X utf8 &quot;$src\rebuild.py&quot; fit
+&amp; $py -B -X utf8 &quot;$src\rebuild.py&quot; audit
+</code></pre>
+<p>S 线束从 <a href="核验/S版分支裁线.csv">A6 裁线数据</a>读取，若改了轴位、焊盘或接线，先执行 fit 刷新该表，再执行 cad。左架上的三个轴座、三颗灯和 H1、H2 随结构装入，S 的 PCB 位号表中没有这些手装件。H5 在 S 版只保留空孔。H4 默认使用金属螺钉。改用尼龙时，先按<a href="打印试装核对.html">选件说明</a>准备螺纹，再在模型树内替换 H4_screw，保留套筒。</p>
+<p>修改机械尺寸时，编辑<a href="源文件/parts.py">几何源文件</a>，查看<a href="源文件/rebuild.py">操作入口</a>，再按需运行 models。各阶段按单进程逐项启动，Windows 中建模最多用 3 个逻辑核心，渲染最多用 4 个，工作集约每 0.2 秒采样一次。默认 1,340 MiB 为脚本保护值，超过时会停止本轮子进程并报错。单次采样不等于系统保证的内存硬上限。本机分开运行四份导出作业的最大采样值约 481 MiB，单独回读最大约 413 MiB。CAD 正文在<a href="源文件/cad_kernel.py">三维内核桥接</a>、<a href="源文件/cad_sources.py">CAM 读取</a>、<a href="源文件/cad_export.py">分件导出</a>、<a href="源文件/cad_check.py">实体回读</a>及<a href="源文件/cad_summary.py">摘要对照</a>。钢网解析针对项目内的 R5 Gerber 语法和开孔策略。</p>
+<h3>依赖及来源</h3>
+<ul>
+<li><a href="https://pypi.org/project/numpy/2.2.6/">NumPy 2.2.6</a>、<a href="https://pypi.org/project/scipy/1.15.2/">SciPy 1.15.2</a> 用于数据与相机拟合，<a href="https://pypi.org/project/shapely/2.1.2/">Shapely 2.1.2</a> 处理二维轮廓。</li>
+<li><a href="https://pypi.org/project/manifold3d/4.0.0/">manifold3d 4.0.0</a>、<a href="https://pypi.org/project/mapbox-earcut/2.1.0/">mapbox-earcut 2.1.0</a>、<a href="https://pypi.org/project/trimesh/5.2.6/">trimesh 5.2.6</a> 生成、切割和验证制造网格，<a href="https://pypi.org/project/lxml/6.1.0/">lxml 6.1.0</a> 与 <a href="https://pypi.org/project/networkx/3.5/">NetworkX 3.5</a> 读取 3MF 及组装关系，<a href="https://pypi.org/project/ezdxf/1.4.2/">ezdxf 1.4.2</a> 复读定位板。</li>
+<li><a href="https://pypi.org/project/cadquery-ocp-novtk/7.8.1.1.post1/">cadquery-ocp-novtk 7.8.1.1.post1</a> 提供 Open CASCADE 7.8.1 的 Python 绑定，MCAD 直接调用 OCP，不需要额外安装 CadQuery GUI 或 VTK。</li>
+<li><a href="https://pypi.org/project/matplotlib/3.10.1/">Matplotlib 3.10.1</a> 用于 DejaVu Sans Bold 字槽，<a href="https://pypi.org/project/pillow/11.1.0/">Pillow 11.1.0</a> 输出离屏图，<a href="https://pypi.org/project/Markdown/3.8.2/">Markdown 3.8.2</a> 生成手册，<a href="https://pypi.org/project/psutil/7.2.2/">psutil 7.2.2</a> 记录工作集。</li>
+<li><a href="https://pypi.org/project/moderngl/5.12.0/">ModernGL 5.12.0</a>、<a href="https://pypi.org/project/glcontext/3.0.0/">glcontext 3.0.0</a> 做离屏颜色和投影像素统计。查看装配透视页仅需要支持 WebGL 2 和 gzip 解压的浏览器。</li>
+<li><a href="源文件/requirements-mech.txt">固定版本清单</a>与<a href="源文件/requirements-still.txt">可选静态图环境</a>。Blender Python 使用 <a href="https://pypi.org/project/bpy/4.5.4/">bpy 4.5.4</a> 和单独的 <a href="https://pypi.org/project/numpy/1.26.4/">NumPy 1.26.4</a>，不要与建模环境混装。</li>
+</ul>
+<h3>可选静态成品图</h3>
+<p>先运行 viewer，让 scene.py 和 photo_scene.py 写出 _work/sgl/mech/visual 的各版本数据。然后用独立环境无窗口渲染。可按编号指定局部图，也可重建所有视角。不同硬件、采样和降噪引起的像素差异不影响制造件。</p>
+<pre><code class="language-powershell">&amp; $py -B -X utf8 &quot;$src\rebuild.py&quot; viewer
+python -m venv &quot;$mech\venv-still&quot;
+$still = &quot;$mech\venv-still\Scripts\python.exe&quot;
+&amp; $still -m pip install --index-url https://pypi.org/simple -r &quot;$src\requirements-still.txt&quot;
+&amp; $py -B -X utf8 &quot;$src\rebuild.py&quot; stills --blender-python $still --views 03 04 08 10
+</code></pre>
+<p>内置 stills 命令使用 CPU 低负载路径。每张图保持原尺寸，以 36 次为采样上限并启用自适应采样。渲染时切成四块，接缝两侧各多算 48 像素。每一块由 Open Image Denoise 降噪，按 AgX 映射色彩，再由 Pillow 裁去重叠带并拼合，防止全帧降噪短时占用过高。以 04 为例，工作站用 4 个逻辑核心约 4 分钟，最大采样工作集约 1,168 MiB。若重建时资源吃紧，逐张指定编号，并关闭并行启动的其他渲染任务。</p>
+<p>照片选件对应的 ref00、ref02、ref03、ref04 是原作对照图，和通常编号 03、04 的整机接口视角不同。要重出全组，把末尾四个编号替换为 01 02 03 04 05 06 07 08 09 10 11 12 13 ref00 ref02 ref03 ref04。每个视角独立运行，上一张的灯光和隐藏状态不会带入下一张。</p></article></main></body></html>

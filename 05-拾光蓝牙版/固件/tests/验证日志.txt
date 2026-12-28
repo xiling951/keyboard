@@ -1,0 +1,15 @@
+Processing shiguang_s3 (platform: espressif32@7.0.1; board: esp32-s3-devkitc-1; framework: arduino)
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 4MB Flash
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+RAM:   [==        ]  19.0% (used 62140 bytes from 327680 bytes)
+Flash: [===       ]  30.3% (used 954685 bytes from 3145728 bytes)
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 36.63 seconds =========================
+PASS - initial UI, defaults, 518-byte binary round trip, input range checks
+PASS - emulated Web Serial HELLO, GET, PUT+GET, STATUS, TEST and disconnect
+PASS - ESP32-S3 image IDs, 4MB flash, offsets, NVS, app partition and SHA-256
+PASS - default key tables in app agree with the four editor layers
+PASS - original images match merged offsets and compiled BLE input sizes 8/2/5 bytes

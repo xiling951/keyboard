@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SG12L C 整板 G4 二次上电边界复核</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../../../工程入口.html">工程入口</a><a href="../../../../下单审查.html">下单审查</a><a href="../../../../下单审查.pdf">四页审查单 PDF</a><a href="../../../../核验/二次复核/上电/结论.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>SG12L C 整板 G4 二次上电边界复核</h1>
+<p><strong>未发现能从现有资料确认的必然反接、必然不起振或必然无法枚举。</strong> 本次只读 SG12L-projectG4/reopen 的 Netlist.net、Gerber 摘要和已有 CAM 核验结果，对照 C5 布局、原厂资料、固件源码和二进制。没有通电、插拔、模拟电路或验证 USB 合规。最需要首板验证的是 <strong>U5 关断时 U6 的故障脚状态、配置前输入电流和无线加外设时的供电余量</strong>。</p>
+<h2>1. 可能让两个外接口同时失效的地方</h2>
+<ol>
+<li><strong>上电自锁待排除。</strong> <a href="https://www.ti.com/lit/ds/symlink/tps25821.pdf">TPS25821 第 7.3.3 节</a>建议 FAULT 经 100 kΩ 上拉到 IN。图中 U6.5 同 U5.3 线与，R4 用 10 kΩ 上拉到 H33。3.3 V 时需吸收约 0.33 mA，低于 U6 的 1 mA 低电平测试电流，VPU 允许 0–5.5 V。手册列出的工作状态漏电参数不能直接代替 IN=0 的测试。若 U5 还未打开、PORT5=0 时 U6 钳住 RAW_OC_N，Q2 关断，U9 在延时后会向 Hub 持续报告过流。首板在不接任何外设的正常冷启动上，同时看 PON_N、PORT5、RAW_OC_N、OC_RC 和 OC_N。应见端口允许、供电建立、故障撤销，正常状态 RAW_OC_N 高、OC_RC 低、OC_N 高。若两口都没电，先按这个顺序定位。暂不建议直接换成上拉到 PORT5，该电源本身受 U5 控制。</li>
+<li><strong>上电和快重插。</strong> 5 V 阶跃、C17 初始放空时，Q1 栅极到 1.0 V 和 2.5 V 约需 5.0、16.0 ms。这两个点仅作时序标尺。R32 单独泄放时，栅极从 4.55 V 降到 1.0 V 约 335 ms，实际另有 R12 和上游电路。快拔插、VBUS 缓升或短暂压降时，不能假定 U4 总能重新延时。U4 入口 C16 名义已经 10 µF，后级 V5、V33、H33 的名义充电量约 314 µC。应分别测首次插上和快速重插的涌流、U4 输出、H33、V33、U3.EN 及 USB 重新枚举，不能只看稳态 USB 表。</li>
+<li><strong>U5 折返和滤波。</strong> <a href="https://atta.szlcsc.com/upload/public/pdf/source/20260518/11202443994CC8E8AD111F5D5C5E697B.pdf">CH217A</a> 低有效使能，U4 120 kΩ 名义 500 mA，U5 249 kΩ 名义约 241 mA。手册给出的 40%–65% 短路电流比例按 U5 名义值折算约 96–157 mA。若外设从接近零伏就强拉 100 mA，低端算例存在 PORT5 爬不起的可能。普通外设未必有这种负载特性。J3 直接接 PORT5，预插 J3 比 J2 更值得查。U5 驱动约 400 µF 名义电容，理想恒流至 5 V 约 8.3 ms。R33、C34 在 3.0 V、零初值和 <a href="https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf">SN74LVC1G14 的正向门限</a> 1.50–1.87 V 的条件下，报警延时约 32.6–45.9 ms。滤波能掩盖短时报警，不能补足电流。合适的受控电子负载测试需独立监测电压和电流，禁止直接短接端口。</li>
+</ol>
+<h2>2. 已排查的方向、角色与引脚</h2>
+<ul>
+<li>根据 <a href="https://www.wch.cn/downloads/CH334DS1_PDF.html">CH334U 专用 QSOP28 引脚图</a>，15/16 为上行 D−/D+，4/5 下行 4 去 J2，6/7 下行 3 去 J3，8/9 下行 2 经 R29/R30 各 22 Ω 去 C3，10/11 下行 1 去 U1。19 是专用 PSELF，接地选择总线供电。17 RESET#/CDP 内置上拉按手册留空。20 接 V5，13、21 同 H33 各有 1 µF。25 PWREN# 和 26 OVCUR# 均为低有效，U5.4 同为低有效。H33 与 U7 的 V33 分离。</li>
+<li><a href="https://www.lcsc.com/product-detail/C5280578.html">Y1 的采购型号</a> 是 12 MHz、12 pF 无源晶体。Y1.1 接 U2.3 XI，Y1.3 接 U2.2 XO，2、4 接地。XI/XO 平面线长约 7.61/4.81 mm，仅在背面，无过孔。CH334U 已有约 16 pF 的两只振荡电容，简化串联等效约 8 pF，余量依赖寄生。现图无额外两只负载电容，符合 WCH 参考做法。频差、启动裕量和寄生无法从长度证明。若 Hub 不出现，先测 U2 供电与复位，再用低输入电容探头检查 XO，避免普通重负载探头使振荡停止。</li>
+<li>J1 是受电上行，两只 5.1 kΩ 独立下拉到地。J2 是供电下行，U6.1、2、4 接 PORT5，3 接地选标准电流，9、11 分别接两个 CC，8 经 100 kΩ 0.5% 到地，12 接 TYPE5，10 和底部 13 接地。下游两条 CC 各约 5.06 mm、各一次换层。J2 不可假定空载有电。J3.1、2、3、4 为 PORT5、HAM、HAP、GND。三个 <a href="https://www.st.com/resource/en/datasheet/usblc6-2.pdf">USBLC6-2SC6</a> 的 1/6、3/4 成对，2 接地，5 分别接 VBUS、TYPE5、PORT5。C 接口的两组 D+、两组 D− 及独立 CC 通过四种组合断言，见 cc.csv。此处检验了网络，不代表连接器库本体、贴片方向和实物接触已核验。U6 未提供 TPS25820 才有的 VCONN 电源，首测请用已知合格的被动 USB 2.0 数据线。</li>
+</ul>
+<h2>3. STM32 和无线端首启</h2>
+<ul>
+<li>U1 的 BOOT 经 10 kΩ 下拉，NRST 10 kΩ 上拉并接 100 nF。PA11、12 为 USB D−、D+，PA9 到 GPIO4，PA10 由 GPIO5 驱动。QMK 选择 HSI48，board_init 开启 CRS 自动校准。通用 STM32F072 板文件关闭外部高速晶体。蓝牙构建启用 NO_USB_STARTUP_CHECK，正常调度路径无需等待 USB 主机。USB 挂起与无主机上电是两条不同路径。实际测试仍须确认 HSI48、USB SOF 锁定、挂起电流及唤醒。</li>
+<li><a href="https://documentation.espressif.com/esp32-c3-wroom-02_datasheet_en.pdf">C3 模组</a> IO2、IO8、IO9 分别 10 kΩ 上拉，EN 为 10 kΩ 和 1 µF。IO18/19 对应 D−/D+。应用在早期构造和 setup 中关掉编程口，ROM 和深睡恢复阶段可能短暂出现第二个 USB 设备。GPIO5 的业务回复须先收到正确的请求，有利于 PA10 保持安静。若 U1 DFU 失败，应先确认 Hub 工作和 BOOT 取样，观察 PA10 是否受干扰。可断电预接开关将 TP4.4 EN 保持接 TP4.1 地，让 C3 复位后重试 U1。TP4.6 仅量测，不引入调试器供电。</li>
+<li>QMK 延后约 1.7 秒打开灯和无线，<strong>不能延后 C3 ROM、Flash 与应用本身上电</strong>。有线收到停发确认后停止轮询，C3 要求运行超过约 2.7 秒、末次命令超过 1.2 秒等条件才进入深睡。首次插入后最初几秒与之后的稳态必须分开观察。</li>
+<li>静态二进制检查核对 U1 初始栈地址、复位入口、Flash 余量，U3 镜像头、分区表标志与合并镜像中 0x10000 处应用内容。没有执行实物下载。</li>
+</ul>
+<h2>4. 余量结论</h2>
+<p><a href="https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=199">USB 2.0 第 7.2 节</a> 的总线供电 Hub 配置前按 100 mA 规划，获得主机许可后才按最高 500 mA 评估。U1 的 100 mA 描述符不能限定整机电流。按 U1 与上拉合计 44.07 mA、Hub 85 mA 参考、辅助器件假定 10 mA、USB 与 BLE 同时工作白灯约 13.55 mA，U4 标称限流扣除上述部分后约剩 347.38 mA 供无线和外设共用。两口若各取 100 mA，剩余约 147.38 mA。此例混合偏高参考、估算与平均值。即使不接外设，整机布置也没有额外留出模组推荐的独立 0.5 A 供电能力。</p>
+<p>优先做空载、单口、双口、蓝牙发射叠加四组。同步看 J1 输入、U4 前后、U3 近端 3.0–3.6 V、U6 工作时输入至少 4.5 V、U2 的 H33 和枚举。持续限流、跌压、发热或反复重启立即断电。若目标升级为满负载及 USB 合规，首先重新设计供电预算和开关顺序，不能仅提高 R11 对应电流或延长告警时间。</p>
+<p>本目录内 cold_start.py 只使用 Python 标准库，重算将写 cc.csv 并打印结果。现有 check.txt 是实际执行输出。正式工程、固件和制板包均未改动。</p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

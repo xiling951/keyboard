@@ -1,0 +1,5 @@
+﻿编号,类别,规格,按需预算元,链接,说明
+X01,救援选件,立创开发板 CH340X USB 转 TTL，3.3 V 逻辑，Type-C,9.9,https://www.jlc-yx.com/products/detail/652776538883416065,U3 串口救援，TP4 的 GND、RX0、TX0 连接，收发交叉。仅接信号和地，J1 供电。
+X02,救援选件,支持 STM32F072 的 CMSIS-DAP，3.3 V SWD,9,https://www.taouq.com/id-4VpA8gJ9igtNRPn69eOiwwZuNtg-rkOPPMuMG98kKbzfJ/,TP1 备用。DAPLink CA 的聚合页优惠参考，购买前核实 SWD、接口电平和软件支持。
+X03,救援选件,救援板用第二条 USB 传数线,4,https://www.chuangzaomi.com/product/97540.html,与主板 J1 数据线同时使用，按救援板接口核规格。
+X04,救援选件,救援板物流，每笔预留,8,,按实际商家和收货地录入，合并发货避免重复。

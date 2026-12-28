@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>制板文件怎么选</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../工程入口.html">工程入口</a><a href="../../下单审查.html">下单审查</a><a href="../../下单审查.pdf">四页审查单 PDF</a><a href="../../制板/README.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>制板文件怎么选</h1>
+<p><strong>还未下单。先确认价格、孔位与生产稿，再决定是否打样。</strong> 每次只选下表的一份 Gerber，不能把两版、两种层数或钢网文件混合压缩。R5 与 G4 的外形、位置和元件按同一版型共用，铜层和板号有区别。改层数时必须切换文件。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>制板文件</th>
+<th>成品尺寸 mm</th>
+<th>丝印板号</th>
+<th>工艺</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主选 C 双层</td>
+<td><a href="../../制板/C/SG12L-projectR5/Gerber.zip">SG12L-projectR5</a></td>
+<td>125.7 × 93.8</td>
+<td>SG12L C5</td>
+<td>白油黑字，过孔盖油</td>
+</tr>
+<tr>
+<td>C 四层</td>
+<td><a href="../../制板/C/SG12L-projectG4/Gerber.zip">SG12L-projectG4</a></td>
+<td>125.7 × 93.8</td>
+<td>SG12L G4</td>
+<td>白油黑字或绿油白字，过孔塞油</td>
+</tr>
+<tr>
+<td>S 双层</td>
+<td><a href="../../制板/S/SG12L-S-projectR5/Gerber.zip">SG12L-S-projectR5</a></td>
+<td>99.9 × 93.8</td>
+<td>SG12L-S C5</td>
+<td>白油黑字，过孔盖油</td>
+</tr>
+<tr>
+<td>S 四层</td>
+<td><a href="../../制板/S/SG12L-S-projectG4/Gerber.zip">SG12L-S-projectG4</a></td>
+<td>99.9 × 93.8</td>
+<td>SG12L-S G4</td>
+<td>绿油白字，过孔塞油</td>
+</tr>
+</tbody>
+</table></div>
+<p>按当前需求，C 整板与原作形态最接近。S 版保持外壳和键位，左列需额外装架和接线。R5 可压低打样支出，G4 改善 USB 回流路径。G4 的阻抗与总线性能仍需实测。</p>
+<h2>与生产稿对齐</h2>
+<p>按版本打开一张 A3 审稿图。每份图绑定所选 Gerber.zip 的 SHA-256，包含 1∶1 钻孔定位图、USB-C 和 K11 的局部放大、孔槽数量和空白核对栏。按实际大小打印，先用尺复核 50 mm 校尺。以下是本地工程对照图，未取得实际生产稿。不要将 PDF、SVG 或核对图加入制板包。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>版型</th>
+<th>R5 双层</th>
+<th>G4 四层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C 整板</td>
+<td><a href="../../制板/审稿图/SG12L-projectR5.pdf">PDF</a> · <a href="../../制板/审稿图/SG12L-projectR5.svg">SVG</a></td>
+<td><a href="../../制板/审稿图/SG12L-projectG4.pdf">PDF</a> · <a href="../../制板/审稿图/SG12L-projectG4.svg">SVG</a></td>
+</tr>
+<tr>
+<td>S 省板</td>
+<td><a href="../../制板/审稿图/SG12L-S-projectR5.pdf">PDF</a> · <a href="../../制板/审稿图/SG12L-S-projectR5.svg">SVG</a></td>
+<td><a href="../../制板/审稿图/SG12L-S-projectG4.pdf">PDF</a> · <a href="../../制板/审稿图/SG12L-S-projectG4.svg">SVG</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>核对两只编码器接地耳与 J1 识别电阻间的阻焊桥，见 <a href="../../核验/二次复核/试装/J1焊接放大图.svg">J1 焊接放大图</a>。量产前还需排除贴装偏差、误差叠加和焊接工艺风险。</p>
+<h2>检查叠层和钻孔</h2>
+<ul>
+<li>统一选 FR-4、成品 1.6 mm、外层 1 oz、沉金 1 微英寸，单片 5 片、一款不拼板、不加 SMT 或钢网。详细选项见<a href="../../下单参数.json">原始试算参数转录</a>与<a href="../../下单审查.pdf">审查单</a>。</li>
+<li>R5 铜层从上到下为 GTL、GBL。G4 用 JLC04161H-7628，四层依次 GTL、G1、G2、GBL，G1 和 G2 均为整片地铜，内层 0.5 oz。认准内层文件的次序与预览，核对非地孔避空及天线区四层无铜。</li>
+<li>GKO 包含一条外轮廓和两条宽 1.60 mm 的内铣槽，C 每条全长 64.30 mm，S 每条全长 48.40 mm。均需铣透。16 个金属化槽在 PTH 表中，J1、J2 共 8 个，E1–E4 共 8 个。</li>
+<li>主 PTH 文件已包括所有过孔。带 Via 的单独钻孔文件描述同一组过孔，<strong>不能重复加工</strong>。C 为 223 个 PTH 记录，其中 181 个过孔，另有 73 个 NPTH 圆孔。S 为 232 个 PTH 记录，其中 190 个过孔，另有 56 个 NPTH 圆孔。</li>
+<li>专业版导出的 PcbInfo.txt 会把无铜孔与挖槽按编辑器图元分类。该摘要中的非金属化焊盘数不能代替无铜钻孔主表。以实际 DRL、GKO 及<a href="../核验/工艺对照/工艺合规说明.html">逐项孔槽核验</a>为准。</li>
+<li>同目录另有 IPC-D-356A 参考网表、设计网表、贴装表、BOM 与板信息。<strong>买料以<a href="../../采购/36项选型复核.csv">36 项选型表</a>为准。</strong> 原生 BOM 只有 35 组板上实装件，不含安装孔、单独接线焊盘、插入式轴体、壳帽和五金。部分料号字段仅有设计值，详见<a href="../核验/二次复核/采购/README.html">采购料号与正式网表</a>。可选<a href="../钢网/README.html">手焊钢网</a>单独核价。</li>
+</ul>
+<h2>给板厂的核对文字</h2>
+<p>以下文字供后续确认生产稿时选用，目前未发送。实际采用 S 版或 G4 时，先按所选文件更换版型、层数、孔数和尺寸。</p>
+<blockquote>
+<p>SG12L C5，双层白油黑字，1.6 mm，外层 1 oz，沉金 1 µin。请保留板内两条宽 1.60、全长 64.30 mm 的铣通槽和内侧天线缺口。请确认 16 个 G85 长槽按金属化槽处理。PTH 主表 223 条含 181 个过孔，另 73 个 NPTH 圆孔。请核对 J1、J2 的 Ø0.60 定位孔与最近地脚铜边约 0.2001 mm，能否保留推荐焊盘与开窗。请核对 MX 的 Ø1.75 与 Ø3.00 两孔间约 0.4648 mm、K11 中心孔至邻近过孔约 0.4905 mm。若需移孔、改铜、缩窗或改槽，烦请在生产前指出并提供图稿确认。请同时确认键盘板附加费、最终板费与交期。</p>
+</blockquote>
+<h2>对应证据</h2>
+<ul>
+<li>双层 <a href="../../核验/C/native/SG12L-projectR5/reopen/CAM回读.txt">C</a>　<a href="../../核验/S/native/SG12L-S-projectR5/reopen/CAM回读.txt">S</a></li>
+<li>四层 <a href="../../核验/C/native/SG12L-projectG4/reopen/CAM回读.txt">C</a>　<a href="../../核验/S/native/SG12L-S-projectG4/reopen/CAM回读.txt">S</a></li>
+<li><a href="../核验/二次复核/孔位/孔距二次核验.html">孔位复核</a>　<a href="../核验/工艺对照/四层工艺复核.html">四层工艺</a>　<a href="../核验/USB与电源/四层实板/README.html">四层回流核查</a></li>
+</ul>
+<p><a href="../../工程入口.html">回到工程入口</a></p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

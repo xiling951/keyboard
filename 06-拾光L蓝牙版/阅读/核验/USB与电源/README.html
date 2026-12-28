@@ -1,0 +1,427 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾光 L12 C5 · USB 和主电源回读</title><style>
+*{box-sizing:border-box}html{font-size:16px;color:#1c3540;background:#f3f6f5;scroll-behavior:smooth}
+body{font:1rem/1.85 "Microsoft YaHei","PingFang SC",Arial,sans-serif;margin:0;-webkit-print-color-adjust:exact;overflow-wrap:anywhere}
+nav{display:flex;align-items:center;justify-content:space-between;color:#133c42;padding:18px 0;flex-wrap:wrap;gap:8px}
+nav b{font:700 15px Consolas,monospace;letter-spacing:.09em}nav a{margin-left:18px}
+a{color:#00675f;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a24734}main,nav{width:min(1110px,94%);margin:auto}article{background:white;padding:48px min(6vw,70px);margin:0 auto 28px;border:1px solid #dbe5e4;border-radius:12px;box-shadow:0 3px 20px #10383807}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:#00665e;font-size:.84em;font-weight:700;border-bottom:2px solid #123e43;padding-bottom:10px}
+header span{font-family:Consolas,monospace;letter-spacing:.05em}header b{color:#9a4a2e}
+h1,h2,h3{color:#153842;line-height:1.4;font-weight:700}
+h1{font-size:2rem;margin:.8em 0 .6em}h2{font-size:1.36rem;margin:1.6em 0 .7em;color:#03615c}
+h3{font-size:1.06rem;margin:1.3em 0 .45em}p{margin:.75em 0}strong{color:#213e49}
+h1+p{background:#f0f7f6;border-left:4px solid #147067;padding:14px 19px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.90rem;line-height:1.64}
+th,td{border-bottom:1px solid #d5e1df;vertical-align:top;text-align:left;padding:9px 10px}th{color:white;background:#20494c;font-weight:600}
+tr:nth-child(even) td{background:#f2f7f6}th:first-child,td:first-child{font-weight:600}
+.tab{overflow:auto;margin:1em 0}pre,code{font:90%/1.65 Consolas,"Microsoft YaHei",monospace;color:#154852;background:#f0f5f6;border-radius:4px}
+code{padding:2px 4px}pre{overflow:auto;padding:14px;white-space:pre-wrap}
+li{margin:.55em 0;padding-left:4px}ol,ul{padding-left:1.55em}
+blockquote{margin:1em 0;padding:8px 20px;color:#5a453d;background:#faf4ef;border-left:4px solid #cc8163}
+img{max-width:100%;height:auto;display:block;margin:14px auto;border-radius:7px}
+footer{font-size:.82em;border-top:1px solid #9cb8b5;color:#4a6668;margin-top:30px;padding-top:12px}
+.review{max-width:930px}.review h1{font-size:1.75rem}.review h2{font-size:1.19rem}.review li{margin:.48em 0}
+.review ul{list-style:none;padding:0}.review td:first-child{min-width:7.5em}
+@media(max-width:700px){body{font-size:15px}article{padding:18px}nav a{margin:0 10px 0 0}h1,.review h1{font-size:1.5rem}td,th{min-width:6em;font-size:13px;padding:7px}table{width:max-content;max-width:1150px}.tab{overflow-x:auto}td{max-width:42vw}}
+@page{size:A4;margin:0}
+@media print{
+html{background:white}nav{display:none}main{width:100%;max-width:none!important}
+article{border:0;border-radius:0;box-shadow:none;margin:0;padding:14mm}
+article.review{width:210mm;height:296.65mm;break-after:page;margin:0;padding:13.3mm 14.6mm 12.5mm;position:relative;font:10.5pt/1.64 "Microsoft YaHei",sans-serif}
+article.review:last-child{break-after:auto}header{font-size:9.5pt;padding-bottom:3.1mm}
+.review h1{font-size:19pt;margin:4mm 0 3.9mm}.review h2{font-size:12.8pt;margin:5.1mm 0 2.2mm}
+.review h1+p{padding:2.7mm 3.4mm;border-left:1mm solid #147067}
+.review .tab{margin:2.6mm 0;overflow:visible}.review table{font-size:9.7pt;line-height:1.44}
+.review td,.review th{padding:1.85mm 1.9mm;min-width:0;vertical-align:middle}
+.review td:first-child{min-width:0}.review tr{break-inside:avoid}.review p{margin:2.5mm 0}
+.review footer{position:absolute;bottom:10.6mm;left:14.6mm;right:14.6mm;margin:0;padding-top:2.1mm;font-size:8.9pt}
+.review .links{font-size:9.1pt;line-height:1.5;margin-top:3mm}
+.review:nth-child(1) td:first-child,.review:nth-child(2) td:first-child{white-space:nowrap}
+.review:nth-child(2) table td{padding-top:2.25mm;padding-bottom:2.25mm}
+.review:nth-child(3) li,.review:nth-child(4) li{margin:2.6mm 0}
+.review:nth-child(4) ul{margin:1.2mm 0}
+a{text-decoration:none;color:#00655f} 
+}
+</style></head><body><nav><b>SHIGUANG　/　L12</b><div><a href="../../../工程入口.html">工程入口</a><a href="../../../下单审查.html">下单审查</a><a href="../../../下单审查.pdf">四页审查单 PDF</a><a href="../../../核验/USB与电源/README.md">原文</a></div></nav><main><article class="reading"><header><span>SHIGUANG L12　 /　 TECHNICAL NOTES</span><b>本地工程　·　未下单</b></header><h1>拾光 L12 C5 · USB 和主电源回读</h1>
+<p><strong>优先验证 C 整板。</strong> J1、J2、J3 到 Hub 的六条外部数据线都没有中途换层孔。两只 Type-C 座的正反插短接各约 2.666 mm。板内 U1、U3 的部分走线下方缺少连续接地铜，S 备用版更明显。现有资料足以安排样板试验，还不能保证 480 Mb/s、端口同时满载或挂起合规。</p>
+<p>若预算允许一次结构优化，优先给 C 整板做两层连续内地，在有了厂家叠层后复核高速段阻抗。若先用双层做一套，首轮让 J2、J3、J4 留空，再逐步接入低功耗外设。用户主要拿它当键盘时，板内全速设备正常还不能证明外部高速口达标。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>C 整板</th>
+<th>S 备用版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>走线与回流图</td>
+<td><a href="../../../核验/USB与电源/C/回流核对图.svg">C 核对图</a></td>
+<td><a href="../../../核验/USB与电源/S/回流核对图.svg">S 核对图</a></td>
+</tr>
+<tr>
+<td>两种插向</td>
+<td><a href="../../../核验/USB与电源/C/端点比较.csv">端点</a> · <a href="../../../核验/USB与电源/C/翻转分支.csv">分岔</a></td>
+<td><a href="../../../核验/USB与电源/S/端点比较.csv">端点</a> · <a href="../../../核验/USB与电源/S/翻转分支.csv">分岔</a></td>
+</tr>
+<tr>
+<td>非地投影与换层</td>
+<td><a href="../../../核验/USB与电源/C/回流缺口.csv">连续缺口</a> · <a href="../../../核验/USB与电源/C/换层回流.csv">地孔</a></td>
+<td><a href="../../../核验/USB与电源/S/回流缺口.csv">连续缺口</a> · <a href="../../../核验/USB与电源/S/换层回流.csv">地孔</a></td>
+</tr>
+<tr>
+<td>截面与线段</td>
+<td><a href="../../../核验/USB与电源/C/实际截面.csv">实际截面</a> · <a href="../../../核验/USB与电源/C/USB逐段.csv">逐段</a> · <a href="../../../核验/USB与电源/C/正负明细.csv">端脚</a></td>
+<td><a href="../../../核验/USB与电源/S/实际截面.csv">实际截面</a> · <a href="../../../核验/USB与电源/S/USB逐段.csv">逐段</a> · <a href="../../../核验/USB与电源/S/正负明细.csv">端脚</a></td>
+</tr>
+<tr>
+<td>V5 正极</td>
+<td><a href="../../../核验/USB与电源/C/V5主干.csv">主干</a> · <a href="../../../核验/USB与电源/C/V5逐段.csv">逐段</a> · <a href="../../../核验/USB与电源/C/V5口径对照.csv">新旧口径</a></td>
+<td><a href="../../../核验/USB与电源/S/V5主干.csv">主干</a> · <a href="../../../核验/USB与电源/S/V5逐段.csv">逐段</a> · <a href="../../../核验/USB与电源/S/V5口径对照.csv">新旧口径</a></td>
+</tr>
+<tr>
+<td>输入版本</td>
+<td><a href="../../../核验/USB与电源/C/来源摘要.csv">C 源摘要</a></td>
+<td><a href="../../../核验/USB与电源/S/来源摘要.csv">S 源摘要</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="四层对比.html">四层叠层对比</a> 单列了工厂参考参数、截面假设、奇模求解和边界敏感性。<a href="../../../核验/USB与电源/电流敏感性.csv">电流敏感性</a> 与 <a href="../../../核验/USB与电源/上电与供电算例.txt">充电算例</a> 可用于安排电子负载和示波器测试。</p>
+<h2>1. 从哪两个端点量</h2>
+<p>按 <a href="https://www.wch.cn/downloads/CH334DS1_PDF.html">CH334U 数据手册</a>对 U2 封装脚号逐项核对。下表每组写 D+、D−。USB-C 用 A6/A7 与 B6/B7 标记两种触点组合，实物用哪组要根据插头与 CC 状态判断。TVS 的两端焊盘之间已有板上走线，不再给它补一段假想器件长度。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>U2 脚</th>
+<th>串经位置</th>
+<th>另一端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 上行</td>
+<td>16、15</td>
+<td>TVS1，HUP、HUM</td>
+<td>J1 的 A6/A7 或 B6/B7</td>
+</tr>
+<tr>
+<td>J2 下行 4</td>
+<td>5、4</td>
+<td>TVS2，HCP、HCM</td>
+<td>J2 的 A6/A7 或 B6/B7</td>
+</tr>
+<tr>
+<td>J3 下行 3</td>
+<td>7、6</td>
+<td>TVS3，HAP、HAM</td>
+<td>USB-A 第 3、2 脚</td>
+</tr>
+<tr>
+<td>U1 下行 1</td>
+<td>11、10</td>
+<td>HKP、HKM</td>
+<td>STM32F072 第 33、32 脚，即 PA12、PA11</td>
+</tr>
+<tr>
+<td>U3 下行 2</td>
+<td>9、8</td>
+<td>HDP、HDM 经 R30、R29 各 22 Ω 至 C3_DP、C3_DM</td>
+<td>ESP32-C3 模组第 14、13 脚，即 GPIO19、18</td>
+</tr>
+</tbody>
+</table></div>
+<p>脚位坐标基于顶视图，X 向右，Y 向下，以毫米计。T 表示顶面，B 表示底面。分别从 U2 的焊盘中心沿 CAD 中心线行走，逐个处理 T 形接点和换层。所有 USB 端点均落在对应中心线上。下表单位 mm，正数表示 D+ 较长。中心线包括焊盘内已画的铜线，未加封装引线、插头、器件内部和过孔垂直长度。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>端点</th>
+<th>C 的 D+ / D−</th>
+<th>S 的 D+ / D−</th>
+<th>C / S 的长度差</th>
+<th>换层孔 D+ / D−</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 触点 A</td>
+<td>17.396 / 15.894</td>
+<td>17.396 / 15.894</td>
+<td>+1.503 / +1.503</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>J1 触点 B</td>
+<td>14.731 / 14.728</td>
+<td>14.731 / 14.728</td>
+<td>+0.003 / +0.003</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>J2 触点 A</td>
+<td>18.003 / 16.496</td>
+<td>17.603 / 16.096</td>
+<td>+1.506 / +1.506</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>J2 触点 B</td>
+<td>15.337 / 15.331</td>
+<td>14.937 / 14.931</td>
+<td>+0.006 / +0.006</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>32.624 / 32.644</td>
+<td>32.370 / 32.384</td>
+<td>−0.020 / −0.013</td>
+<td>0 / 0</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>16.431 / 16.722</td>
+<td>16.431 / 16.722</td>
+<td>−0.2915 / −0.2915</td>
+<td>2 / 0</td>
+</tr>
+<tr>
+<td>U3 至电阻前</td>
+<td>41.312 / 41.312</td>
+<td>41.312 / 41.312</td>
+<td>0 / 0</td>
+<td>1 / 1</td>
+</tr>
+<tr>
+<td>U3 电阻后</td>
+<td>2.970 / 2.970</td>
+<td>2.970 / 2.970</td>
+<td>0 / 0</td>
+<td>1 / 1</td>
+</tr>
+<tr>
+<td>U3 合计</td>
+<td>44.282 / 44.282</td>
+<td>44.282 / 44.282</td>
+<td>0 / 0</td>
+<td>2 / 2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>J1、J2 为什么不能直接用正负两网总长相减？</strong> 同一网络上有两个备选触点。以 J1 为例，P 端共用 14.731 mm，M 端共用 13.978 mm。J2 共用段 C 为 15.337 / 14.581 mm，S 为 14.937 / 14.181 mm。四种布置在分岔后的结构相同。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>极性</th>
+<th style="text-align: right;">分岔到 A 的支路</th>
+<th style="text-align: right;">分岔到 B 的支路</th>
+<th style="text-align: right;">两触点间短接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D+</td>
+<td style="text-align: right;">2.66569</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.66569</td>
+</tr>
+<tr>
+<td>D−</td>
+<td style="text-align: right;">1.91569</td>
+<td style="text-align: right;">0.75000</td>
+<td style="text-align: right;">2.66569</td>
+</tr>
+</tbody>
+</table></div>
+<p>P 的分岔恰好在 B6 中心。M 的分岔在距 B7 中心 0.75 mm 的干线上。当 A 组接通时，B7 这一小段成为悬支。当 B 组接通时，A6 和 A7 两支成为悬支。两网全长相减约 0.75 mm，恰好掩盖了 A 插向约 1.5 mm、B 插向接近零的差异。两触点短接长度低于 <a href="https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=69">USB Type-C 规范 R2.0 第 68–69 页</a>建议的 3.5 mm，余量约 0.834 mm。此条只管同极触点间的短接。长度较短不能消除支路反射，也不能代替整条链路验收。</p>
+<p>U1 的 HKP 跨两次层。按 1.6 mm 板厚给每个通孔简单补 1.6 mm 纵向距离，几何差会从 −0.2915 mm 变成 +2.9085 mm。这项换算不能当作传播时差。U3 的正负两条线上各有两次换层，各自另有 1.66 mm 的 22 Ω 电阻焊盘中心距。若只为画尺寸链，可把 44.282、3.2、1.66 相加为约 49.142 mm，两极相同。铜长和阻抗计算均未把电阻体当作铜线。</p>
+<h2>2. 回流投影和局部风险</h2>
+<p>用 Gerber 与钻孔恢复两面的实际铜形状，扣除钻孔，再通过电镀孔、焊盘与网络名识别地铜。将每一段信号中心线投影到另一面，统计落在非 GND 区域的长度。相邻同面线段的连续中断合并，换层处重新起算。缺口 CSV 给出起止坐标和对面的其他网络。投影仅筛查高频回流可能绕路的位置。共面地、差分对彼此、相邻地孔也可承担部分回流。反过来，宽度很窄的接地铜即使碰到投影也未必是良好参考。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>端点</th>
+<th>C 累计非地 D+ / D−</th>
+<th>S 累计非地 D+ / D−</th>
+<th>需要看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 A</td>
+<td>1.683 / 1.462</td>
+<td>1.871 / 1.662</td>
+<td>TVS1 下方与 VBUS 交叉，另有 D+ 母座支路局部缺地</td>
+</tr>
+<tr>
+<td>J1 B</td>
+<td>0.936 / 1.462</td>
+<td>1.124 / 1.662</td>
+<td>同样经过 VBUS 交叉</td>
+</tr>
+<tr>
+<td>J2 A</td>
+<td>1.326 / 0.959</td>
+<td>1.697 / 0</td>
+<td>C 的 TYPE5 与 PON_N，S 的 TYPE5 和座侧局部空隙</td>
+</tr>
+<tr>
+<td>J2 B</td>
+<td>1.326 / 0.959</td>
+<td>1.093 / 0</td>
+<td>最长单处约 1.33 mm</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>1.110 / 1.995</td>
+<td>1.859 / 2.319</td>
+<td>含末端信号焊盘和自身通孔。另有 PORT5，S 还叠加 PON_N</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>10.725 / 10.248</td>
+<td>15.593 / 11.911</td>
+<td>穿过旋钮、矩阵、灯链、串口和电源信号密集区</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>15.284 / 16.440</td>
+<td>19.546 / 22.361</td>
+<td>前后两段均计入，串阻区不作投影</td>
+</tr>
+</tbody>
+</table></div>
+<p>板外三口仅比较走线时，最长连续缺口不超过 1.67 mm。对 J3 应将端子自身孔环和其他网络横穿分开看。C 在 J3 的 D− 下方另有一段约 0.84 mm 的 PORT5 和间隙。板内路径连续中断更长。U1 的 C 版 D− 最长约 8.89 mm，S 版 D+ 最长约 8.70 mm。U3 的 C 版最长约 3.12 mm，S 版 D− 最长约 6.58 mm。U1、U3 板内均是 USB 全速，其中 U3 常规使用时会释放 USB 引脚，只在启动或下载阶段需要关注。外设口与主机之间支持 USB 2.0 高速，需以 480 Mb/s 实际传输单独验证。</p>
+<p><strong>新增的地孔改善了换层点的局部回流距离。</strong> 两版 U3 靠 Hub 的 D+ / D− 换层点到最近地孔中心约 1.66 / 0.88 mm，靠模组的两个换层点约 2.37 / 0.90 mm。U1 的两个 D+ 换层点在 C 为约 2.42 / 2.60 mm，S 为约 2.80 / 1.58 mm。距离按孔中心计算，没有把最近地孔自动认作高频回流的最短电气路径。地孔能让两面地连接得更近，不能填满横跨编码器和电源网络的参考面缺口。</p>
+<h3>哪些地方值得改</h3>
+<ol>
+<li><strong>量产前优先解决高速口连续参考和截面。</strong> 在 J1、J2 的保护器附近，优先让 VBUS、TYPE5 和 PON_N 避开 D+/D− 正下方。若要保留所有外层布线，首选增加两层内地。按 <a href="https://www.ti.com/lit/ds/symlink/bq24392-q1.pdf#page=13">TI USB 2.0 布线建议</a>确认 90 Ω 差分目标与参考面。普通两层板、12 Mb/s 键盘能识别，都不能证明高速眼图足够。</li>
+<li><strong>J3 优先恢复并行关系。</strong> Y=37 mm 时，两条 0.25 mm 线的边距 0.22 mm。Y=34.2 mm 的 HAM 绕行使 C 的局部边距达到 2.85 mm，S 达 2.92 mm。回读的几何差只有百分之几毫米，仍存在局部耦合突变。下一版可缩短单线独立绕行，并与 TVS3 两侧的过渡一起调整。避免单纯追求更小的网长差。</li>
+<li><strong>U1 和 U3 要分别验证启动模式。</strong> 若有布局余量，优先减少 U1 单边换层，或让两线同行、参考地就近转换。U3 的下载路径应测试反复复位、冷启动和大文件校验。已改善当地孔距，保留 TP4 UART0 和 TP1 SWD 作为救援。</li>
+</ol>
+<h2>3. V5 分段压降</h2>
+<p>设计铜厚未实测。按 20°C、铜厚 0.035 mm、电阻率 0.01724 Ω·mm²/m，逐段用 R(mΩ)=0.01724×长度(mm)/(宽度(mm)×0.035) 求和。将同层同网中心线在 T 接点切开，换层孔以中心相接，取通往目标焊盘的最小估阻中心线路径。源与目标均选各焊盘内离中心最近的布线端点，偏差小于 0.09 mm。未算孔壁、负极回流、焊盘展宽、开关、线缆、连接器、铜厚变化和并联分流。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>U4.1 出发</th>
+<th>C 长度 / 线阻</th>
+<th>S 长度 / 线阻</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到 U2.20</td>
+<td>18.537 mm / 21.246 mΩ</td>
+<td>18.537 mm / 21.246 mΩ</td>
+<td>最后 2.4 mm 为 0.33 mm 线，前面为 0.45 mm，换层一次</td>
+</tr>
+<tr>
+<td>到 U5.6</td>
+<td>50.242 mm / 54.995 mΩ</td>
+<td>49.676 mm / 54.376 mΩ</td>
+<td>0.45 mm，换层两次</td>
+</tr>
+<tr>
+<td>到 U7.1</td>
+<td>44.756 mm / 48.990 mΩ</td>
+<td>44.756 mm / 48.990 mΩ</td>
+<td>0.45 mm，换层一次</td>
+</tr>
+</tbody>
+</table></div>
+<p>原接触图算法把经过的铜线对象算整段。在 B(101,21.6) 横线中途转向 U2 时多计了 C 的 14.30 mm 和 S 的 13.90 mm。相反，该算法在 U7 入口会因铜边相接或进入焊盘而跳过 0.40 和 0.30 mm，得到约 44.06 mm。新表统一按线心计，不再把旧值当成统一的上界。</p>
+<p>三路前 11.815 mm 共用，到 B(97.3,20.1) 分出 U7。U2、U5 再共用约 4.321 mm。以只考虑 Hub 85 mA、下游 200 mA、稳压器支路 175 mA 的树形算例，第一段走 460 mA，第二段走 285 mA，两段分别降约 5.95、1.35 mV。C 的 U2、U5、U7 各自到达点相对 U4.1 的铜线压降约 7.60、14.76、12.26 mV。S 的 U5 约 14.64 mV。真实的 V5 还有灯、电源去耦和逻辑支路。这个算例只为说明共享段怎样计流。</p>
+<p><a href="https://atta.szlcsc.com/upload/public/pdf/source/20260518/11202443994CC8E8AD111F5D5C5E697B.pdf">CH217A 手册</a>在 500 mA 条件给出的典型导通电阻为 70 mΩ，单只 U4 在该测试点约降 35 mV。J2 还经过 U5 与 U6，U3 还经过 U7，输入电缆及地回流都会再降压。建议优先查开关和供电端的瞬态，再决定是否需要加宽几十毫米的主干。</p>
+<h2>4. 500 mA 限流下的启动与使用</h2>
+<p><strong>现阶段按键盘加低功耗键鼠验证。</strong> U4 的 120 kΩ 设定约 500 mA，U5 的 249 kΩ 设定约 241 mA。J2 和 J3 共用 U5，U4 还承担两个主控、Hub 和 LED。按 <a href="https://www.alsa-project.org/files/pub/datasheets/usb/usb_20.pdf#page=199">USB 2.0 §7.2.1</a>，总线供电 Hub 在上游配置前按一个 100 mA 单位负载，成功配置并有相应上游能力时按最多 500 mA，每个下行端口只按一个单位负载规划。U1 的 100 mA 描述符不能覆盖整机。即使用大电流移动电源，板上 U4 仍会限流。</p>
+<h3>冷启动的先后顺序</h3>
+<ol>
+<li>J1 接入时 VBUS 直接看到 C16 标称 10 µF。Q1 门极的 RC 推迟 U4 打开，快速拔插时初值不同，实际浪涌需测量。软件无法消除这一阶段电流，也无法用一个固定延时确定 Hub 已经配置。</li>
+<li>U4 打开后，V5 名义 30.8 µF，V33 名义 46.3 µF，H33 名义 2.1 µF。按线性稳压器净输出电荷粗算约 313.72 µC，若全部用 500 mA 给电容充电约 0.627 ms。计算没有包含动态负载、限流折返、稳压器软启动和电容偏压效应。</li>
+<li>Hub 的 PON_N 使 U5 开启，PORT5 名义 400.1 µF。5 V 时约需 2000.5 µC，按 240.96 mA 恒流约 8.30 ms。按手册 40%–65% 短路电流比例作线性插值，空载约 10–13 ms。若取最低 40%，初始可用约 96 mA，叠加持续 80 mA 后示例约 31.6 ms，预接 100 mA 理想恒流负载会起不来。实际键鼠的启动电流随电压变化，不应把此结果直接当作兼容清单。Q2/U9 只推迟故障上报，U5 本身仍然限流。</li>
+<li>U1 固件从串口初始化起等待约 1.7 秒才允许亮灯或向 U3 请求启用 BLE，无论上次记忆的是有线还是蓝牙。有线输入可以在 USB 枚举成功后先行。记忆 BLE 时保留无线选择，不会临时向 USB 主机输出按键。定时器跨零后不会重复等待。U3 的 CPU、ROM 和 USB 启动仍会随供电启动。等待期不能保证上游一定及时完成配置。</li>
+<li>稳态有线模式，C3 收到关闭请求且完成断开后会尝试深睡。检测到已配置 USB 主机挂起时，U1 会关灯、撤去旋钮上拉与行驱动、停用蓝牙并尝试 STOP。对挂起电流需要看整个 J1 入口及进入时间，包含 Hub、稳压器、灯的静态电流和 C3 停机延迟。上电后始终无 USB 主机时，固件允许蓝牙从外供电启动。</li>
+</ol>
+<h3>还可接多少负载</h3>
+<p>下面使用偏高的 Hub 85 mA 典型参考、U1 和上拉组 44.074 mA 保守估算、其他器件 10 mA 假设预留。24 灯满白的平均限幅折算有线约 20.33 mA，USB 与 BLE 同时工作时约 13.55 mA。材料参数和灯光上限见<a href="../../固件/独立电气复核.html">固件电气复核</a>。电流单位均为 mA。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th style="text-align: right;">无外设</th>
+<th style="text-align: right;">下游合计 100</th>
+<th style="text-align: right;">下游合计 200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有线，C3 已深睡</td>
+<td style="text-align: right;">159.4</td>
+<td style="text-align: right;">259.4</td>
+<td style="text-align: right;">359.4</td>
+</tr>
+<tr>
+<td>USB 供电且 BLE 工作，假设 C3 80</td>
+<td style="text-align: right;">232.6</td>
+<td style="text-align: right;">332.6</td>
+<td style="text-align: right;">432.6</td>
+</tr>
+<tr>
+<td>同上，假设 C3 150</td>
+<td style="text-align: right;">302.6</td>
+<td style="text-align: right;">402.6</td>
+<td style="text-align: right;">502.6</td>
+</tr>
+<tr>
+<td>同上，代入另一测试环境的 C3 262</td>
+<td style="text-align: right;">414.6</td>
+<td style="text-align: right;">514.6</td>
+<td style="text-align: right;">614.6</td>
+</tr>
+</tbody>
+</table></div>
+<p>80 和 150 是负载敏感性取点。262 来自<a href="https://github.com/espressif/esp-idf/blob/master/examples/bluetooth/nimble/power_save/README.md">乐鑫 NimBLE 示例</a>另一套配置下的峰值参考。没有本板的空口发射电流记录，表中各项还混用了典型值、平均值和峰值。425 mA 这一附加比较列仅表示把 500 mA 人为减去 15% 的情景，手册没有为这只 120 kΩ 电阻给出这样的保证下限。用低占空比调光只能减小平均值，无法保证每一瞬间的开关电流。</p>
+<p><a href="https://documentation.espressif.com/esp32-c3-wroom-02_datasheet_en.pdf">C3 模组手册表 6-2</a>要求模块供电源具备至少 0.5 A 的供应能力。整板共享这一名义限流值，无法证明模组独享规定的能力。<strong>如要保证全工况，应增加具备明确输入能力判定的独立供电方案，并重新分配下游预算。</strong> 只把 U4 阈值调高、换更粗电缆或增加输入电容都不能解决未枚举的上游供电许可。当前 U1 也未接 Hub 端口管理和电流检测信号，不能靠固件准确获知两个下行负载。</p>
+<h2>5. 实板上先做哪几项</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>方法与验收依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 无下游设备</td>
+<td>J2、J3、J4 留空。在带保护的 J1 电源和数据条件下测上电浪涌、U4 前后、U3.1 近端、Hub 电源和复位。分别用记忆 USB 与记忆 BLE 冷启动。记录插电、枚举、PON_N、灯亮和无线启动时间。U3 近端应维持在 3.0–3.6 V 工作范围</td>
+</tr>
+<tr>
+<td>2. 按压与刷机</td>
+<td>先验证 U1 DFU 写入和校验，再试 USB 输入、VIA、挂起恢复。U3 用 ROM USB 下载重复写后校验。看实际 USB 速率与系统日志，排除 eFuse 改动、意外断开和反复复位</td>
+</tr>
+<tr>
+<td>3. 两个外设口</td>
+<td>先单接低功耗键鼠，再试两口。J2 正反插要检测到对端才给电，移除后检查 VBUS 释放。用受控负载逐步增加，监测 U5、U6 输入、PORT5、TYPE5 和 RAW_OC_N/OC_N。分别试预接冷启动与热插拔。故障测试用实验电源和电子负载，避免直接短接电脑 USB 口</td>
+</tr>
+<tr>
+<td>4. 蓝牙和灯同步</td>
+<td>在 C3 配对、发射、重连及 24 灯满白时，同步抓取 J1 电流和 V33 最低值，检查蓝牙与 Hub 均不重启。记录已配置主机挂起和恢复电流。若峰值超出限流或 V33 下探，先去掉外设、关闭灯光再分别复现，不把偶发掉线只归为软件问题</td>
+</tr>
+<tr>
+<td>5. 高速口</td>
+<td>用有实际高速能力且满足端口预算的设备或隔离供电测试夹具，J1、J2 四种插向组合各做持续读写和数据校验。J3 也分别测试 J1 的两种插向。记录实际协商速率，检查降速、重试、复位、数据错误。量产前用 USB 高速测试夹具、眼图和 TDR 验收</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6. 复现</h2>
+<p>本目录按 Python 3.11、gerbonara 1.5.0、Shapely 2.1.2、NumPy 2.4.6、SciPy 1.17.1 运行。需保留 <code>设计/camcheck.py</code>、相关设计依赖、两版 <code>电路/.../layout.json</code>，以及各自 <code>核验/C/native/SG12L-projectR5/reopen</code> 和 <code>核验/S/native/SG12L-S-projectR5/reopen</code> 的导出数据与清单。以本目录为工作路径依次运行下列命令。</p>
+<pre><code class="language-powershell">python -X utf8 -B inspect_paths.py
+python -X utf8 -B plot_paths.py
+python -X utf8 -B power_model.py
+python -X utf8 -B field_example.py
+python -X utf8 -B stackup.py
+</code></pre>
+<p>第一项复用板级核验的 CAM 读铜和导通函数，直接从原生导出的 GTL、GBL 和钻孔图形识别 GND，另写图搜索、端点拆分、回流分析及截面求交。原目录若有 CAM.json 会比对已有数据。端点、分支、网长和缺口之和互相校验。五项脚本仅在本目录生成派生表和图，不写 PCB 或原始 ZIP。更换材料、走线或版本时需要重新审核说明中的结论。</p><footer><span>未做实物验收。配套链接见同目录的下单审查.html。</span><span>拾光 L12　·　工程资料</span></footer></article></main></body></html>

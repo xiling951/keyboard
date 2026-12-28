@@ -1,0 +1,15 @@
+test_all_16_taps_release_and_no_hold_repeat (__main__.Simulate.test_all_16_taps_release_and_no_hold_repeat) ... ok
+test_both_directions_for_each_encoder (__main__.Simulate.test_both_directions_for_each_encoder) ... ok
+test_concurrent_events (__main__.Simulate.test_concurrent_events) ... ok
+test_diagnostic_never_sends_hid (__main__.Simulate.test_diagnostic_never_sends_hid) ... ok
+test_invalid_configuration_and_missing_hid (__main__.Simulate.test_invalid_configuration_and_missing_hid) ... ok
+test_pico_pin_order_and_debounce (__main__.Simulate.test_pico_pin_order_and_debounce) ... ok
+test_retry_failed_release_without_repeating_press (__main__.Simulate.test_retry_failed_release_without_repeating_press) ... ok
+test_reversed_direction_and_burst_limit (__main__.Simulate.test_reversed_direction_and_burst_limit) ... ok
+test_startup_and_overflow_discard (__main__.Simulate.test_startup_and_overflow_discard) ... ok
+test_uf2_metadata_structure_and_hash (__main__.Simulate.test_uf2_metadata_structure_and_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.012s
+
+OK

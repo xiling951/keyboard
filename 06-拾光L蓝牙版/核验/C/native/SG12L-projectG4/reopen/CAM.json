@@ -1,0 +1,296 @@
+{
+  "revision": "SG12L-projectG4",
+  "gerber_sha256": "caed7f7cec848eb06b56a2de1f0b56b88b75450ac56e18c6f98b7fb909b28718",
+  "layout_sha256": "dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a",
+  "copper_layers": 4,
+  "inner_files": [
+    "Gerber_InnerLayer1.G1",
+    "Gerber_InnerLayer2.G2"
+  ],
+  "outline_mm": [
+    125.7,
+    93.8
+  ],
+  "area_mm2": 8094.148,
+  "outline_error_mm": 0.000238,
+  "slots": 2,
+  "antenna_edge_clearance_mm": 0.1932,
+  "vias": 181,
+  "plated_lands": 42,
+  "non_plated": 73,
+  "metal_slots": 16,
+  "ipc_records": 729,
+  "flying_probe_entries": 590,
+  "pcb_pins": 540,
+  "pads": 548,
+  "T_copper_to_edge_mm": 0.35786,
+  "T_rf_clearance_mm": 0.6953,
+  "B_copper_to_edge_mm": 0.34668,
+  "B_rf_clearance_mm": 0.6235,
+  "G1_copper_to_edge_mm": 0.35786,
+  "G1_rf_clearance_mm": 0.5513,
+  "G2_copper_to_edge_mm": 0.35786,
+  "G2_rf_clearance_mm": 0.5513,
+  "coverage": [
+    [
+      1378,
+      1378
+    ],
+    [
+      1901,
+      1901
+    ]
+  ],
+  "real_nets": 109,
+  "nc": 33,
+  "opens": {},
+  "shorts": {},
+  "floating": [],
+  "G1_ground": {
+    "joined": 68,
+    "area_mm2": 6901.124,
+    "islands": 1,
+    "npth": 0.34055,
+    "loose": [],
+    "via": [
+      0.33124,
+      "v16"
+    ],
+    "pth": [
+      0.62144,
+      "J3.2"
+    ]
+  },
+  "G2_ground": {
+    "joined": 68,
+    "area_mm2": 6901.124,
+    "islands": 1,
+    "npth": 0.34055,
+    "loose": [],
+    "via": [
+      0.33124,
+      "v16"
+    ],
+    "pth": [
+      0.62144,
+      "J3.2"
+    ]
+  },
+  "HUM": {
+    "track_mm": 16.6438,
+    "vias": 0,
+    "reference_gap_mm": 0.0,
+    "gaps": []
+  },
+  "HUP": {
+    "track_mm": 17.3964,
+    "vias": 0,
+    "reference_gap_mm": 0.0,
+    "gaps": []
+  },
+  "HCM": {
+    "track_mm": 17.2465,
+    "vias": 0,
+    "reference_gap_mm": 0.0,
+    "gaps": []
+  },
+  "HCP": {
+    "track_mm": 18.0029,
+    "vias": 0,
+    "reference_gap_mm": 0.0,
+    "gaps": []
+  },
+  "HAM": {
+    "track_mm": 32.6436,
+    "vias": 0,
+    "reference_gap_mm": 1.1575,
+    "gaps": [
+      [
+        1,
+        [
+          111.79,
+          47.18,
+          112.26,
+          47.65
+        ],
+        0.667
+      ],
+      [
+        1,
+        [
+          112.26,
+          47.65,
+          112.75,
+          47.65
+        ],
+        0.49
+      ]
+    ]
+  },
+  "HAP": {
+    "track_mm": 32.6238,
+    "vias": 0,
+    "reference_gap_mm": 1.1102,
+    "gaps": [
+      [
+        1,
+        [
+          111.92,
+          48.97,
+          112.6,
+          49.65
+        ],
+        0.96
+      ],
+      [
+        1,
+        [
+          112.6,
+          49.65,
+          112.75,
+          49.65
+        ],
+        0.15
+      ]
+    ]
+  },
+  "HDM": {
+    "track_mm": 41.3119,
+    "vias": 1,
+    "reference_gap_mm": 1.1129,
+    "gaps": [
+      [
+        1,
+        [
+          101.81,
+          26.14,
+          101.81,
+          26.7
+        ],
+        0.556
+      ],
+      [
+        0,
+        [
+          101.81,
+          26.7,
+          101.81,
+          27.26
+        ],
+        0.556
+      ]
+    ]
+  },
+  "HDP": {
+    "track_mm": 41.3119,
+    "vias": 1,
+    "reference_gap_mm": 1.1567,
+    "gaps": [
+      [
+        1,
+        [
+          100.91,
+          26.14,
+          100.91,
+          26.7
+        ],
+        0.556
+      ],
+      [
+        0,
+        [
+          100.91,
+          26.7,
+          100.91,
+          27.06
+        ],
+        0.36
+      ],
+      [
+        0,
+        [
+          100.74,
+          27.06,
+          100.91,
+          27.23
+        ],
+        0.24
+      ]
+    ]
+  },
+  "HKM": {
+    "track_mm": 16.722,
+    "vias": 0,
+    "reference_gap_mm": 0.0,
+    "gaps": []
+  },
+  "HKP": {
+    "track_mm": 16.4305,
+    "vias": 2,
+    "reference_gap_mm": 2.2285,
+    "gaps": [
+      [
+        1,
+        [
+          92.6,
+          31.7,
+          93.16,
+          31.7
+        ],
+        0.556
+      ],
+      [
+        0,
+        [
+          91.15,
+          31.7,
+          92.6,
+          33.15
+        ],
+        0.566
+      ],
+      [
+        0,
+        [
+          90.6,
+          33.15,
+          91.15,
+          33.15
+        ],
+        0.55
+      ],
+      [
+        1,
+        [
+          90.04,
+          33.15,
+          90.6,
+          33.15
+        ],
+        0.557
+      ]
+    ]
+  },
+  "T_mask": {
+    "area_mm2": 293.4924,
+    "min_web_mm": 0.2,
+    "silk_mask_distance_mm": 0.53782,
+    "silk_overlap_mm2": 0.0,
+    "silk_out_mm2": 0.0,
+    "via_to_aperture_mm": 0.2511
+  },
+  "B_mask": {
+    "area_mm2": 570.5341,
+    "min_web_mm": 0.16,
+    "silk_mask_distance_mm": 0.30282,
+    "silk_overlap_mm2": 0.0,
+    "silk_out_mm2": 0.0,
+    "via_to_aperture_mm": 0.2531
+  },
+  "copper_open_mm2": 864.0265,
+  "coverage_pct": 5.3374,
+  "incl_full_hole_walls_pct": 9.5834,
+  "ok": true,
+  "errors": [],
+  "notes": []
+}

@@ -1,0 +1,218 @@
+{
+  "ok": true,
+  "input": {
+    "kind": "file",
+    "bytes": 391407,
+    "records": 1172,
+    "bom": false,
+    "crlf": false,
+    "path": "F:\\键盘小礼物\\_work\\sgl\\native\\SG12L-S-projectG4\\sch\\SG12L-S-SYS\\08-Lighting.esch2"
+  },
+  "docs": [
+    {
+      "index": 0,
+      "uuid": "d0be33889d129786",
+      "docType": "FOOTPRINT",
+      "records": 30,
+      "atoms": 29,
+      "deleted": false,
+      "startLine": 1
+    },
+    {
+      "index": 1,
+      "uuid": "a423fe8a5c51b98b",
+      "docType": "SYMBOL",
+      "records": 37,
+      "atoms": 36,
+      "deleted": false,
+      "startLine": 31
+    },
+    {
+      "index": 2,
+      "uuid": "dcbbd32615e28eb6",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 68
+    },
+    {
+      "index": 3,
+      "uuid": "3132be00f2f285e3",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 70
+    },
+    {
+      "index": 4,
+      "uuid": "99e4f9561846760f",
+      "docType": "SYMBOL",
+      "records": 15,
+      "atoms": 14,
+      "deleted": false,
+      "startLine": 97
+    },
+    {
+      "index": 5,
+      "uuid": "a9f4dc1c91f68569",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 112
+    },
+    {
+      "index": 6,
+      "uuid": "56f10f54407a91f4",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 114
+    },
+    {
+      "index": 7,
+      "uuid": "f477be38759b3efe",
+      "docType": "FOOTPRINT",
+      "records": 27,
+      "atoms": 26,
+      "deleted": false,
+      "startLine": 116
+    },
+    {
+      "index": 8,
+      "uuid": "db78b8a88783c543",
+      "docType": "SYMBOL",
+      "records": 18,
+      "atoms": 17,
+      "deleted": false,
+      "startLine": 143
+    },
+    {
+      "index": 9,
+      "uuid": "02f6d2c74df537ad",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 161
+    },
+    {
+      "index": 10,
+      "uuid": "3e6da9115c3ae4b1",
+      "docType": "FOOTPRINT",
+      "records": 29,
+      "atoms": 28,
+      "deleted": false,
+      "startLine": 163
+    },
+    {
+      "index": 11,
+      "uuid": "989c43f97159bf06",
+      "docType": "SYMBOL",
+      "records": 33,
+      "atoms": 32,
+      "deleted": false,
+      "startLine": 192
+    },
+    {
+      "index": 12,
+      "uuid": "837ef9e0ff80cb3e",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 225
+    },
+    {
+      "index": 13,
+      "uuid": "142a0191ed889c33",
+      "docType": "FOOTPRINT",
+      "records": 28,
+      "atoms": 27,
+      "deleted": false,
+      "startLine": 227
+    },
+    {
+      "index": 14,
+      "uuid": "bc4d75c34c504005",
+      "docType": "SYMBOL",
+      "records": 25,
+      "atoms": 24,
+      "deleted": false,
+      "startLine": 255
+    },
+    {
+      "index": 15,
+      "uuid": "d158e02410581c4b",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 280
+    },
+    {
+      "index": 16,
+      "uuid": "4a89194ce05076f6",
+      "docType": "FOOTPRINT",
+      "records": 26,
+      "atoms": 25,
+      "deleted": false,
+      "startLine": 282
+    },
+    {
+      "index": 17,
+      "uuid": "c1391375291b8a3a",
+      "docType": "SYMBOL",
+      "records": 8,
+      "atoms": 7,
+      "deleted": false,
+      "startLine": 308
+    },
+    {
+      "index": 18,
+      "uuid": "bd5687beb06cc26c",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 316
+    },
+    {
+      "index": 19,
+      "uuid": "6b4f759f564ed26f",
+      "docType": "SCH_PAGE",
+      "records": 855,
+      "atoms": 854,
+      "deleted": false,
+      "startLine": 318
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.schematic=\"666c58a7923c5553\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "schematic",
+      "value": "666c58a7923c5553",
+      "docIndex": 19,
+      "docUuid": "6b4f759f564ed26f",
+      "docType": "SCH_PAGE",
+      "recordIndex": 319,
+      "fileLine": 320,
+      "offset": 97906,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

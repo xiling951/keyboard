@@ -1,0 +1,25 @@
+Board SG12L C5
+Export netlist SHA256 d64e6b0632eb87290d3c913be80e8739cef8390b636cc1cac0021a82835583eb
+Exported netlist, plated pads and 4-layer CAM digest cross-check passed.
+Fixed independent pin expectations: 60 components, 291 logical pins.
+XI length mm 7.6138 vias 0
+XO length mm 4.8079 vias 0
+CCU1 length mm 10.0184 vias 0
+CCU2 length mm 9.9669 vias 0
+CCC1 length mm 5.0556 vias 1
+CCC2 length mm 5.0556 vias 1
+U1 SP=0x20000400, reset=0x08000191, bytes=46664, U3 app=515712, merged=581248
+Firmware vectors and source startup selections passed.
+Gate time ms at VBUS 4.75 V for Vg=1.0,2.5 5.2899 17.3707
+Gate time ms at VBUS 5 V for Vg=1.0,2.5 4.9896 16.0355
+Gate time ms at VBUS 5.25 V for Vg=1.0,2.5 4.7216 14.8995
+Replug gate ideal 4.55 to 1.0 V with R32 only, ms 334.692
+Fault filter time ms for 3.0V supply, VT+=1.50/1.87V, zero initial voltage 32.578 45.891
+U4 U5 nominal mA 500.0 240.964
+U6 open drain maximum nominal pull current mA 0.33
+Budget sensitivity only. U1 44.07, Hub 85, other 10 mA, residual for C3 plus loads at 500 mA:
+holdoff LED mA 0.0 at external 0/100/200 mA 360.93 260.93 160.93
+usb LED mA 20.329 at external 0/100/200 mA 340.6 240.6 140.6
+usb+ble LED mA 13.553 at external 0/100/200 mA 347.38 247.38 147.38
+no host LED mA 33.882 at external 0/100/200 mA 327.05 227.05 127.05
+Static checks complete. No electrical or USB measurements.

@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "input": {
+    "kind": "file",
+    "bytes": 332,
+    "records": 2,
+    "bom": false,
+    "crlf": false,
+    "path": "F:\\键盘小礼物\\_work\\sgl\\reopen\\SG12L-S-projectR5\\sch\\SG12L-S-SYS\\SG12L-S-SYS.ecfg"
+  },
+  "docs": [
+    {
+      "index": 0,
+      "uuid": "666c58a7923c5553",
+      "docType": "SCH",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 1
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 0,
+    "byCode": {}
+  },
+  "problems": []
+}

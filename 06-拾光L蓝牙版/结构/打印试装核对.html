@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="./"><title>拾光 12L · 打印可行性与 H4</title><style>
+:root{--bg:#f6f7f2;--ink:#193837;--deep:#176a60;--weak:#5a706d;--line:#d4ded8;--paper:#fffefa}
+*{box-sizing:border-box}html{scroll-padding-top:26px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 'Segoe UI','Microsoft YaHei UI',sans-serif}
+a{color:var(--deep);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a8bfb5}
+a:hover{color:#bb4d54;text-decoration-color:currentColor}
+main,.shell{width:min(1180px,93%);margin:auto}header{padding:24px 0 20px}.shell,.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:700;letter-spacing:.065em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.brand:before{content:"";background:var(--deep);width:29px;height:23px;border-radius:4px;clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,68% 66%,0 66%)}
+code{font:12px Consolas,monospace;color:var(--weak);letter-spacing:.035em}
+.hero{background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:.86fr 1.17fr;align-items:stretch;border-radius:24px;overflow:hidden;}
+.lead{padding:clamp(24px,3vw,43px)}.lead p{color:var(--weak);line-height:1.78;margin:12px 0 22px}.lead strong{color:var(--ink)}
+h1{margin:7px 0 11px;letter-spacing:.01em;font-size:clamp(28px,3vw,41px);font-weight:660;line-height:1.35}
+a.poster{display:flex;background:#ebe6e1}a.poster img{display:block;width:100%;object-fit:cover;object-position:center;height:100%;min-height:300px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.button{background:var(--deep);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;display:inline-block;font-size:14px}
+.button:hover{background:#20433e;color:#fff}.button.light{color:var(--ink);background:#edf1eb}.button.light:hover{background:#e4eae4}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0}
+.facts div{display:flex;gap:1px;flex-direction:column;border-left:2px solid #aecfc5;padding-left:16px}.facts small{font-size:13px;color:var(--weak)}.facts b{font-size:20px;letter-spacing:.015em}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;margin-top:6px}
+nav{position:sticky;top:28px;align-self:start}nav a{display:block;text-decoration:none;color:var(--ink);padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}
+nav code{display:block;padding-bottom:10px}article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px clamp(18px,3vw,35px) 32px}
+h2{font-size:24px;letter-spacing:.01em;font-weight:650;margin:38px 0 16px;padding-top:32px;border-top:1px solid var(--line);line-height:1.42}
+article h2:first-child{margin-top:0;border:0}h3{font-size:18px;color:var(--deep);margin:32px 0 8px}
+p{margin:14px 0}ul,ol{padding-left:23px}li{margin:9px 0;padding-left:5px}li::marker{font-weight:700;color:var(--deep)}strong{font-weight:650}
+.scroll{overflow-x:auto;border-radius:10px;border:1px solid var(--line);margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.63}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{background:#e8f0eb;font-size:13px;color:#255a50}
+td:first-child{font-weight:550;min-width:118px}td:nth-child(2){min-width:94px}tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#f7f8f4}
+.photos,.sheets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sheets{grid-template-columns:repeat(3,1fr);margin:0 0 25px}.sheet,.pic{display:flex;flex-flow:column;text-decoration:none;color:var(--ink);overflow:hidden;border-radius:10px;background:white;border:1px solid var(--line)}
+.pic img,.sheet img{width:100%;display:block;margin:auto}.pic span,.sheet span{padding:10px 14px;font-size:13px;font-weight:610}.sheet span{font-size:12px;line-height:1.55;padding:8px}
+.pic:hover,.sheet:hover{border-color:var(--deep)}.pic:last-child{grid-column:1/-1}
+footer{padding:42px 0;color:var(--weak);font-size:13px}footer a{float:right}
+@media(max-width:920px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:2px 14px}nav code{display:none}.hero{grid-template-columns:1fr}.poster{order:-1}a.poster img{min-height:0;height:auto}.facts{gap:14px;grid-template-columns:1fr 1fr}.facts b{font-size:17px}}
+@media(max-width:640px){.shell code{display:none}.sheets{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:1fr}body{font-size:14px}.hero{border-radius:16px}nav a{font-size:12px}h2{font-size:20px}.layout{gap:20px}.facts b{font-size:16px}td,th{padding:9px;font-size:13px}}
+@media print{body{background:white;font-size:10pt}header,nav,.actions,.sheets,.photos,footer,.poster,.facts,#gallery{display:none!important}.layout,.hero,main{display:block;width:auto}.hero,article{border:0;padding:0}.lead{padding:0}h2,h3{break-after:avoid;font-size:14pt}h2{margin:10px 0 4px;padding-top:15px}.scroll{overflow:visible}table,th,td{font-size:9pt}tr{break-inside:avoid}a{color:inherit;text-decoration:none}}
+ main{max-width:1050px}article{padding-top:28px;margin-bottom:32px} h1{font-size:30px} pre{overflow-x:auto;padding:1.05em;background:#f2f5f2;border:1px solid #dae4de;border-radius:12px;line-height:1.55}</style></head><body><main><header class="row"><a href="装配说明.html" class="brand">拾光 12L · 装配手册</a><a href="原图对照.html">原图对照</a></header><article><h1>打印、试装与天线避让</h1>
+<p><strong>先选 C 整板、浅沉头定位板、非金属 PETG，按一套 29 件取用。</strong> 外壳、铭牌和轴件依据照片推断后重新设计，数字样机通过下列几何检查。材料收缩、轴座夹持、实机手感、射频性能和光效仍待实物验证。</p>
+<h2>可从文件直接确认什么</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>回读结果</th>
+<th>对实际打印的意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="核验/加工文件复核.txt">加工文件</a></td>
+<td>51 个基础 STL 单实体，6 个分组 3MF，2 个定位板 DXF，每份 41 个闭合轮廓</td>
+<td>3MF 与单件为同一套模型，按组取用，避免重复打印</td>
+</tr>
+<tr>
+<td><a href="核验/逐层截面.csv">逐层截面</a></td>
+<td>基础 51 件加照片替换 14 件，按 0.10 mm 共 5,941 层，无空层或达到检测门限的新增悬空岛</td>
+<td>一体式物件在打印方向保持连续。某些层仍须桥接或支撑</td>
+</tr>
+<tr>
+<td><a href="核验/字模细节.csv">字槽细节</a></td>
+<td>用 Ø0.40 圆头做二维开运算，K12 的 0 / Ins 字槽面积保留 62.4%，Ø0.25 约 97.0%</td>
+<td>小字和下排箭头优先细喷嘴。几何开运算只估计细节敏感度</td>
+</tr>
+<tr>
+<td><a href="核验/浅沉头回读.csv">浅沉头口径</a></td>
+<td>从导出的两张定位板 STL 原始坐标回读，左两孔大端 Ø3.44、小端 Ø2.28</td>
+<td>H1、H2 不要继续锪到齐平。其余有螺钉的孔做 Ø4.06</td>
+</tr>
+<tr>
+<td><a href="核验/浅沉头验证.csv">左两孔头部净距</a></td>
+<td>H1 最近处距轴体 0.27、距压到底的帽 2.50、至面壳 1.65</td>
+<td>选头径 ≤3.8 的 90° 沉头螺丝。先托住轴座装轴，装面壳前再下起子</td>
+</tr>
+</tbody>
+</table></div>
+<p>截面程序在每层中点取轮廓，体积积分相对 STL 最大偏差约 0.86%。与上一层完全不相交、截面大于 0.02 mm² 的物件判为新岛，只有总悬空投影大于 0.05 mm² 的层进入该判断。悬空面积按上一层向外扩约一层厚度后的差区计算。此项可用于定位悬垂和孔桥，不能判断喷嘴能否挤出、拆支撑是否方便或热变形大小。</p>
+<h2>第一次打印怎么分</h2>
+<ol>
+<li><strong>先试 <a href="首件试装/K1-单键试装.3mf">K1 四件</a> 与 <a href="加工/试配/六种孔试片.3mf">六种孔</a></strong>。材料和方向与整套一致。用手托住轴座，试一颗开关、一颗灯和一枚 ST2×10。核对薄边、平整度、盖底、线尾和拆装。配合过紧先调孔补偿，勿用强力把连接器、轴芯或螺柱顶裂。</li>
+<li><strong>0.4 喷嘴适合主壳和底盒</strong>。面壳表面朝热床，优先平整光滑底板。小钮台阶底面会在离床约 0.45 形成向下的环形平台，试桥接或局部支撑。底盒柱顶要平，清除安装孔和接口窗残料。面壳和底盒两块大件外形最终都要复量 134.30 × 102.40，先空合再锁紧。</li>
+<li><strong>定位板优先平放满填</strong>。用 0.10 × 15 层或 0.15 × 10 层形成 1.50，首层厚度也计入总厚。轴窗约 14.00，孔角 R0.18，0.4 喷嘴难以精确重现小圆角；试片卡住时先检查象脚和内角。灯孔桥最薄约 0.80。若大量轴窗尺寸不稳，改用 1.50 片材做 DXF，再单独锪沉头。</li>
+<li><strong>小件建议 0.20～0.25 喷嘴、0.08～0.10 层</strong>。刻字深约 0.34，磨平可见面前留足深度。FDM 细滚花和文字可能钝化，尤其是 Ins、细箭头和两小钮的刻线。试一个字符最密的帽，可用<a href="铭牌与描字纸.html">三套字样与姓名纸样</a>补色。如需清晰效果，向加工方另询韧性树脂，试插后再打整套。S 左架灯芯桥宽 0.72，厚度方向只下沉 0.14，薄层精度不足时应先在局部试件上复核灯高。</li>
+<li><strong>支撑须能拆出</strong>。帽裙和中心套筒均应接触热床。帽腔封顶有约 145 mm² 的单层悬空投影，E3、E4 挖空减重区分别接近 493 和 471 mm²。向内腔配置可拆支撑或经过实测的桥接。D 孔、十字槽、螺孔内部禁止残留支撑。试片感到过紧时不要把整盘强压入轴。</li>
+<li><strong>左侧侧缘已改浅沉头</strong>。原按 Ø4.06 全埋头时，H1 至轴窗口仅余 0.12。当前交付统一按 H1、H2 的口径 Ø3.44 加工，留下 0.43、0.63 表层余料。头径 3.80 时顶面高出 0.18，板柱咬合 3.22。C 版 H5 口边到 E2 凹口约 0.405，手工限深。S 版 H5 为空孔。</li>
+</ol>
+<h2>USB-A 浅槽与底盒强度</h2>
+<p>C、S 在 J3 前缘均向底盒外侧开浅槽，深 0.80，平面宽 18.40、进深 4.55，内侧斜坡再过渡 0.80。上沿口宽 18.70，上壳对应开窗宽 18.90。槽底厚 1.20，最外缘原有 0.25 倒角，竖壁直线段最短约 0.95。板柱和整机外形保持原位。已从交付 STL 回读槽内 17.5 × 4.0 区域，确认厚度 1.20 的平底完整且上方无残料。</p>
+<ul>
+<li>用 Ø0.40 喷嘴平放打印，浅槽朝上，底部 1.20 高做实心。0.20 层用 6 层，0.15 用 8 层，按实际首层厚度核对。外壁建议至少三圈，挤出线宽和层厚分别设定。槽口没有封顶或向下悬空，不用另配支撑。</li>
+<li>简化为矩形悬臂，按含过渡总伸长 5.35、厚 1.20、假设弹性模量 1100 MPa，忽略两侧底板。用 5 N 的向下端载作比较，分到 17.5 宽时根部弯曲应力估计 6.37 MPa、端挠度 0.092。集中到 5 宽时升到 22.29 MPa、0.322。取值只是比较工况，未测材料与层间强度，不能当额定承载。正常直插时外皮不接触槽底，切勿把底边当支点撬设备。</li>
+<li>拿 17.5 × 10 以内的 USB-A 居中直头，和两根 12 × 7.53 以内的 USB-C 直头试装。装好三线后检查插入深度、回弹和间隙。若卡住先查倒角、象脚、焊偏与包胶偏心，避免硬推或磨穿薄底。详见<a href="核验/接口路径.txt">接口路径</a>。</li>
+</ul>
+<h2>H4 可以换尼龙吗</h2>
+<p><strong>可以，需改用预攻机牙。</strong> 默认按金属 ST2×10 核算，不要求另购工具。若希望减少天线端面附近的金属，单独把 H4 换成 <strong>PA66 沉头 M2×0.40×10</strong>，90°、头径约 3.8、含头总长 10。可参照 <a href="https://accu-components.com/us/countersunk-flat-head-screws/426037-SFK-M2-10-N">Accu SFK-M2-10-N 的外形</a>，实际以供应商尺寸图为准。两种螺丝只装一颗。换件后 C 用 14 枚金属和 1 枚尼龙，S 用 13 枚金属和 1 枚尼龙。</p>
+<ul>
+<li>H4 中心在 (82.15, 54.00)，底盒柱外径 4.28，预留底孔 Ø1.66、可用深度约 7.50。同一柱别先用自攻螺钉再换机牙。</li>
+<li>先在同工艺试柱或余料试攻，单键首件的 H1 试柱底孔同为 Ø1.66，可另印一枚用来试攻。实测孔径后用 M2×0.4 盲孔丝锥，保证有效牙深至少 4.5，控制总深度不超过 6.5，取出碎屑再装电子件。打印孔若已偏大、开裂或丝锥不能居中，先重打试柱。不能靠尼龙螺丝自行切出螺纹。</li>
+<li>套筒与定位板保持原位，名义入柱 3.53。用手轻拧，薄边不翘即可。尼龙长期受压后可能松弛，使用后复查。省掉 H4 会增加内凹口附近的板挠度，暂不推荐留空。</li>
+</ul>
+<h2>为什么仍需验收蓝牙</h2>
+<p><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/pcb-layout-design.html">乐鑫 ESP32-C3 模组布局指南</a> 建议天线尽量伸出底板，并在整机内尽量给各方向保留至少 15 mm 空间，完成后测量传输和距离。本机主板在内凹处开缺口，保留所有轴位。天线投影下已避开 PCB，保留非金属底盒。机内净空<strong>没有达到各方向 15 mm 的推荐值</strong>。</p>
+<p><a href="核验/天线距离.csv">实际布局导出的距离表</a> 覆盖 C、S 两版。天线按 6 × 18、整块模组厚度的外包络检查。朝左端面至 H4 螺杆 4.00，至 E4 编码器座和脚 12.60，至 K12 帽松开 16.06、压到底 12.95，至 S 载架线 63.07，至面壳仅 0.75。PCB 的电源线和焊盘更近，H4 换尼龙只能改善局部金属环境。实铺地、模组上的真实辐射图形和使用者的手未纳入距离模型。</p>
+<p>优先用普通非导电塑料，内角不放铜箔、金属板、导电漆、配重或磁吸件。J4 外接线沿左侧离开，USB 线避免从背部绕过内角。用同一主机、同一摆位分别在裸板、合壳、手压 K12、转 E4、接入扩展设备时记录信号强度、按键丢失、重连时间和有效距离。只有实机测试能判断是否适用；若有明显退化，优先排查走线、金属紧固件和放置方向。</p>
+<h2>如果改用绿色阻焊</h2>
+<p>在板厚仍为 1.60、板框和钻孔不变的前提下，增加内部铜层不会改变这里的几何叠层。用 1024 × 768 离屏正交渲染按物件编号统计可见像素。所有面板默认不透，主板比例为可见板材及丝印像素除以整机可见像素。直接把板边也涂绿，结果会多算实际浅色 FR4 断面。灯光反射、材料半透明散射和观察距离另有影响。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>视角</th>
+<th style="text-align: right;">C 整板</th>
+<th style="text-align: right;">S 小板</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正俯</td>
+<td style="text-align: right;">约 1.24%</td>
+<td style="text-align: right;">约 0.83%</td>
+<td>键缝、定位板开槽略露色</td>
+</tr>
+<tr>
+<td>左前斜看</td>
+<td style="text-align: right;">约 0.02%</td>
+<td style="text-align: right;">约 0.02%</td>
+<td>正常使用角度影响很小</td>
+</tr>
+<tr>
+<td>右侧接口平视</td>
+<td style="text-align: right;">约 1.43%</td>
+<td style="text-align: right;">约 1.42%</td>
+<td>可看到口沿和板边</td>
+</tr>
+<tr>
+<td>去掉整个底盒作透明上限估算</td>
+<td style="text-align: right;">约 50%</td>
+<td style="text-align: right;">约 41%</td>
+<td>若追求纯净外观，宜用乳白磨砂材料</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="核验/板色可见面积.csv">面积原始数值</a> · <a href="预览/板色对比-前左.png">前斜视</a> · <a href="预览/板色对比-右侧接口.png">接口</a> · <a href="预览/板色对比-掀开面盖.png">去掉面盖和按键</a> · <a href="预览/板色对比-假设透明底盒.png">透明底壳极限示意</a>。对照图以 S 版示例，左白右绿，采用相同相机和几何。</p></article></main></body></html>

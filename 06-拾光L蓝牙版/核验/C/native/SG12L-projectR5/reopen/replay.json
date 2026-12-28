@@ -1,0 +1,102 @@
+{
+  "ok": true,
+  "project": "SG12L-projectR5",
+  "variant": "C",
+  "eda": "JLCEDA Pro 4.1.128.eafc08c8",
+  "saved_atoms": 14349,
+  "schema_failures": 0,
+  "folder_files": 11,
+  "bundle_counts": {
+    "FOOTPRINT": 28,
+    "SYMBOL": 32,
+    "DEVICE": 49,
+    "BOARD": 1,
+    "SCH": 1,
+    "SCH_PAGE": 8,
+    "PCB": 1
+  },
+  "readback": {
+    "VIA": 181,
+    "LINE": 2366
+  },
+  "schematic_pins": 540,
+  "components": 159,
+  "exports": {
+    "Gerber.zip": "db13c511312697c5a911e757752ab360870a1833b16591c7fd87d23e2b3cfef7",
+    "IPC-D-356A.ipc": "e88f0e3bd64c4134f8374a04eae0152aafc1cfa99792685e922965f52993b71b",
+    "Netlist.net": "646f4652ef571caf4e5eb629aedd1649c6a547fb89574f1b737a681014e6b9e2",
+    "Placement.tsv": "77545d55226839ffc7f32e8e2e0304296f53dbd7129ff6c9c9f8502ffda641fc",
+    "BOM.tsv": "d7741252bde14db7d9772ace842c8c1526d447b7e81853d47a9524647145ea72",
+    "PcbInfo.txt": "c354ffee94b2cf99675784728f04615bd25b3ff2c8d0386342a3226672420469",
+    "Schematic.zip": "756797b86d29ed82fb8c11abbbd32eecbfbe99f94b09271bd67415788264346e",
+    "Editable.epro2": "07fc27cdab4dda6820feddbd0e5f47df3070c932ea7854a6e34a926750cce90f"
+  },
+  "layout_sha256": "dcd605cd209098d0db98770310834e75a4b9668e31be36727d431aaddf90e23a",
+  "stackup": {
+    "layer_ids": [
+      1,
+      2
+    ],
+    "order_with_dielectrics": [
+      [
+        1,
+        1000,
+        0.03503
+      ],
+      [
+        361,
+        1001,
+        1.51
+      ],
+      [
+        2,
+        9000,
+        0.035
+      ]
+    ],
+    "mark": "SG12L C5",
+    "stack": "FR4 2L"
+  },
+  "cam": true,
+  "networks": 109,
+  "opens": {},
+  "shorts": {},
+  "unmapped_or_floating": [],
+  "enIG_estimated_pct": 5.3374,
+  "enIG_with_walls_pct": 9.5834,
+  "layers": {
+    "GBL": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBO": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBP": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GBS": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTL": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTO": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTP": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    },
+    "GTS": {
+      "unmatched_mm2": 0.0,
+      "both_within_6um": true
+    }
+  },
+  "can_order": false
+}

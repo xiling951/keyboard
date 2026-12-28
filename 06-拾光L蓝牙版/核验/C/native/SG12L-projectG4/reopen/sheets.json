@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "files": {
+    "Schematic.zip": {
+      "size": 899314,
+      "mime": "application/zip",
+      "sha256": "2ff4f4cac27f259daaa546f1db2f45bb10bfc80933fe9c3a8f91c2463af02088"
+    }
+  },
+  "errors": {}
+}
